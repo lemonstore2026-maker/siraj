@@ -26,3 +26,4 @@ update docs. Completed = implemented + tested only.
 | Coverage tracker | Completed | admin tab, computed completeness criteria, companion 20-section completeness by section/file, sources coverage by category/priority, CSV/JSON export |
 | Lesson audio/video | Pending | story audio done; lesson media still to produce |
 | Testimonials | Pending | honest empty state |
+| Qur'an module | Completed | زر القرآن الكريم في الترويسة والتنقل وزر عائم للجوال وبطاقة رئيسية؛ #/quran فهرس 114 سورة (مجموع آيات 6236) وبحث؛ قارئ عثماني من api.alquran.cloud مع تخزين محلي وبسملة صحيحة (لا تكرار، التوبة بلا بسملة)؛ 6 قراء متحقق من بثهم بـHEAD audio/mpeg في 2026-12-15: المنشاوي/الحصري/محمد أيوب آيةً آية (cdn.islamic.network/quran/audio/128/{edition}/{globalAyah}.mp3) ومحمود علي البنا/عبد الباسط ملف سورة (audio-surah/128) وعلي جابر ملف سورة (cdn.mp3quran.net/audio/ali-jaber/r1/NNN.mp3)؛ تمييز الآية الجارية، سرعة، استئناف، ختمة من سجلات فعلية؛ CSP محدّث؛ اختبارات 37/37 |
