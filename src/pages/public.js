@@ -1,5 +1,6 @@
 import{DAILY,FAQS,CATEGORIES,AGE_GROUPS,LEVELS,CONTENT_TYPES}from'../data/content.js';
-import{published,paths,timeline,categories,settings,submitContact,quizzes,sourcesLib}from'../services/repository.js';
+import{published,paths,timeline,categories,settings,submitContact,quizzes,sourcesLib,locations,locationById}from'../services/repository.js';
+import{placeMapCard}from'../components/map.js';
 import{esc,contentCard,pathCard,breadcrumb,empty,sectionHead,toast,modal,catName}from'../components/ui.js';
 import{icon,ICON_NAMES}from'../components/icons.js';
 import{isEmail}from'../services/validation.js';
@@ -52,11 +53,13 @@ ${filtered.length?`<div class="grid grid-3">${filtered.map(contentCard).join('')
 <h2 class="mt-8">اختبر معلوماتك</h2><div class="grid grid-3">${quizzes().map(z=>`<article class="card benefit">${icon('target',28)}<h3>${esc(z.title)}</h3><p class="text-muted">${esc(z.description)}</p><p class="meta">${z.questions.length} أسئلة خفيفة — ${esc(catName(z.category))}</p><a class="btn btn-primary btn-sm" href="#/quiz/${z.id}">اختبر معلوماتك</a></article>`).join('')}</div>
 </section>`}
 Library.mount=()=>{document.getElementById('lib-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const p=new URLSearchParams();for(const[k,v]of f)if(v)p.set(k,v);location.hash='#/library'+(p.toString()?'?'+p:'')})};
+const TL_LOC={'tl-birth':'makkah','tl-mother-death':'abwa','tl-marriage':'makkah','tl-black-stone':'makkah','tl-revelation':'makkah','tl-secret':'makkah','tl-abyssinia':'abyssinia','tl-boycott':'makkah','tl-sorrow':'taif','tl-isra':'makkah','tl-aqaba':'makkah','tl-hijra':'madinah','tl-madina':'madinah','tl-badr':'badr','tl-hudaybiyyah':'hudaybiyyah','tl-conquest':'makkah','tl-farewell':'makkah','tl-death':'madinah'};
 export function TimelinePage(ctx){const events=timeline();const sel=events.find(e=>e.id===ctx.query.get('e'))||events[0];const items=published();
 const related=(sel.lessons||[]).map(id=>items.find(i=>i.id===id)).filter(Boolean);
 return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'الخط الزمني'}])}<h1>الخط الزمني للسيرة النبوية</h1><p class="hero-actions"><a class="btn btn-outline btn-sm" href="#/ghazawat">موسوعة الغزوات</a> <a class="btn btn-outline btn-sm" href="#/saraya">السرايا والبعوث</a></p><p class="text-muted">رحلة مرتبة زمنيًا من عام الفيل إلى حجة الوداع. اختر أي محطة لعرض تفاصيلها وحكاياتها.</p>
 <div class="grid grid-2 timeline-layout"><div class="timeline" role="list">${events.map(e=>`<a role="listitem" class="timeline-item ${e.id===sel.id?'active':''}" href="#/timeline?e=${e.id}"><span class="timeline-dot"></span><span class="badge">${esc(e.yearLabel)}</span><strong>${esc(e.title)}</strong><span class="text-muted">${esc(e.era)}</span></a>`).join('')}</div>
 <article class="card timeline-detail" aria-live="polite"><p class="eyebrow">${esc(sel.era)} — ${esc(sel.yearLabel)}</p><h2>${esc(sel.title)}</h2><p>${esc(sel.description)}</p><h3>المصادر</h3><ul>${(sel.sources||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+${locationById(TL_LOC[sel.id])?placeMapCard(locationById(TL_LOC[sel.id]),locations()):''}
 ${related.length?`<h3>حكايات مرتبطة</h3><div class="grid">${related.map(contentCard).join('')}</div>`:''}</article></div></section>`}
 export function Stories(ctx){const aud=ctx.query.get('audience')||'';const audioOnly=ctx.query.get('audio')==='1';let items=published().filter(i=>i.type==='story');if(aud)items=items.filter(i=>i.audience===aud||i.audience==='family');if(audioOnly)items=items.filter(i=>i.attachments?.audioUrl);
 return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'القصص'}])}<h1>${audioOnly?'القصص الصوتية':'قصص من السيرة والتاريخ'}</h1><p class="text-muted">قصص موثقة بالمصادر، موسومة بمن تناسبه: أطفالًا وكبارًا وأسرة — وكل قصة متاحة الآن بصوت يُروى ويُستمع إليه.</p>

@@ -4,6 +4,7 @@ import*as R from'../services/repository.js';
 import{COMPANION_CATEGORIES,COMPANION_PERIODS,companionQuiz,companionSections,companionCompleteness}from'../data/companions.js';
 import{SOURCE_TIERS,SOURCE_CATEGORIES,SOURCE_PRIORITIES,EVENT_TYPES,GHAZAWAT_COUNT_NOTE,SARAYA_COUNT_NOTE}from'../data/encyclopedia.js';
 import{completenessOf}from'../services/coverage.js';
+import{placeMap,placeMapCard,osmUrl,hasCoords}from'../components/map.js';
 import{toggleBookmark,bookmarksOf,award,logActivity,progressOf}from'../services/learning.js';
 const catAr=id=>COMPANION_CATEGORIES.find(c=>c.id===id)?.ar||id;
 const periodAr=id=>COMPANION_PERIODS.find(c=>c.id===id)?.ar||id;
@@ -65,6 +66,7 @@ export function CompanionPage(ctx){const c=R.companionById(ctx.params.id);
  const saved=ctx.user&&bookmarksOf(ctx.user.id).includes('companion:'+c.id);
  const read=ctx.user&&progressOf(ctx.user.id)['companion:'+c.id]?.completedAt;
  const quiz=companionQuiz(c,R.publishedCompanions());
+ const deathLoc=c.death?.place?R.locations().find(l=>{const core=l.name.replace(/\s*\(.*\)/,'').trim();return c.death.place.includes(core)||core.includes(c.death.place)}):null;
  const recs=R.publishedCompanions().filter(x=>x.id!==c.id&&!related.some(r=>r.id===x.id)&&
   (x.categories||[]).some(cat=>(c.categories||[]).includes(cat))).slice(0,3);
  return`<article class="section container narrow">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'موسوعة الصحابة',href:'#/companions'},{label:c.name}])}
@@ -84,6 +86,7 @@ export function CompanionPage(ctx){const c=R.companionById(ctx.params.id);
   <nav class="chips" aria-label="فهرس أقسام الملف">${secs.map((x,i)=>`<a class="chip ${x.status==='filled'?'active':''}" href="#/companion/${c.id}" data-section-link="sec-${x.id}">${i+1}. ${esc(x.ar)}${x.status==='pending'?' (قيد البحث)':x.status==='na'?' (غير منطبق)':''}</a>`).join('')}</nav></section>
   ${secs.map((x,i)=>`<section class="card benefit mt-6" id="sec-${x.id}"><h2>${i+1}. ${esc(x.ar)} ${x.status==='pending'?'<span class="badge">قيد البحث</span>':x.status==='na'?'<span class="badge">غير منطبق</span>':''}</h2>
   ${x.status==='filled'?bodyHtml(x.body):x.status==='pending'?'<p class="text-muted">هذا القسم قيد البحث والتوثيق من المصادر المعتمدة، ولا نعرض فيه معلومة غير محققة.</p>':'<p class="text-muted">هذا القسم غير منطبق على هذه الشخصية.</p>'}</section>`).join('')}`})()}
+ ${deathLoc?placeMapCard(deathLoc,R.locations()):''}
  ${events.length?`<section class="card benefit mt-6"><h2>${icon('shield')} مشاركات موثقة في الغزوات والسرايا</h2>
  <p>${events.map(e=>`<a class="chip" href="#/${e.registry==='saraya'?'sariyya':'ghazwa'}/${e.id}">${esc(e.name)} — ${esc(e.dateAH||'')}</a>`).join(' ')}</p></section>`:''}
  ${timeline.length?`<section class="card benefit mt-6"><h2>${icon('route')} محطات مرتبطة في الخط الزمني</h2>
@@ -200,6 +203,7 @@ export function EventPage(kind){return function(ctx){const e=R.eventById(ctx.par
  <button class="btn btn-outline" id="ev-bm">${icon('bookmark',18)} ${saved?'محفوظة':'حفظ'}</button>
  ${e.timelineId?`<a class="btn btn-ghost" href="#/timeline?e=${e.timelineId}">في الخط الزمني</a>`:''}</div>
  ${section('نظرة عامة',e.overview)}
+ ${loc?placeMapCard(loc,R.locations()):''}
  ${e.purpose?section('الهدف',e.purpose):''}
  ${e.participantsNote?section('المشاركون',e.participantsNote):''}
  ${detailed?`
@@ -291,9 +295,13 @@ export function Locations(ctx){const sel=R.locationById(ctx.query.get('l')||'');
  const eventsAt=id=>R.historicalEvents().filter(e=>e.locationId===id);
  return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'أماكن السيرة'}])}
  <h1>أماكن السيرة</h1><p class="hero-lead">سجلّ الأماكن المرتبطة بأحداث السيرة، مع التنبيه إلى أن بعض المواضع التاريخية لا تُحدَّد بدقة اليوم.</p>
+ <section class="card benefit mt-6"><h2>${icon('compass')} خريطة توضيحية لأماكن السيرة</h2>
+ ${placeMap(items,{highlightId:sel?.id||null,zoom:!!sel,title:'خريطة توضيحية لأماكن السيرة'})}
+ <p class="meta">خريطة توضيحية تقريبية لمواضع الأماكن، ليست مسحًا أثريًا — اضغط أي نقطة لعرض المكان وأحداثه.</p></section>
  ${sel?`<article class="card benefit mt-6"><h2>${esc(sel.name)}</h2><p>${esc(sel.description||'')}</p>
  ${sel.modernNote?`<p class="text-muted">${esc(sel.modernNote)}</p>`:''}
  ${sel.coordsNote?`<p class="meta">${esc(sel.coordsNote)}</p>`:''}
+ ${hasCoords(sel)?`<p><a class="btn btn-outline btn-sm" href="${osmUrl(sel)}" target="_blank" rel="noopener noreferrer">${icon('pin',15)} افتح في خرائط OpenStreetMap</a></p>`:''}
  ${eventsAt(sel.id).length?`<h3>أحداث مرتبطة</h3><p>${eventsAt(sel.id).map(e=>`<a class="chip" href="#/${e.registry==='saraya'?'sariyya':'ghazwa'}/${e.id}">${esc(e.name)}</a>`).join(' ')}</p>`:''}
  </article>`:''}
  <div class="grid grid-3 mt-6">${items.map(l=>`<article class="card benefit"><h3><a href="#/locations?l=${l.id}">${esc(l.name)}</a></h3>
