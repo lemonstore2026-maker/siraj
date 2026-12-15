@@ -35,8 +35,12 @@
 
 /* ---------- Qur'an module ---------- */
 .quran-nav-btn{white-space:nowrap}
-.quran-fab{display:none}
-@media(max-width:900px){.quran-fab{display:flex;flex-direction:column;align-items:center;gap:2px;position:fixed;inset-inline-end:16px;bottom:18px;z-index:60;background:var(--color-brand);color:var(--color-text-on-brand);border:2px solid var(--color-accent);border-radius:999px;padding:10px 14px;font-weight:700;font-size:.8rem;text-decoration:none;box-shadow:var(--shadow-lg)}}
+.quran-fab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:fixed;inset-inline-end:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:80;width:68px;height:68px;background:linear-gradient(160deg,var(--color-brand),var(--siraj-emerald-800,#0B3028));color:var(--siraj-ivory,#F7F3E9);border:2px solid var(--color-accent);border-radius:50%;font-weight:800;font-size:.72rem;line-height:1.1;text-decoration:none;box-shadow:0 10px 28px rgba(11,48,40,.35),0 0 0 5px rgba(197,161,91,.18);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .18s ease,box-shadow .18s ease}
+.quran-fab:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 34px rgba(11,48,40,.4),0 0 0 7px rgba(197,161,91,.25)}
+.quran-fab:active{cursor:grabbing}
+.quran-fab:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px}
+.quran-fab.dragging{transition:none;opacity:.92}
+@media(max-width:900px){.quran-fab{width:62px;height:62px;inset-inline-end:14px;bottom:calc(14px + env(safe-area-inset-bottom))}}
 .quran-hero{border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:32px 24px;background:var(--color-surface)}
 .surah-card{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;padding:16px}
 .surah-card:hover{border-color:var(--color-accent)}
