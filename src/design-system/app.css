@@ -19,7 +19,7 @@
 .modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .modal-body{margin-top:12px}
 .toast-success{border-inline-start:4px solid var(--siraj-emerald-500)}
-.toast-error{border-inline-start:4px solid #B3261E}
+.toast-error{border-inline-start:4px solid var(--color-danger)}
 .grow{flex:1;min-width:200px}
 .footer-logo{max-width:220px}
 .footer-bottom{padding:18px 0;border-top:1px solid var(--color-border);margin-top:24px}
