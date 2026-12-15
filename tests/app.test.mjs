@@ -15,3 +15,14 @@ test('security: no service role key, pbkdf2 auth, escaping used',()=>{assert.ok(
 assert.ok(readFileSync(root+'src/services/auth.js','utf8').includes('PBKDF2'));
 assert.ok((src.match(/esc\(/g)||[]).length>80,'esc usage')});
 test('vercel security headers',()=>{const v=JSON.parse(readFileSync(root+'vercel.json','utf8'));const s=JSON.stringify(v);for(const h of['Content-Security-Policy','X-Content-Type-Options','Referrer-Policy'])assert.ok(s.includes(h),h)});
+test('informational repositioning: no LMS account types or gamification in public UI',()=>{
+ const pages=['src/pages/auth.js','src/pages/dashboard.js','src/pages/public.js','src/pages/learn.js','src/pages/admin.js','src/main.js','index.html']
+  .map(p=>readFileSync(root+p,'utf8')).join('\n');
+ for(const banned of['طالب / متعلم','نوع الحساب','منصة تعليمية','المكتبة التعليمية','مسار تعليمي','شهادة إتمام','+10 نقاط','+20 نقطة','لوحتي','فصولي','واجباتي','أبنائي'])
+  assert.ok(!pages.includes(banned),'banned LMS wording: '+banned);
+ assert.ok(pages.includes('حساب قارئ اختياري'),'optional reader account');
+ assert.ok(pages.includes('مكتبتي'),'reader library');
+ assert.ok(pages.includes('منصة معلوماتية'),'informational positioning');
+ assert.ok(pages.includes('quran-fab'),'Quran floating button present');
+ const dash=readFileSync(root+'src/pages/dashboard.js','utf8');
+ for(const t of['محفوظاتي','ختمتي','مجموعاتي','إشعارات المحتوى الجديد','حسابي'])assert.ok(dash.includes(t),t)});
