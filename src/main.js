@@ -13,8 +13,8 @@ import{esc,toast,modal,skeleton}from'./components/ui.js';
 import{icon}from'./components/icons.js';
 import{t,lang,setLang}from'./services/i18n.js';
 import'./services/logger.js';
-const ROUTES={'':[Home,'الرئيسية'],'about':[About,'عن سِراج'],'library':[Library,'المكتبة التعليمية'],'timeline':[TimelinePage,'الخط الزمني للسيرة'],'stories':[Stories,'القصص'],'quran':[QuranIndex,'القرآن الكريم'],'companions':[Companions,'موسوعة الصحابة والصحابيات'],'ghazawat':[Ghazawat,'موسوعة الغزوات'],'saraya':[Saraya,'السرايا والبعوث'],'sources':[Sources,'مكتبة المصادر'],'locations':[Locations,'أماكن السيرة'],'contact':[Contact,'تواصل معنا'],'privacy':[Legal('privacy'),'سياسة الخصوصية'],'terms':[Legal('terms'),'شروط الاستخدام'],'disclaimer':[Legal('disclaimer'),'إخلاء مسؤولية المحتوى'],'design-system':[DesignSystem,'نظام التصميم'],'login':[Login,'تسجيل الدخول'],'register':[Register,'إنشاء حساب'],'verify':[Verify,'تأكيد البريد'],'recover':[Recover,'استعادة كلمة المرور'],'dashboard':[Dashboard,'لوحتي'],'admin':[Admin,'لوحة الإدارة']};
-const PARAM_ROUTES=[[/^lesson\/(.+)$/,LessonPage,'درس'],[/^story\/(.+)$/,LessonPage,'قصة'],[/^path\/(.+)$/,PathPage,'مسار تعليمي'],[/^quiz\/(.+)$/,QuizPage,'اختبار تفاعلي'],[/^companion\/(.+)$/,CompanionPage,'سيرة صحابي'],[/^ghazwa\/(.+)$/,GhazwaPage,'غزوة'],[/^sariyya\/(.+)$/,SariyyaPage,'سرية'],[/^quran\/(\d+)$/,SurahPage,'سورة من القرآن الكريم']];
+const ROUTES={'':[Home,'الرئيسية'],'about':[About,'عن سِراج'],'library':[Library,'المكتبة'],'timeline':[TimelinePage,'الخط الزمني للسيرة'],'stories':[Stories,'القصص'],'quran':[QuranIndex,'القرآن الكريم'],'companions':[Companions,'موسوعة الصحابة والصحابيات'],'ghazawat':[Ghazawat,'موسوعة الغزوات'],'saraya':[Saraya,'السرايا والبعوث'],'sources':[Sources,'مكتبة المصادر'],'locations':[Locations,'أماكن السيرة'],'contact':[Contact,'تواصل معنا'],'privacy':[Legal('privacy'),'سياسة الخصوصية'],'terms':[Legal('terms'),'شروط الاستخدام'],'disclaimer':[Legal('disclaimer'),'إخلاء مسؤولية المحتوى'],'design-system':[DesignSystem,'نظام التصميم'],'login':[Login,'تسجيل الدخول'],'register':[Register,'إنشاء حساب'],'verify':[Verify,'تأكيد البريد'],'recover':[Recover,'استعادة كلمة المرور'],'dashboard':[Dashboard,'مكتبتي'],'admin':[Admin,'إدارة المحتوى']};
+const PARAM_ROUTES=[[/^lesson\/(.+)$/,LessonPage,'حكاية'],[/^story\/(.+)$/,LessonPage,'قصة'],[/^path\/(.+)$/,PathPage,'رحلة قصصية'],[/^quiz\/(.+)$/,QuizPage,'اختبر معلوماتك'],[/^companion\/(.+)$/,CompanionPage,'سيرة صحابي'],[/^ghazwa\/(.+)$/,GhazwaPage,'غزوة'],[/^sariyya\/(.+)$/,SariyyaPage,'سرية'],[/^quran\/(\d+)$/,SurahPage,'سورة من القرآن الكريم']];
 let theme=localStorage.getItem('siraj.theme')||'light';document.documentElement.dataset.theme=theme;
 function parse(){const h=location.hash.replace(/^#\/?/,'');const[path,qs]=h.split('?');return{path:path||'',query:new URLSearchParams(qs||'')}}
 function shell(user,path,content){const nav=[['',t('home')],['quran','القرآن الكريم'],['library',t('library')],['companions','الصحابة'],['ghazawat','الغزوات'],['timeline',t('timeline')],['stories',t('stories')],['about',t('about')],['contact',t('contact')]];
@@ -30,21 +30,21 @@ return`<header class="site-header"><div class="container header-inner">
 <button class="icon-btn" id="lang-btn" aria-label="Language">${icon('globe')}<span>${lang==='ar'?'EN':'ع'}</span></button>
 ${user?`<a class="icon-btn" href="#/dashboard?tab=notifications" aria-label="${t('notifications')}" ${unread?`data-count="${unread}"`:''}>${icon('bell')}</a>
 <span class="dropdown"><button class="btn btn-outline btn-sm" id="user-btn" aria-haspopup="true">${icon('user',16)} ${esc(user.name.split(' ')[0])}</button>
-<span class="dropdown-menu" id="user-menu"><a href="#/dashboard">${t('dashboard')}</a>${['admin','teacher'].includes(user.role)?`<a href="#/admin">${t('admin')}</a>`:''}<a href="#/dashboard?tab=profile">ملفي</a><button id="logout-btn">${t('logout')}</button></span></span>`
+<span class="dropdown-menu" id="user-menu"><a href="#/dashboard">${t('dashboard')}</a>${user.role==='admin'?`<a href="#/admin">${t('admin')}</a>`:''}<a href="#/dashboard?tab=profile">حسابي</a><button id="logout-btn">${t('logout')}</button></span></span>`
 :`<a class="btn btn-ghost btn-sm" href="#/login">${t('login')}</a><a class="btn btn-primary btn-sm" href="#/register">${t('register')}</a>`}
 </div></div></header>
 <div class="scrim" id="scrim"></div><aside class="drawer" id="drawer" aria-label="قائمة جانبية"><button class="icon-btn" id="drawer-close" aria-label="إغلاق القائمة">${icon('x')}</button>
 <img src="assets/identity/siraj-horizontal.svg" alt="سِراج SIRAJ">
 <nav>${nav.map(n=>`<a class="side-link ${path===n[0]?'active':''}" href="#/${n[0]}">${n[1]}</a>`).join('')}
-${user?`<a class="side-link" href="#/dashboard">${t('dashboard')}</a>${['admin','teacher'].includes(user.role)?`<a class="side-link" href="#/admin">${t('admin')}</a>`:''}`:`<a class="side-link" href="#/login">${t('login')}</a><a class="side-link" href="#/register">${t('register')}</a>`}
+${user?`<a class="side-link" href="#/dashboard">${t('dashboard')}</a>${user.role==='admin'?`<a class="side-link" href="#/admin">${t('admin')}</a>`:''}`:`<a class="side-link" href="#/login">${t('login')}</a><a class="side-link" href="#/register">${t('register')}</a>`}
 <a class="side-link" href="#/design-system">${t('design')}</a></nav></aside>
 ${lang==='en'?`<div class="announcement" dir="ltr">${t('enNote')}</div>`:''}
 <main id="main" tabindex="-1">${content}</main>
 <a class="quran-fab" id="quran-fab" href="#/quran" aria-label="القرآن الكريم" title="القرآن الكريم — اسحب لتحريك الزر">${icon('book-open',22)}<span>القرآن</span></a>
 <footer class="site-footer"><div class="container footer-grid">
-<div><img src="assets/identity/siraj-horizontal.svg" alt="سِراج SIRAJ" class="footer-logo"><p>منصة عربية لتعليم سيرة النبي محمد ﷺ والتاريخ الإسلامي بمصادر موثقة.</p></div>
+<div><img src="assets/identity/siraj-horizontal.svg" alt="سِراج SIRAJ" class="footer-logo"><p>منصة معلوماتية عربية تشرح السنة وسيرة النبي محمد ﷺ بأسلوب قصصي مناسب للجميع، بمصادر موثقة.</p></div>
 <nav aria-label="روابط المنصة"><h3>المنصة</h3><a href="#/quran">القرآن الكريم</a><a href="#/about">عن سِراج</a><a href="#/library">المكتبة</a><a href="#/timeline">الخط الزمني</a><a href="#/stories">القصص</a><a href="#/companions">موسوعة الصحابة</a><a href="#/ghazawat">الغزوات</a><a href="#/saraya">السرايا</a><a href="#/sources">المصادر</a><a href="#/locations">الأماكن</a></nav>
-<nav aria-label="روابط التعلم"><h3>التعلم</h3><a href="#/register">إنشاء حساب</a><a href="#/dashboard">لوحتي</a><a href="#/design-system">نظام التصميم</a><a href="#/contact">تواصل</a></nav>
+<nav aria-label="روابط القراءة"><h3>القراءة</h3><a href="#/register">إنشاء حساب</a><a href="#/dashboard">مكتبتي</a><a href="#/design-system">نظام التصميم</a><a href="#/contact">تواصل</a></nav>
 <nav aria-label="روابط قانونية"><h3>قانوني</h3><a href="#/privacy">الخصوصية</a><a href="#/terms">الشروط</a><a href="#/disclaimer">إخلاء المسؤولية</a></nav>
 </div><div class="container footer-bottom">© 2026 سِراج SIRAJ — محتوى موثق بالمصادر، وأغلفة هندسية لا تصوّر النبي ﷺ.</div></footer>`}
 function render(){window.onscroll=null;const{path,query}=parse();const user=session();
@@ -72,7 +72,7 @@ scrim.onclick=()=>toggle(false);
 drawer.querySelectorAll('a').forEach(a=>a.onclick=()=>toggle(false));
 document.getElementById('theme-btn').onclick=()=>{theme=theme==='dark'?'light':'dark';localStorage.setItem('siraj.theme',theme);document.documentElement.dataset.theme=theme;render()};
 document.getElementById('lang-btn').onclick=()=>{setLang(lang==='ar'?'en':'ar');render()};
-document.getElementById('search-btn').onclick=()=>{const r=modal('بحث في سِراج',`<form id="global-search" class="form"><div class="field"><label class="label">ابحث في الدروس والقصص والصحابة والغزوات والمصادر</label><input class="input" name="q" id="gs-q" placeholder="مثال: الهجرة، بدر، خديجة…"></div><div id="gs-results"></div><button class="btn btn-primary">بحث في المكتبة</button></form>`);
+document.getElementById('search-btn').onclick=()=>{const r=modal('بحث في سِراج',`<form id="global-search" class="form"><div class="field"><label class="label">ابحث في الحكايات والقصص والصحابة والغزوات والمصادر</label><input class="input" name="q" id="gs-q" placeholder="مثال: الهجرة، بدر، خديجة…"></div><div id="gs-results"></div><button class="btn btn-primary">بحث في المكتبة</button></form>`);
 const input=r.querySelector('#gs-q');input.focus();
 input.addEventListener('input',()=>{const q=input.value.trim();const res=q?[...published().filter(i=>(i.title+i.description).includes(q)).map(i=>({title:i.title,href:'#/'+(i.type==='story'?'story':'lesson')+'/'+i.id})),
 ...publishedCompanions().filter(c=>(c.name+(c.kunya||'')).includes(q)).map(c=>({title:c.name+' رضي الله '+(c.gender==='female'?'عنها':'عنه'),href:'#/companion/'+c.id})),
