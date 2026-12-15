@@ -1,3 +1,4 @@
+import{PROFILE_SECTIONS,companionCompleteness,companionSections}from'../data/companions.js';
 // Historical coverage tracker: completeness is COMPUTED from registry data.
 // A short article is never "complete": deep status requires every criterion.
 export const COMPLETENESS_CRITERIA={
@@ -20,11 +21,12 @@ export function completenessOf(item,kind){
   :(item.narrative||item.overview||'');
  if(textLen(narrative)<c.minNarrativeChars)missing.push('narrative>='+c.minNarrativeChars+'chars');
  for(const f of c.detailedRequired){const v=item.detailed?.[f]??item[f];if(v==null||v===''||(Array.isArray(v)&&!v.length))missing.push('detailed.'+f)}
+ const sectionInfo=kind==='companion'?companionCompleteness(item):null;
  const reviewed=item.verification==='verified'||item.verification?.sourcesChecked===true;
  if(!reviewed)missing.push('verification');
  const declared=item.status||'pending-research';
  const computed=missing.length===0?'deep':(declared==='pending-research'?'pending-research':'partial');
- return{declared,computed,missing,complete:computed==='deep',
+ return{declared,computed,missing,complete:computed==='deep',sectionPercent:sectionInfo?.percent??null,sectionInfo,
   honest:!(declared==='deep'&&computed!=='deep')};
 }
 export function coverageReport({ghazawat=[],saraya=[],companions=[],sources=[],locations=[]}={}){
@@ -43,10 +45,22 @@ export function coverageReport({ghazawat=[],saraya=[],companions=[],sources=[],l
   if(g>24)gaps.push({from:sorted[i-1].id,to:sorted[i].id,months:g})}
  const byCategory={};for(const c of companions)for(const cat of c.categories||[])byCategory[cat]=(byCategory[cat]||0)+1;
  const byPeriod={};for(const e of[...ghazawat,...saraya]){const y=e.dateSort?Math.floor(e.dateSort/12):'?';byPeriod[y+'هـ']=(byPeriod[y+'هـ']||0)+1}
+ const compSections=companions.map(c=>({id:c.id,name:c.name,...companionCompleteness(c)}));
+ const bySection={};for(const def of PROFILE_SECTIONS){const rows=companions.map(c=>companionSections(c).find(x=>x.id===def.id));
+  bySection[def.id]={ar:def.ar,filled:rows.filter(x=>x.status==='filled').length,
+   pending:rows.filter(x=>x.status==='pending').length,na:rows.filter(x=>x.status==='na').length}}
+ const sourcesCoverage={byCategory:{},byPriority:{},
+  backbone:sources.filter(x=>x.backbone).length,core:sources.filter(x=>x.core).length,
+  primary:sources.filter(x=>x.primary).length};
+ for(const x of sources){for(const c of x.categories||[])sourcesCoverage.byCategory[c]=(sourcesCoverage.byCategory[c]||0)+1;
+  if(x.priority)sourcesCoverage.byPriority[x.priority]=(sourcesCoverage.byPriority[x.priority]||0)+1}
  return{generatedAt:new Date().toISOString(),
   totals:{ghazawat:ghazawat.length,saraya:saraya.length,biographies:companions.length,sources:sources.length,locations:locations.length,
    events:ghazawat.length+saraya.length},
   ghazawat:tally(ghazawat,'ghazwa'),saraya:tally(saraya,'sariyya'),companions:tally(companions,'companion'),
+  companionsSections:{averagePercent:compSections.length?Math.round(compSections.reduce((a,x)=>a+x.percent,0)/compSections.length):0,
+   completeFiles:compSections.filter(x=>x.percent===100).length,files:compSections,bySection},
+  sourcesCoverage,
   duplicates:[...dupCheck(ghazawat),...dupCheck(saraya),...dupCheck(companions)],
   unconnected,chronologyGaps:gaps,byCompanionCategory:byCategory,byHijriYear:byPeriod,
   criteria:COMPLETENESS_CRITERIA,
