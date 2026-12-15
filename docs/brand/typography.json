@@ -1,0 +1,98 @@
+{
+  "fonts": {
+    "display": {
+      "family": "Cairo",
+      "use": "Main Arabic headings and branding",
+      "fallback": [
+        "Tajawal",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "body": {
+      "family": "Tajawal",
+      "use": "Interface and body text",
+      "fallback": [
+        "Cairo",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "quote": {
+      "family": "Amiri",
+      "use": "Heritage quotations",
+      "fallback": [
+        "Noto Naskh Arabic",
+        "serif"
+      ]
+    },
+    "quran": {
+      "family": "Amiri Quran",
+      "use": "Qur'anic text .quran-text, line-height 2.35 for diacritics",
+      "fallback": [
+        "Scheherazade New",
+        "Amiri",
+        "Noto Naskh Arabic",
+        "serif"
+      ]
+    },
+    "hadith": {
+      "family": "Amiri",
+      "use": "Hadith quotes .hadith-quote with reference footer",
+      "fallback": [
+        "Scheherazade New",
+        "Noto Naskh Arabic",
+        "serif"
+      ]
+    },
+    "reference": {
+      "family": "Tajawal",
+      "use": "References, takhrij, metadata",
+      "fallback": [
+        "Cairo",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "english": {
+      "family": "Inter",
+      "use": "English interface",
+      "fallback": [
+        "Tajawal",
+        "system-ui",
+        "sans-serif"
+      ]
+    }
+  },
+  "roles": {
+    ".quran-text": {
+      "size": "clamp(1.35rem,3.5vw,1.8rem)",
+      "lineHeight": 2.35
+    },
+    ".hadith-quote": {
+      "size": "1.2rem",
+      "lineHeight": 2.2
+    },
+    ".reference-text": {
+      "size": "14px",
+      "lineHeight": 1.9
+    },
+    ".article-body": {
+      "size": "1.06rem",
+      "lineHeight": 2.1,
+      "maxWidth": "46rem"
+    },
+    ".timeline-date": {
+      "font": "Cairo",
+      "weight": 700
+    },
+    ".card-meta": {
+      "size": "12px",
+      "lineHeight": 1.8
+    }
+  },
+  "rtl": {
+    "arabicLineHeight": 1.9,
+    "note": "Never compress Arabic line-height in diacritized text; kasra in سِراج needs tall line box."
+  }
+}

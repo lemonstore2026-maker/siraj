@@ -1,0 +1,97 @@
+/* SIRAJ design tokens — enhanced palette (2026-12-15).
+   Identity source of truth remains identity/ (untouched). Legacy
+   --siraj-* names/values are preserved; proposed palette is adopted as
+   expanded primary/secondary/neutral/accent/semantic scales and mapped
+   onto semantic --color-* tokens. See docs/BRAND.md + CONTRAST-REPORT.md.
+   Rule: decorative gold (#C6A15B) is never small body text on ivory
+   (2.28:1); use --color-accent-text (#7A5A24, 5.96:1) instead. */
+:root {
+  color-scheme: light;
+  --siraj-emerald-50: #EEF5F2; --siraj-emerald-100: #D5E7E0;
+  --siraj-emerald-200: #AACFC2; --siraj-emerald-300: #78AFA0;
+  --siraj-emerald-400: #3F7F6D; --siraj-emerald-500: #1E6654;
+  --siraj-emerald-600: #124C3D; --siraj-emerald-700: #0E3D31;
+  --siraj-emerald-800: #0B3028; --siraj-emerald-900: #07201B;
+  --siraj-ivory: #F7F3E9; --siraj-sand: #E8DDC7;
+  --siraj-charcoal: #242923; --siraj-gold: #C5A15B;
+  --siraj-gold-light: #E6D5A8; --siraj-gold-text: #8A6A2E;
+
+  --primary-50: #EEF6F2; --primary-100: #D7EAE1; --primary-200: #AFD3C2;
+  --primary-300: #7FB49E; --primary-400: #4E8A72; --primary-500: #2A6E58;
+  --primary-600: #145747; --primary-700: #124C3D;
+  --primary-800: #0E3D31; --primary-900: #092F27;
+
+  --secondary-sage: #6F9B85; --secondary-sage-text: #3F6B55;
+  --secondary-teal: #4F9690; --secondary-teal-text: #2F6B66;
+  --secondary-turquoise: #78AFA0;
+
+  --neutral-ivory: #FAF8F1; --neutral-warm-white: #FFFDF8;
+  --neutral-parchment: #EFE7D7; --neutral-sand: #E8DDC7;
+  --neutral-charcoal: #252B28; --neutral-slate: #727B75;
+  --neutral-slate-text: #5C665F;
+
+  --accent-gold: #C6A15B; --accent-champagne: #E7D5A8;
+  --accent-gold-text: #7A5A24; --accent-gold-dark: #A9823F;
+
+  --semantic-success: #1E6654; --semantic-success-bg: #E3F0EA;
+  --semantic-warning: #7A5A24; --semantic-warning-bg: #F6ECD4;
+  --semantic-error: #B3372F; --semantic-error-bg: #F9E8E4;
+  --semantic-info: #2F5D7C; --semantic-info-bg: #E4EEF4;
+
+  --color-bg: var(--neutral-ivory);
+  --color-bg-subtle: var(--neutral-parchment);
+  --color-surface: var(--neutral-warm-white);
+  --color-surface-2: var(--neutral-parchment);
+  --color-text: var(--neutral-charcoal);
+  --color-text-secondary: var(--neutral-slate-text);
+  --color-muted: var(--neutral-slate-text);
+  --color-text-on-brand: var(--neutral-ivory);
+  --color-brand: var(--primary-600);
+  --color-brand-hover: var(--primary-700);
+  --color-brand-active: var(--primary-900);
+  --color-accent: var(--accent-gold);
+  --color-accent-text: var(--accent-gold-text);
+  --color-border: #D9CFB8;
+  --color-border-strong: #B9A87F;
+  --color-focus: var(--primary-600);
+  --color-success: var(--semantic-success); --color-success-bg: var(--semantic-success-bg);
+  --color-warning: var(--semantic-warning); --color-warning-bg: var(--semantic-warning-bg);
+  --color-danger: var(--semantic-error); --color-danger-bg: var(--semantic-error-bg);
+  --color-info: var(--semantic-info); --color-info-bg: var(--semantic-info-bg);
+
+  --font-display: "Cairo", "Tajawal", system-ui, sans-serif;
+  --font-body: "Tajawal", "Cairo", system-ui, sans-serif;
+  --font-quote: "Amiri", "Noto Naskh Arabic", serif;
+  --font-quran: "Amiri Quran", "Scheherazade New", "Amiri", "Noto Naskh Arabic", serif;
+  --font-hadith: "Amiri", "Scheherazade New", "Noto Naskh Arabic", serif;
+  --font-reference: "Tajawal", "Cairo", system-ui, sans-serif;
+  --font-en: "Inter", "Tajawal", system-ui, sans-serif;
+
+  --fs-display: 56px; --fs-h1: 40px; --fs-h2: 32px; --fs-h3: 24px;
+  --fs-h4: 20px; --fs-body-lg: 18px; --fs-body: 16px;
+  --fs-body-sm: 14px; --fs-caption: 12px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px;
+  --space-16: 64px; --space-24: 96px;
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px;
+  --radius-xl: 16px; --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(9, 47, 39, 0.08);
+  --shadow-md: 0 4px 12px rgba(9, 47, 39, 0.10);
+  --shadow-lg: 0 12px 32px rgba(9, 47, 39, 0.14);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #101B18; --color-bg-subtle: #20352D;
+  --color-surface: #192923; --color-surface-2: #20352D;
+  --color-text: #F7F3E9; --color-text-secondary: #B6C2BA;
+  --color-muted: #B6C2BA; --color-text-on-brand: #101B18;
+  --color-brand: #78AFA0; --color-brand-hover: #AFD3C2;
+  --color-brand-active: #78AFA0;
+  --color-accent: #D5B46E; --color-accent-text: #D5B46E;
+  --color-border: #30463C; --color-border-strong: #4A6558;
+  --color-focus: #D5B46E;
+  --color-success: #78AFA0; --color-success-bg: rgba(30, 102, 84, 0.35);
+  --color-warning: #E7D5A8; --color-warning-bg: rgba(198, 161, 91, 0.20);
+  --color-danger: #F0A49C; --color-danger-bg: rgba(179, 55, 47, 0.28);
+  --color-info: #9CC3DE; --color-info-bg: rgba(47, 93, 124, 0.32);
+}
