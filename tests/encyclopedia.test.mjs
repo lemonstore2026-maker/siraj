@@ -1,8 +1,8 @@
 import{test}from'node:test';import assert from'node:assert/strict';
 import{existsSync,statSync,readFileSync}from'node:fs';
 import{STORIES,TIMELINE}from'../src/data/content.js';
-import{COMPANIONS,COMPANION_CATEGORIES,companionQuiz}from'../src/data/companions.js';
-import{GHAZAWAT,SARAYA,SOURCES,LOCATIONS}from'../src/data/encyclopedia.js';
+import{COMPANIONS,COMPANION_CATEGORIES,companionQuiz,PROFILE_SECTIONS,companionSections,companionCompleteness}from'../src/data/companions.js';
+import{GHAZAWAT,SARAYA,SOURCES,LOCATIONS,SOURCE_CATEGORIES,SOURCE_PRIORITIES}from'../src/data/encyclopedia.js';
 import{validateContent}from'../src/services/validation.js';
 import{completenessOf,coverageReport}from'../src/services/coverage.js';
 const root=new URL('../',import.meta.url).pathname;
@@ -64,7 +64,7 @@ test('coverage: short article never complete; report computes from data',()=>{
  assert.equal(rep.ghazawat.deep+rep.ghazawat.partial+rep.ghazawat['pending-research'],GHAZAWAT.length);
  assert.deepEqual(rep.unconnected,[])});
 test('sources library: اعتماد core set (Quran primary + 9 core) + auxiliary',()=>{
- assert.ok(SOURCES.length>=13);
+ assert.ok(SOURCES.length>=32,SOURCES.length);
  const core=SOURCES.filter(s=>s.core);
  assert.equal(core.length,9,'core اعتماد books');
  assert.deepEqual(core.map(s=>s.id).sort(),
@@ -75,7 +75,7 @@ test('sources library: اعتماد core set (Quran primary + 9 core) + auxiliar
  assert.match(ali.title,/صحيح السيرة النبوية/);assert.match(ali.author,/إبراهيم العلي/);
  assert.match(ali.reliability,/ولا يغني عن المصادر الأصلية/);
  assert.match(SOURCES.find(s=>s.id==='waqidi').reliability,/متكلَّم فيه/);
- for(const id of['mubarakpuri','ibn-hajar-fath','ibn-hajar-isaba']){
+ for(const id of['mubarakpuri','ibn-hajar-fath']){
   const aux=SOURCES.find(s=>s.id===id);assert.ok(aux&&!aux.core,id+' auxiliary')}
  for(const s of SOURCES)assert.ok(s.reliability&&s.tier,s.id);
  const enc=readFileSync(root+'src/pages/encyclopedia.js','utf8');
@@ -91,3 +91,108 @@ test('encyclopedia routes registered + schema tables',()=>{
  for(const t of['companions','companion_categories','companion_relations','companion_revisions',
   'historical_events','event_participants','locations','sources','article_sources','relations'])
   assert.ok(sql.includes('public.'+t),t)});
+
+test('companions sources: 6-book backbone, priorities, categories, grouped page',()=>{
+ const backbone=SOURCES.filter(x=>x.backbone).map(x=>x.id).sort();
+ assert.deepEqual(backbone,['abu-nuaym-maarifa','ibn-abd-al-barr-istiaab','ibn-al-athir-usd',
+  'ibn-hajar-isaba','ibn-manda-maarifa','ibn-sad']);
+ const essential=SOURCES.filter(x=>x.priority==='essential').map(x=>x.id).sort();
+ assert.deepEqual(essential,['ibn-abd-al-barr-istiaab','ibn-al-athir-usd','ibn-hajar-isaba','ibn-sad']);
+ for(const id of['dhahabi-siyar','dhahabi-tarikh-islam','ibn-asakir-tarikh-dimashq','abu-nuaym-maarifa'])
+  assert.equal(SOURCES.find(x=>x.id===id).priority,'expansion',id);
+ for(const id of['ahmad-fadail','nasai-fadail','daraqutni-fadail','abu-nuaym-fadail']){
+  const x=SOURCES.find(s=>s.id===id);assert.ok(x.categories.includes('virtues'),id);
+  assert.match(x.importance,/لا في بناء السيرة الزمنية|لا لبناء السيرة الزمنية/,id)}
+ for(const id of['musnad-ahmad','abu-dawud','tirmidhi','nasai-sunan','ibn-majah','ibn-hazm-jamhara','bukhari','muslim'])
+  assert.ok(SOURCES.find(x=>x.id===id).categories.includes('hadith-verification'),id);
+ const catIds=new Set(SOURCE_CATEGORIES.map(c=>c.id)),prioIds=new Set(SOURCE_PRIORITIES.map(c=>c.id));
+ for(const x of SOURCES){assert.ok(x.categories?.length&&x.categories.every(c=>catIds.has(c)),x.id+' categories');
+  assert.ok(prioIds.has(x.priority),x.id+' priority');assert.ok(x.importance,x.id+' importance')}
+ for(const c of SOURCE_CATEGORIES)assert.ok(SOURCES.some(x=>x.categories.includes(c.id)),'empty category '+c.id);
+ assert.match(SOURCES.find(x=>x.id==='dhahabi-siyar').importance,/نقد الروايات/);
+ assert.match(SOURCES.find(x=>x.id==='ibn-asakir-tarikh-dimashq').importance,/نقد الروايات/);
+ const enc=readFileSync(root+'src/pages/encyclopedia.js','utf8');
+ for(const t of['العمود الفقري لتراجم الصحابة','سير وتراجم موسعة','فضائل الصحابة ومناقبهم','التحقق الحديثي والأنساب','أساسية جدًا','قسم الصحابيات'])
+  assert.ok(enc.includes(t),t);
+ const policy=readFileSync(root+'docs/SOURCES-POLICY.md','utf8');
+ assert.match(policy,/العمود الفقري/);assert.match(policy,/أم عمارة/);assert.match(policy,/20 قسمًا/)});
+test('female companions >=12, Mahmoud list present, Nusayba=Umm Amara single profile',()=>{
+ const women=COMPANIONS.filter(c=>c.gender==='female');
+ assert.ok(women.length>=12,women.length);
+ for(const id of['khadija','aisha','hafsa','umm-salama','fatima','asma','nusayba','sumayya',
+  'shifa-bint-abdullah','umm-sulaym','safiyya-bint-abd-al-muttalib'])
+  assert.ok(women.some(c=>c.id===id),id);
+ const nusayba=COMPANIONS.filter(c=>c.name.includes('نسيبة')||c.kunya==='أم عمارة');
+ assert.equal(nusayba.length,1,'Nusayba/Umm Amara must be one profile');
+ assert.match(nusayba[0].name,/نسيبة بنت كعب/);assert.equal(nusayba[0].kunya,'أم عمارة');
+ for(const c of women){assert.ok(c.categories.includes('women'),c.id);
+  assert.ok(c.references.length>=3,c.id+' references')}});
+test('20-section profile files: Umar complete, completeness computed honestly',()=>{
+ assert.equal(PROFILE_SECTIONS.length,20);
+ const umar=COMPANIONS.find(c=>c.id==='umar');
+ const secs=companionSections(umar);
+ assert.equal(secs.length,20);
+ assert.ok(secs.every(x=>x.status==='filled'&&x.body.length>40),
+  secs.filter(x=>x.status!=='filled').map(x=>x.id).join(','));
+ assert.equal(companionCompleteness(umar).percent,100);
+ for(const c of COMPANIONS){const k=companionCompleteness(c),ss=companionSections(c);
+  assert.equal(ss.length,20,c.id);assert.equal(k.filled+k.pending,k.applicable,c.id);
+  assert.equal(k.applicable+k.na,20,c.id);
+  assert.equal(k.percent,Math.round(k.filled/k.applicable*100),c.id);
+  for(const x of ss)assert.ok(['filled','pending','na'].includes(x.status),c.id+' '+x.id);
+  if(c.id!=='umar')assert.ok(k.percent<100||k.pending===0,c.id)}
+ const khadija=companionSections(COMPANIONS.find(c=>c.id==='khadija'));
+ assert.equal(khadija.find(x=>x.id==='ghazawat').status,'na','died before Hijra');
+ assert.equal(khadija.find(x=>x.id==='hijra').status,'na');
+ const enc=readFileSync(root+'src/pages/encyclopedia.js','utf8');
+ assert.match(enc,/ملف مستقل من 20 قسمًا/);assert.match(enc,/data-section-link/);
+ assert.match(enc,/قيد البحث/);assert.match(enc,/غير منطبق/);
+ const adm=readFileSync(root+'src/pages/admin.js','utf8');
+ assert.match(adm,/أقسام الملف العشرون/);assert.match(adm,/اكتمال ملفات الصحابة بالأقسام العشرين/);
+ assert.match(adm,/تغطية المصادر/)});
+test('coverage: companion sections + sources coverage computed',()=>{
+ const rep=coverageReport({ghazawat:GHAZAWAT,saraya:SARAYA,companions:COMPANIONS,sources:SOURCES,locations:LOCATIONS});
+ assert.equal(rep.companionsSections.files.length,COMPANIONS.length);
+ assert.ok(rep.companionsSections.averagePercent>0&&rep.companionsSections.averagePercent<100);
+ assert.equal(rep.companionsSections.completeFiles,1,'only Umar exemplar complete');
+ assert.equal(Object.keys(rep.companionsSections.bySection).length,20);
+ for(const x of Object.values(rep.companionsSections.bySection))
+  assert.equal(x.filled+x.pending+x.na,COMPANIONS.length);
+ assert.equal(rep.sourcesCoverage.backbone,6);assert.equal(rep.sourcesCoverage.core,9);
+ assert.equal(rep.sourcesCoverage.byCategory['companions-backbone'],6);
+ assert.equal(rep.sourcesCoverage.byCategory.virtues,4);
+ assert.equal(rep.sourcesCoverage.byPriority.essential,4)});
+test('design system: expanded tokens, dark theme, heritage + typography roles',()=>{
+ const tokens=readFileSync(root+'src/design-system/tokens.css','utf8');
+ for(const t of['--siraj-emerald-600: #124C3D','--primary-600: #145747','--primary-900: #092F27',
+  '--secondary-sage: #6F9B85','--secondary-teal: #4F9690','--accent-gold: #C6A15B',
+  '--accent-champagne: #E7D5A8','--neutral-ivory: #FAF8F1','--neutral-parchment: #EFE7D7',
+  '--semantic-success','--semantic-warning','--semantic-error','--semantic-info',
+  '--font-quran','Scheherazade New','--color-bg: #101B18','--color-surface: #192923',
+  '--color-surface-2: #20352D','--color-text-secondary: #B6C2BA','--color-accent: #D5B46E',
+  '--color-border: #30463C'])
+  assert.ok(tokens.includes(t),t);
+ const styles=readFileSync(root+'src/design-system/styles.css','utf8');
+ for(const c of['.quran-text','.hadith-quote','.reference-text','.article-body','.timeline-date',
+  '.card-meta','.heritage-pattern','.arch-ornament','.manuscript-card','.section-ornament',
+  '.archival-badge','.tabs','.badge-info','.biography-card','.event-card','.source-card'])
+  assert.ok(styles.includes(c),c);
+ const pub=readFileSync(root+'src/pages/public.js','utf8');
+ assert.match(pub,/مفاهيم شعار بديلة/);assert.match(pub,/الشعار الحالي المعتمد/);
+ assert.match(pub,/identity\/concepts\//)});
+test('logo concepts exist, identity originals untouched',()=>{
+ const concepts=['concept-a-central-light','concept-b-lamp-arch','concept-c-horizontal',
+  'concept-d-stacked','concept-e-symbol-only','concept-f-monochrome','concept-g-app-icon','concept-h-wordmark'];
+ for(const c of concepts){const f=root+'identity/concepts/'+c+'.svg';
+  assert.ok(existsSync(f),c);assert.match(readFileSync(f,'utf8'),/<svg/)}
+ for(const f of['siraj-symbol.svg','siraj-horizontal.svg','siraj-app-icon.svg','colors.json','typography.json','design-tokens.css'])
+  assert.equal(readFileSync(root+'identity/'+f,'utf8'),readFileSync(root+'assets/identity/'+f,'utf8'),f+' untouched copy');
+ const brand=JSON.parse(readFileSync(root+'docs/brand/colors.json','utf8'));
+ assert.equal(brand.primary['600'],'#145747');assert.equal(brand.dark?.background||brand.themes.dark.background,'#101B18');
+ assert.ok(existsSync(root+'docs/BRAND.md'));assert.ok(existsSync(root+'docs/CONTRAST-REPORT.md'));
+ assert.match(readFileSync(root+'docs/CONTRAST-REPORT.md','utf8'),/فاشلة متبقية.*: 0/)});
+test('icon system: consistent stroke/size, section icons present',()=>{
+ const icons=readFileSync(root+'src/components/icons.js','utf8');
+ assert.match(icons,/stroke-width="\$\{stroke\}"/);assert.match(icons,/stroke=1\.8/);
+ for(const n of['lamp','arch','star8','quote','pin','feather','scale','graduation','compass','book-open','info','warning','check-circle','swords','mosque','family'])
+  assert.ok(icons.includes(n+':')||icons.includes("'"+n+"'"),n)});
