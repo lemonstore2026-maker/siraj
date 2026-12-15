@@ -4,6 +4,8 @@ import{Login,Register,Verify,Recover}from'./pages/auth.js';
 import{Dashboard}from'./pages/dashboard.js';
 import{Admin}from'./pages/admin.js';
 import{Companions,CompanionPage,Ghazawat,GhazwaPage,Saraya,SariyyaPage,Sources,Locations}from'./pages/encyclopedia.js';
+import{QuranIndex,SurahPage}from'./pages/quran.js';
+import{SURAHS}from'./data/quran.js';
 import{session,logout}from'./services/auth.js';
 import{published,settings,publishedCompanions,ghazawat,saraya,sourcesLib}from'./services/repository.js';
 import{notificationsOf}from'./services/learning.js';
@@ -11,17 +13,18 @@ import{esc,toast,modal,skeleton}from'./components/ui.js';
 import{icon}from'./components/icons.js';
 import{t,lang,setLang}from'./services/i18n.js';
 import'./services/logger.js';
-const ROUTES={'':[Home,'الرئيسية'],'about':[About,'عن سِراج'],'library':[Library,'المكتبة التعليمية'],'timeline':[TimelinePage,'الخط الزمني للسيرة'],'stories':[Stories,'القصص'],'companions':[Companions,'موسوعة الصحابة والصحابيات'],'ghazawat':[Ghazawat,'موسوعة الغزوات'],'saraya':[Saraya,'السرايا والبعوث'],'sources':[Sources,'مكتبة المصادر'],'locations':[Locations,'أماكن السيرة'],'contact':[Contact,'تواصل معنا'],'privacy':[Legal('privacy'),'سياسة الخصوصية'],'terms':[Legal('terms'),'شروط الاستخدام'],'disclaimer':[Legal('disclaimer'),'إخلاء مسؤولية المحتوى'],'design-system':[DesignSystem,'نظام التصميم'],'login':[Login,'تسجيل الدخول'],'register':[Register,'إنشاء حساب'],'verify':[Verify,'تأكيد البريد'],'recover':[Recover,'استعادة كلمة المرور'],'dashboard':[Dashboard,'لوحتي'],'admin':[Admin,'لوحة الإدارة']};
-const PARAM_ROUTES=[[/^lesson\/(.+)$/,LessonPage,'درس'],[/^story\/(.+)$/,LessonPage,'قصة'],[/^path\/(.+)$/,PathPage,'مسار تعليمي'],[/^quiz\/(.+)$/,QuizPage,'اختبار تفاعلي'],[/^companion\/(.+)$/,CompanionPage,'سيرة صحابي'],[/^ghazwa\/(.+)$/,GhazwaPage,'غزوة'],[/^sariyya\/(.+)$/,SariyyaPage,'سرية']];
+const ROUTES={'':[Home,'الرئيسية'],'about':[About,'عن سِراج'],'library':[Library,'المكتبة التعليمية'],'timeline':[TimelinePage,'الخط الزمني للسيرة'],'stories':[Stories,'القصص'],'quran':[QuranIndex,'القرآن الكريم'],'companions':[Companions,'موسوعة الصحابة والصحابيات'],'ghazawat':[Ghazawat,'موسوعة الغزوات'],'saraya':[Saraya,'السرايا والبعوث'],'sources':[Sources,'مكتبة المصادر'],'locations':[Locations,'أماكن السيرة'],'contact':[Contact,'تواصل معنا'],'privacy':[Legal('privacy'),'سياسة الخصوصية'],'terms':[Legal('terms'),'شروط الاستخدام'],'disclaimer':[Legal('disclaimer'),'إخلاء مسؤولية المحتوى'],'design-system':[DesignSystem,'نظام التصميم'],'login':[Login,'تسجيل الدخول'],'register':[Register,'إنشاء حساب'],'verify':[Verify,'تأكيد البريد'],'recover':[Recover,'استعادة كلمة المرور'],'dashboard':[Dashboard,'لوحتي'],'admin':[Admin,'لوحة الإدارة']};
+const PARAM_ROUTES=[[/^lesson\/(.+)$/,LessonPage,'درس'],[/^story\/(.+)$/,LessonPage,'قصة'],[/^path\/(.+)$/,PathPage,'مسار تعليمي'],[/^quiz\/(.+)$/,QuizPage,'اختبار تفاعلي'],[/^companion\/(.+)$/,CompanionPage,'سيرة صحابي'],[/^ghazwa\/(.+)$/,GhazwaPage,'غزوة'],[/^sariyya\/(.+)$/,SariyyaPage,'سرية'],[/^quran\/(\d+)$/,SurahPage,'سورة من القرآن الكريم']];
 let theme=localStorage.getItem('siraj.theme')||'light';document.documentElement.dataset.theme=theme;
 function parse(){const h=location.hash.replace(/^#\/?/,'');const[path,qs]=h.split('?');return{path:path||'',query:new URLSearchParams(qs||'')}}
-function shell(user,path,content){const nav=[['',t('home')],['library',t('library')],['companions','الصحابة'],['ghazawat','الغزوات'],['timeline',t('timeline')],['stories',t('stories')],['about',t('about')],['contact',t('contact')]];
+function shell(user,path,content){const nav=[['',t('home')],['quran','القرآن الكريم'],['library',t('library')],['companions','الصحابة'],['ghazawat','الغزوات'],['timeline',t('timeline')],['stories',t('stories')],['about',t('about')],['contact',t('contact')]];
 const unread=user?notificationsOf(user.id).filter(n=>!n.read).length:0;
 return`<header class="site-header"><div class="container header-inner">
 <button class="icon-btn nav-toggle" id="drawer-btn" aria-label="فتح القائمة">${icon('menu')}</button>
 <a class="brand" href="#/"><img src="assets/identity/siraj-symbol.svg" alt=""><span>سِراج<small>SIRAJ</small></span></a>
 <nav class="main-nav" aria-label="التنقل الرئيسي">${nav.map(n=>`<a class="nav-link ${path===n[0]?'active':''}" href="#/${n[0]}">${n[1]}</a>`).join('')}</nav>
 <div class="header-actions">
+<a class="btn btn-gold btn-sm quran-nav-btn" href="#/quran" aria-label="القرآن الكريم">${icon('book-open',16)} القرآن الكريم</a>
 <button class="icon-btn" id="search-btn" aria-label="${t('search')}">${icon('search')}</button>
 <button class="icon-btn" id="theme-btn" aria-label="الوضع الليلي/النهاري">${icon(theme==='dark'?'sun':'moon')}</button>
 <button class="icon-btn" id="lang-btn" aria-label="Language">${icon('globe')}<span>${lang==='ar'?'EN':'ع'}</span></button>
@@ -37,9 +40,10 @@ ${user?`<a class="side-link" href="#/dashboard">${t('dashboard')}</a>${['admin',
 <a class="side-link" href="#/design-system">${t('design')}</a></nav></aside>
 ${lang==='en'?`<div class="announcement" dir="ltr">${t('enNote')}</div>`:''}
 <main id="main" tabindex="-1">${content}</main>
+<a class="quran-fab" href="#/quran" aria-label="القرآن الكريم">${icon('book-open',22)}<span>القرآن</span></a>
 <footer class="site-footer"><div class="container footer-grid">
 <div><img src="assets/identity/siraj-horizontal.svg" alt="سِراج SIRAJ" class="footer-logo"><p>منصة عربية لتعليم سيرة النبي محمد ﷺ والتاريخ الإسلامي بمصادر موثقة.</p></div>
-<nav aria-label="روابط المنصة"><h3>المنصة</h3><a href="#/about">عن سِراج</a><a href="#/library">المكتبة</a><a href="#/timeline">الخط الزمني</a><a href="#/stories">القصص</a><a href="#/companions">موسوعة الصحابة</a><a href="#/ghazawat">الغزوات</a><a href="#/saraya">السرايا</a><a href="#/sources">المصادر</a><a href="#/locations">الأماكن</a></nav>
+<nav aria-label="روابط المنصة"><h3>المنصة</h3><a href="#/quran">القرآن الكريم</a><a href="#/about">عن سِراج</a><a href="#/library">المكتبة</a><a href="#/timeline">الخط الزمني</a><a href="#/stories">القصص</a><a href="#/companions">موسوعة الصحابة</a><a href="#/ghazawat">الغزوات</a><a href="#/saraya">السرايا</a><a href="#/sources">المصادر</a><a href="#/locations">الأماكن</a></nav>
 <nav aria-label="روابط التعلم"><h3>التعلم</h3><a href="#/register">إنشاء حساب</a><a href="#/dashboard">لوحتي</a><a href="#/design-system">نظام التصميم</a><a href="#/contact">تواصل</a></nav>
 <nav aria-label="روابط قانونية"><h3>قانوني</h3><a href="#/privacy">الخصوصية</a><a href="#/terms">الشروط</a><a href="#/disclaimer">إخلاء المسؤولية</a></nav>
 </div><div class="container footer-bottom">© 2026 سِراج SIRAJ — محتوى موثق بالمصادر، وأغلفة هندسية لا تصوّر النبي ﷺ.</div></footer>`}
@@ -66,6 +70,7 @@ input.addEventListener('input',()=>{const q=input.value.trim();const res=q?[...p
 ...publishedCompanions().filter(c=>(c.name+(c.kunya||'')).includes(q)).map(c=>({title:c.name+' رضي الله '+(c.gender==='female'?'عنها':'عنه'),href:'#/companion/'+c.id})),
 ...ghazawat().filter(e=>e.name.includes(q)).map(e=>({title:e.name,href:'#/ghazwa/'+e.id})),
 ...saraya().filter(e=>e.name.includes(q)).map(e=>({title:e.name,href:'#/sariyya/'+e.id})),
+...SURAHS.filter(s=>s.name.includes(q)||('سورة '+s.name).includes(q)).map(s=>({title:'سورة '+s.name,href:'#/quran/'+s.n})),
 ...sourcesLib().filter(x=>(x.title+x.author).includes(q)).map(x=>({title:x.title,href:'#/sources?s='+x.id}))].slice(0,8):[];
 r.querySelector('#gs-results').innerHTML=res.map(i=>`<p><a href="${i.href}">${esc(i.title)}</a></p>`).join('')||(q?'<p class="text-muted">لا نتائج فورية.</p>':'');
 r.querySelectorAll('#gs-results a').forEach(a=>a.onclick=()=>document.getElementById('modal-root').innerHTML='')});
