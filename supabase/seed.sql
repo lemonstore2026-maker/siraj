@@ -101,3 +101,17 @@ insert into public.platform_settings (key, value, description, is_public) values
    'مراجعة المحتوى قبل النشر إلزامية (النشر للإدارة فقط دائمًا)', false),
   ('max_upload_mb', '50'::jsonb, 'الحد الأقصى لحجم الملف المرفوع بالميجابايت', false)
 on conflict (key) do nothing;
+
+-- Encyclopedia seed: classical sources (registry content itself is seeded
+-- from src/data/companions.js + src/data/encyclopedia.js via admin import).
+insert into public.sources (slug, title, author, death_ah, field, tier, verification, reliability) values
+  ('quran','القرآن الكريم','كلام الله تعالى',null,'قرآن','established','verified','المصدر الأول؛ يُستشهد بآياته في أحداث السيرة بنصها من المصحف.'),
+  ('bukhari','صحيح البخاري','محمد بن إسماعيل البخاري',256,'حديث','authentic-hadith','verified','أصح كتب الحديث عند جمهور المحدثين.'),
+  ('muslim','صحيح مسلم','مسلم بن الحجاج النيسابوري',261,'حديث','authentic-hadith','verified','ثاني الصحيحين عند جمهور المحدثين.'),
+  ('ibn-hisham','السيرة النبوية','ابن هشام',218,'سيرة','established','verified','تهذيب سيرة ابن إسحاق؛ أصل أساسي مع نقد رواياته.'),
+  ('ibn-sad','الطبقات الكبرى','ابن سعد',230,'تراجم ومغازي','established','verified','مصدر واسع للتراجم والمغازي مع اختلاف الأسانيد.'),
+  ('waqidi','المغازي','الواقدي',207,'مغازي','differing-chains','partial','مفيد في التفاصيل لكنه متكلم فيه عند المحدثين؛ لا يُعتمد منفردًا.'),
+  ('tabari','تاريخ الرسل والملوك','الطبري',310,'تاريخ','differing-chains','partial','يجمع الروايات بأسانيدها ويترك النقد للقارئ.'),
+  ('ibn-qayyim','زاد المعاد','ابن قيم الجوزية',751,'سيرة وفقه','established','verified','تحقيق وترجيح في وقائع السيرة وهدي النبي ﷺ.'),
+  ('ibn-kathir','البداية والنهاية','ابن كثير',774,'تاريخ وسيرة','established','verified','نقد للروايات وتمييز للصحيح من الضعيف غالبًا.')
+on conflict (slug) do nothing;

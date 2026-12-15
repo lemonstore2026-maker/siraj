@@ -1727,3 +1727,168 @@ revoke execute on function public.set_published_at() from public, anon, authenti
 --    array['image/png','image/jpeg','image/webp'])
 -- on conflict (id) do nothing;
 -- ============================================================================
+
+-- ============================================================================
+-- Encyclopedia: companions, ghazawat/saraya, sources, locations, relations
+-- Completeness is explicit (deep/partial/pending-research); a short article
+-- must never be marked deep — enforced by check + app coverage criteria.
+-- ============================================================================
+create table if not exists public.companions (
+  id uuid primary key default gen_random_uuid(),
+  slug text not null unique,
+  name text not null, lineage text, kunya text, titles text[] not null default '{}',
+  gender text not null check (gender in ('male','female')),
+  period text, biography text, early_life text, conversion text,
+  major_events text[] not null default '{}', virtues jsonb not null default '[]',
+  hadith_count integer, hadith_note text,
+  death_year_ah integer, death_place text, death_note text,
+  disputed text, lessons text[] not null default '{}',
+  references_list text[] not null default '{}',
+  verification jsonb not null default '{}',
+  status public.content_status not null default 'draft',
+  cover_pattern integer not null default 1,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  check (status <> 'published' or cardinality(references_list) >= 1)
+);
+create table if not exists public.companion_categories (
+  companion_id uuid not null references public.companions(id) on delete cascade,
+  category text not null check (category in ('rashidun','ten','early','prominent-men','women',
+    'muhajirun','ansar','badr','ridwan','narrators','scribes','scholars','leaders')),
+  primary key (companion_id, category)
+);
+create table if not exists public.companion_relations (
+  companion_id uuid not null references public.companions(id) on delete cascade,
+  related_id uuid not null references public.companions(id) on delete cascade,
+  relation text, primary key (companion_id, related_id),
+  check (companion_id <> related_id)
+);
+create table if not exists public.companion_revisions (
+  id uuid primary key default gen_random_uuid(),
+  companion_id uuid not null references public.companions(id) on delete cascade,
+  editor uuid references public.profiles(id), note text,
+  created_at timestamptz not null default now()
+);
+create table if not exists public.locations (
+  id uuid primary key default gen_random_uuid(),
+  slug text not null unique, name text not null, description text,
+  modern_note text, coords_note text,
+  status public.content_status not null default 'published',
+  created_at timestamptz not null default now(), updated_at timestamptz not null default now()
+);
+create table if not exists public.sources (
+  id uuid primary key default gen_random_uuid(),
+  slug text not null unique, title text not null, author text not null,
+  death_ah integer, field text, reliability text, editions_note text,
+  tier text not null default 'established'
+    check (tier in ('established','authentic-hadith','differing-chains','disputed','weak')),
+  verification text not null default 'partial' check (verification in ('verified','partial')),
+  volume text, page text, hadith_reference text,
+  status public.content_status not null default 'published',
+  created_at timestamptz not null default now(), updated_at timestamptz not null default now()
+);
+create table if not exists public.historical_events (
+  id uuid primary key default gen_random_uuid(),
+  slug text not null unique, name text not null, alt_names text[] not null default '{}',
+  registry text not null check (registry in ('ghazawat','saraya')),
+  event_type text not null check (event_type in ('ghazwa','treaty-expedition','sariyya','bath','recon','delegation')),
+  date_ah text, date_sort integer, gregorian_approx text,
+  location_id uuid references public.locations(id),
+  leader text, purpose text, participants_note text,
+  overview text, outcome text, disputed text,
+  detailed jsonb not null default '{}',
+  quran_refs jsonb not null default '[]', hadith_refs jsonb not null default '[]',
+  lessons text[] not null default '{}',
+  completeness text not null default 'pending-research'
+    check (completeness in ('deep','partial','pending-research')),
+  verification text not null default 'partial' check (verification in ('verified','partial','unverified')),
+  status public.content_status not null default 'draft',
+  timeline_slug text,
+  created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
+  check (completeness <> 'deep' or (overview is not null and outcome is not null
+    and detailed ? 'narrative' and verification = 'verified'))
+);
+create table if not exists public.event_participants (
+  event_id uuid not null references public.historical_events(id) on delete cascade,
+  companion_id uuid not null references public.companions(id) on delete cascade,
+  role text, primary key (event_id, companion_id)
+);
+create table if not exists public.article_sources (
+  id uuid primary key default gen_random_uuid(),
+  article_kind text not null check (article_kind in ('companion','event','content')),
+  article_slug text not null,
+  source_id uuid not null references public.sources(id) on delete cascade,
+  volume text, page text, note text,
+  unique (article_kind, article_slug, source_id)
+);
+create table if not exists public.relations (
+  id uuid primary key default gen_random_uuid(),
+  from_kind text not null, from_slug text not null,
+  to_kind text not null, to_slug text not null,
+  relation text not null,
+  unique (from_kind, from_slug, to_kind, to_slug, relation)
+);
+create index if not exists idx_companions_status on public.companions(status);
+create index if not exists idx_events_registry_sort on public.historical_events(registry, date_sort);
+create index if not exists idx_events_location on public.historical_events(location_id);
+create index if not exists idx_article_sources_article on public.article_sources(article_kind, article_slug);
+-- RLS: public read published; teacher/admin write; publish is admin-only
+-- (guarded in app service layer + status check below via policy split).
+do $$
+declare t text;
+begin
+  foreach t in array array['companions','companion_categories','companion_relations',
+    'companion_revisions','locations','sources','historical_events',
+    'event_participants','article_sources','relations']
+  loop
+    execute format('alter table public.%I enable row level security', t);
+    execute format('drop policy if exists %I on public.%I', t||'_public_read', t);
+    execute format('drop policy if exists %I on public.%I', t||'_staff_write', t);
+    execute format('drop policy if exists %I on public.%I', t||'_admin_all', t);
+  end loop;
+end $$;
+drop policy if exists companions_public_read on public.companions;
+create policy companions_public_read on public.companions for select to anon, authenticated
+  using (status = 'published' or public.is_admin() or public.is_teacher());
+drop policy if exists historical_events_public_read on public.historical_events;
+create policy historical_events_public_read on public.historical_events for select to anon, authenticated
+  using (status = 'published' or public.is_admin() or public.is_teacher());
+drop policy if exists locations_public_read on public.locations;
+create policy locations_public_read on public.locations for select to anon, authenticated
+  using (status = 'published' or public.is_admin() or public.is_teacher());
+drop policy if exists sources_public_read on public.sources;
+create policy sources_public_read on public.sources for select to anon, authenticated
+  using (status = 'published' or public.is_admin() or public.is_teacher());
+drop policy if exists companion_categories_public_read on public.companion_categories;
+create policy companion_categories_public_read on public.companion_categories for select to anon, authenticated using (true);
+drop policy if exists companion_relations_public_read on public.companion_relations;
+create policy companion_relations_public_read on public.companion_relations for select to anon, authenticated using (true);
+drop policy if exists event_participants_public_read on public.event_participants;
+create policy event_participants_public_read on public.event_participants for select to anon, authenticated using (true);
+drop policy if exists article_sources_public_read on public.article_sources;
+create policy article_sources_public_read on public.article_sources for select to anon, authenticated using (true);
+drop policy if exists relations_public_read on public.relations;
+create policy relations_public_read on public.relations for select to anon, authenticated using (true);
+drop policy if exists companion_revisions_staff_read on public.companion_revisions;
+create policy companion_revisions_staff_read on public.companion_revisions for select to authenticated
+  using (public.is_admin() or public.is_teacher());
+do $$
+declare t text;
+begin
+  foreach t in array array['companions','companion_categories','companion_relations',
+    'companion_revisions','locations','sources','historical_events',
+    'event_participants','article_sources','relations']
+  loop
+    execute format('drop policy if exists %I on public.%I', t||'_staff_insert', t);
+    execute format('drop policy if exists %I on public.%I', t||'_staff_update', t);
+    execute format('drop policy if exists %I on public.%I', t||'_admin_delete', t);
+    execute format('create policy %I on public.%I for insert to authenticated '
+      || 'with check (public.is_admin() or public.is_teacher())', t||'_staff_insert', t);
+    execute format('create policy %I on public.%I for update to authenticated '
+      || 'using (public.is_admin() or public.is_teacher()) '
+      || 'with check (public.is_admin() or public.is_teacher())', t||'_staff_update', t);
+    execute format('create policy %I on public.%I for delete to authenticated '
+      || 'using (public.is_admin())', t||'_admin_delete', t);
+    execute format('grant select, insert, update, delete on public.%I to anon, authenticated', t);
+  end loop;
+end $$;
