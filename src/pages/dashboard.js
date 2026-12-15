@@ -1,82 +1,65 @@
-import{esc,contentCard,pathCard,empty,statCard,toast,modal,ageName}from'../components/ui.js';
+// مكتبتي — personal reader library (informational platform, not an LMS).
+// Optional reader account: bookmarks, continue reading/listening, khatmah,
+// collections, new-content notifications, account. No points/badges/levels/
+// certificates/classes/assignments.
+import{esc,contentCard,pathCard,empty,statCard,toast}from'../components/ui.js';
 import{icon}from'../components/icons.js';
-import{paths,contentById,published,quizzes}from'../services/repository.js';
-import{BADGES,AGE_GROUPS}from'../data/content.js';
+import{paths,contentById,quizzes}from'../services/repository.js';
 import*as L from'../services/learning.js';
-import{updateProfile,users,publicUser}from'../services/auth.js';
-import{download}from'../services/store.js';
-const ROLE_AR={student:'طالب',parent:'ولي أمر',teacher:'معلم',admin:'مدير'};
-function tabsFor(u){const t=[['overview','نظرة عامة','home'],['paths','مساراتي','route'],['saved','المحفوظة','bookmark'],['collections','مجموعاتي','folder'],['achievements','الإنجازات','award'],['quizzes','نتائج الاختبارات','target'],['certificates','شهاداتي','scroll']];
-if(u.role==='student')t.push(['classes','فصولي وواجباتي','users']);
-if(u.role==='parent')t.push(['children','أبنائي','heart']);
-if(u.role==='teacher'||u.role==='admin')t.push(['teaching','التدريس والفصول','users']);
-t.push(['notifications','الإشعارات','bell'],['profile','ملفي وإعداداتي','settings']);return t}
-export function Dashboard(ctx){const u=ctx.user;if(!u)return`<section class="section container narrow">${empty('يلزم تسجيل الدخول','لوحتك الشخصية تحفظ تقدّمك وإنجازاتك.','#/login','تسجيل الدخول')}</section>`;
-const tab=ctx.query.get('tab')||'overview';const unread=L.notificationsOf(u.id).filter(n=>!n.read).length;
-return`<section class="section container"><div class="sidebar-layout"><aside class="sidebar" aria-label="لوحة المستخدم">
-<div class="card benefit"><div class="avatar">${esc(u.name.slice(0,1))}</div><h2>${esc(u.name)}</h2><p class="meta">${ROLE_AR[u.role]} — ${esc(u.email)}${u.verified?' — بريد مؤكد':' — <a href="#/verify">أكّد بريدك</a>'}</p>
-<p class="meta">رمز الربط: <strong>${esc(u.linkCode)}</strong></p>
-${u.role==='admin'?'<a class="btn btn-gold btn-sm" href="#/admin">لوحة إدارة المنصة</a>':''}</div>
-<nav>${tabsFor(u).map(x=>`<a class="side-link ${tab===x[0]?'active':''}" href="#/dashboard?tab=${x[0]}">${icon(x[2],18)} ${x[1]}${x[0]==='notifications'&&unread?` <span class="badge">${unread}</span>`:''}</a>`).join('')}</nav></aside>
+import{updateProfile}from'../services/auth.js';
+import{surahByNumber}from'../data/quran.js';
+const qget=(k,d)=>{try{const v=localStorage.getItem('siraj.quran.'+k);return v?JSON.parse(v):d}catch{return d}};
+const TABS=[['overview','مكتبتي','home'],['saved','محفوظاتي','bookmark'],['journeys','رحلاتي القصصية','route'],['collections','مجموعاتي','folder'],['notifications','إشعارات الجديد','bell'],['profile','حسابي','settings']];
+const LEGACY={paths:'journeys',achievements:'overview',certificates:'overview',classes:'overview',children:'overview',teaching:'overview',quizzes:'overview'};
+export function Dashboard(ctx){const u=ctx.user;
+if(!u)return`<section class="section container narrow">${empty('مكتبتي تحتاج حساب قارئ اختياري','كل حكايات سِراج وقصصه وموسوعاته مفتوحة للقراءة والاستماع دون حساب. الحساب فقط لحفظ محفوظاتك وموضع قراءتك وختمتك.','#/register','حساب قارئ اختياري')}</section>`;
+let tab=LEGACY[ctx.query.get('tab')]||ctx.query.get('tab')||'overview';
+if(!TABS.some(x=>x[0]===tab))tab='overview';
+const unread=L.notificationsOf(u.id).filter(n=>!n.read).length;
+return`<section class="section container"><div class="sidebar-layout"><aside class="sidebar" aria-label="مكتبتي">
+<div class="card benefit"><div class="avatar">${esc(u.name.slice(0,1))}</div><h2>${esc(u.name)}</h2><p class="meta">${u.role==='admin'?'مدير المحتوى':'قارئ'} — ${esc(u.email)}${u.verified?' — بريد مؤكد':' — <a href="#/verify">أكّد بريدك</a>'}</p>
+${u.role==='admin'?'<a class="btn btn-gold btn-sm" href="#/admin">إدارة المحتوى</a>':''}</div>
+<nav>${TABS.map(x=>`<a class="side-link ${tab===x[0]?'active':''}" href="#/dashboard?tab=${x[0]}">${icon(x[2],18)} ${x[1]}${x[0]==='notifications'&&unread?` <span class="badge">${unread}</span>`:''}</a>`).join('')}</nav></aside>
 <div class="dash-main">${renderTab(ctx,tab)}</div></div></section>`}
-function renderTab(ctx,tab){const u=ctx.user;const done=Object.entries(L.progressOf(u.id)).filter(([,p])=>p.completedAt);const pts=L.pointsOf(u.id);const lvl=L.levelOf(pts);
-if(tab==='overview'){const last=L.lastPosition(u.id);const lastItem=last&&contentById(last.lessonId);const goal=L.weeklyGoalOf(u.id);const wk=L.weeklyDone(u.id);
-return`<h1>أهلًا ${esc(u.name)}</h1><div class="stat-grid">${statCard('دروس مكتملة',done.length,'check')}${statCard('نقاطي',pts,'star')}${statCard('المستوى',lvl.level,'chart')}${statCard('أيام متتالية',L.streakOf(u.id),'flame')}${statCard('شارات',L.badgesOf(u.id).length,'award')}${statCard('شهادات',L.certificatesOf(u.id).length,'scroll')}</div>
-<div class="card benefit mt-6"><h2>تقدّم المستوى ${lvl.level}</h2><div class="progress"><div class="progress-bar" style="width:${lvl.into/lvl.next*100}%"></div></div><p class="meta">${lvl.into}/${lvl.next} نقطة للمستوى التالي</p></div>
-${lastItem?`<div class="card benefit mt-6"><h2>تابع من حيث توقفت</h2><p><strong>${esc(lastItem.title)}</strong></p><a class="btn btn-primary" href="#/lesson/${lastItem.id}">متابعة الدرس</a></div>`:`<div class="card benefit mt-6"><h2>ابدأ أول درس</h2><p>لم تبدأ بعد — اختر مسارًا أو درسًا من المكتبة.</p><a class="btn btn-primary" href="#/library">المكتبة</a></div>`}
-<div class="card benefit mt-6"><h2>هدفك الأسبوعي</h2>${goal?`<div class="progress"><div class="progress-bar" style="width:${Math.min(100,wk/goal*100)}%"></div></div><p class="meta">${wk}/${goal} دروس هذا الأسبوع</p>`:'<p class="text-muted">لم تضبط هدفًا بعد.</p>'}<form id="goal-form" class="filters"><div class="field"><label class="label">دروس في الأسبوع</label><input class="input" name="goal" type="number" min="1" max="30" value="${goal||3}"></div><button class="btn btn-outline">حفظ الهدف</button></form></div>
-<h2 class="mt-8">تحديات</h2><div class="grid grid-3">${L.challengesFor(u.id).map(c=>`<div class="card benefit"><h3>${esc(c.title)}</h3><p class="text-muted">${esc(c.description)}</p><div class="progress"><div class="progress-bar" style="width:${Math.min(100,c.current/c.target*100)}%"></div></div><p class="meta">${c.current}/${c.target}</p></div>`).join('')}</div>
-<h2 class="mt-8">سجل نشاطي</h2>${L.activityOf(u.id).length?`<ul>${L.activityOf(u.id).slice(0,10).map(a=>`<li>${esc(a.day)} — ${{lesson_complete:'إتمام درس',quiz_attempt:'محاولة اختبار',assignment_submit:'تسليم واجب'}[a.type]||esc(a.type)}: ${esc(contentById(a.ref)?.title||a.ref)}</li>`).join('')}</ul>`:'<p class="text-muted">لا نشاط بعد.</p>'}`}
-if(tab==='paths'){const enr=L.enrollmentsOf(u.id);return`<h1>مساراتي</h1>${enr.length?`<div class="grid grid-2">${paths().filter(p=>enr.includes(p.id)).map(p=>pathCard(p,L.pathProgress(u.id,p))).join('')}</div>`:empty('لم تلتحق بمسار بعد','اختر مسارًا منظمًا وابدأ رحلتك.','#/library','استكشف المسارات')}<h2 class="mt-8">كل المسارات</h2><div class="grid grid-2">${paths().map(p=>pathCard(p,L.pathProgress(u.id,p))).join('')}</div>`}
-if(tab==='saved'){const items=L.bookmarksOf(u.id).map(id=>contentById(id)).filter(Boolean);return`<h1>المحفوظة</h1>${items.length?`<div class="grid grid-3">${items.map(contentCard).join('')}</div>`:empty('لا عناصر محفوظة','احفظ أي درس أو قصة بزر الحفظ.','#/library','المكتبة')}`}
-if(tab==='collections'){const cols=L.collectionsOf(u.id);return`<h1>مجموعاتي الشخصية</h1><form id="col-form" class="filters card"><div class="field grow"><label class="label">مجموعة جديدة</label><input class="input" name="title" required placeholder="مثال: دروس رمضان للأسرة"></div><button class="btn btn-primary">إنشاء</button></form>
-${cols.length?cols.map(c=>`<div class="card benefit mt-6"><h2>${esc(c.title)} <span class="meta">(${c.items.length})</span></h2>${c.items.length?`<div class="grid grid-3">${c.items.map(id=>contentById(id)).filter(Boolean).map(contentCard).join('')}</div>`:'<p class="text-muted">فارغة — أضف من صفحة أي درس.</p>'}<button class="btn btn-danger btn-sm" data-del-col="${c.id}">حذف المجموعة</button></div>`).join(''):empty('لا مجموعات بعد','أنشئ مجموعة لتنظيم دروسك.','','')}`}
-if(tab==='achievements'){const earned=L.badgesOf(u.id);return`<h1>الإنجازات والشارات</h1><p class="text-muted">تُحسب من نشاطك الحقيقي فقط.</p><div class="badge-grid">${BADGES.map(b=>`<div class="card benefit ${earned.includes(b.id)?'':'locked'}">${icon(b.icon||'award',34)}<h3>${esc(b.title)}</h3><p class="text-muted">${esc(b.description)}</p><span class="badge">${earned.includes(b.id)?'محققة':'لم تتحقق بعد'}</span></div>`).join('')}</div>
-<h2 class="mt-8">سجل النقاط</h2>${L.pointsOf(u.id)?`<p>مجموعك: <strong>${pts}</strong> نقطة — المستوى ${lvl.level}</p>`:'<p class="text-muted">0 نقطة — أكمل درسًا لتحصل على أول نقاطك.</p>'}`}
-if(tab==='quizzes'){const at=L.attemptsOf(u.id);return`<h1>نتائج الاختبارات</h1>${at.length?`<div class="table-wrap"><table><thead><tr><th>الاختبار</th><th>النتيجة</th><th>التاريخ</th></tr></thead><tbody>${at.map(a=>`<tr><td>${esc(quizzes().find(q=>q.id===a.quizId)?.title||a.quizId)}</td><td>${a.score}/${a.total} (${a.pct}%)</td><td>${esc(a.at.slice(0,10))}</td></tr>`).join('')}</tbody></table></div>`:empty('لا محاولات بعد','جرّب اختبارًا تفاعليًا من المكتبة.','#/library','الاختبارات')}`}
-if(tab==='certificates'){const certs=L.certificatesOf(u.id);return`<h1>شهاداتي</h1>${certs.length?certs.map(c=>`<div class="certificate card"><img src="assets/identity/siraj-symbol.svg" alt="" width="70"><h2>شهادة إتمام</h2><p>تشهد منصة سِراج بأن</p><h3>${esc(c.userName)}</h3><p>أتمّ مسار <strong>${esc(c.pathTitle)}</strong></p><p class="meta">${esc(c.at.slice(0,10))} — ${esc(c.code)}</p><p><button class="btn btn-primary" data-print>طباعة / PDF</button> <button class="btn btn-outline" data-dl-cert="${c.id}">تنزيل</button></p></div>`).join(''):empty('لا شهادات بعد','أكمل 100% من أي مسار لتحصل على شهادتك.','#/dashboard?tab=paths','مساراتي')}`}
-if(tab==='classes'){const cls=L.myClasses(u.id);const asg=L.assignmentsForStudent(u.id);return`<h1>فصولي وواجباتي</h1><form id="join-form" class="filters card"><div class="field grow"><label class="label">رمز الانضمام لفصل</label><input class="input" name="code" required placeholder="CLS-XXXXX"></div><button class="btn btn-primary">انضم</button></form>
-<h2 class="mt-8">فصولي (${cls.length})</h2>${cls.length?cls.map(c=>`<div class="card benefit"><h3>${esc(c.name)}</h3><p class="meta">رمز الفصل ${esc(c.joinCode)} — ${c.members.length} طالب</p></div>`).join(''):'<p class="text-muted">لم تنضم لفصل بعد.</p>'}
-<h2 class="mt-8">الواجبات (${asg.length})</h2>${asg.length?asg.map(a=>{const sub=L.mySubmission(u.id,a.id);return`<div class="card benefit"><h3>${esc(a.title)}</h3><p>${esc(a.description||'')}</p><p class="meta">الاستحقاق: ${esc(a.due||'—')}${sub?` — سلّمت ${esc(sub.at.slice(0,10))}${sub.grade!=null?` — الدرجة ${sub.grade}`:''}${sub.feedback?' — '+esc(sub.feedback):''}`:' — لم تسلّم بعد'}</p><form class="form submit-asg" data-id="${a.id}"><div class="field"><label class="label">إجابتك</label><textarea class="textarea" name="text" required>${esc(sub?.text||'')}</textarea></div><button class="btn btn-primary btn-sm">${sub?'تحديث التسليم':'تسليم'}</button></form></div>`}).join(''):'<p class="text-muted">لا واجبات حاليًا.</p>'}`}
-if(tab==='children'){const kids=L.childrenOf(u.id);const recs=published().filter(i=>i.age==='children'||i.age==='family').slice(0,3);
-return`<h1>أبنائي</h1><form id="link-form" class="filters card"><div class="field grow"><label class="label">رمز ربط الابن أو بريده</label><input class="input" name="code" required placeholder="SIRAJ-XXXXXX"></div><button class="btn btn-primary">ربط</button></form>
-${kids.length?kids.map(k=>{const kd=Object.values(L.progressOf(k.id)).filter(p=>p.completedAt).length;const ka=L.attemptsOf(k.id);const avg=ka.length?Math.round(ka.reduce((s,a)=>s+a.pct,0)/ka.length):0;
-return`<div class="card benefit mt-6"><h2>${esc(k.name)}</h2><div class="stat-grid">${statCard('دروس مكتملة',kd,'check')}${statCard('نقاط',L.pointsOf(k.id),'star')}${statCard('أيام متتالية',L.streakOf(k.id),'flame')}${statCard('متوسط الاختبارات',avg+'%','target')}</div>
-<p class="meta">آخر نشاط: ${esc(L.activityOf(k.id)[0]?.day||'لا نشاط بعد')}</p><button class="btn btn-ghost btn-sm" data-unlink="${k.id}">إلغاء الربط</button></div>`}).join(''):empty('لا أبناء مرتبطين','اطلب رمز الربط من حساب ابنك (يظهر في لوحته) واربطه هنا.','','')}
-<h2 class="mt-8">توصيات مناسبة للعمر</h2><div class="grid grid-3">${recs.map(contentCard).join('')}</div>`}
-if(tab==='teaching'){const cls=L.classesOf(u.id);const asg=L.assignmentsForTeacher(u.id);const all=users().map(publicUser);
-return`<h1>التدريس والفصول</h1><form id="class-form" class="filters card"><div class="field grow"><label class="label">فصل جديد</label><input class="input" name="name" required placeholder="مثال: سيرة — الصف الخامس"></div><button class="btn btn-primary">إنشاء فصل</button></form>
-${cls.map(c=>`<div class="card benefit mt-6"><h2>${esc(c.name)}</h2><p class="meta">رمز الانضمام: <strong>${esc(c.joinCode)}</strong> — ${c.members.length} طالب</p>
-${c.members.length?`<div class="table-wrap"><table><thead><tr><th>الطالب</th><th>دروس مكتملة</th><th>نقاط</th><th>آخر نشاط</th></tr></thead><tbody>${c.members.map(mid=>{const s=all.find(x=>x.id===mid);return`<tr><td>${esc(s?.name||mid)}</td><td>${Object.values(L.progressOf(mid)).filter(p=>p.completedAt).length}</td><td>${L.pointsOf(mid)}</td><td>${esc(L.activityOf(mid)[0]?.day||'—')}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="text-muted">لا طلاب بعد — شارك رمز الانضمام.</p>'}</div>`).join('')}
-<h2 class="mt-8">واجب جديد</h2><form id="asg-form" class="card form"><div class="field"><label class="label">الفصل</label><select class="select" name="classId">${cls.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div>
-<div class="field"><label class="label">العنوان</label><input class="input" name="title" required></div><div class="field"><label class="label">الوصف</label><textarea class="textarea" name="description"></textarea></div>
-<div class="field"><label class="label">تاريخ الاستحقاق</label><input class="input" name="due" type="date"></div><button class="btn btn-primary" ${cls.length?'':'disabled'}>إنشاء وإشعار الطلاب</button></form>
-<h2 class="mt-8">الواجبات والتسليمات</h2>${asg.length?asg.map(a=>`<div class="card benefit"><h3>${esc(a.title)}</h3><p class="meta">${esc(cls.find(c=>c.id===a.classId)?.name||'')} — ${L.submissionsOf(a.id).length} تسليم</p>
-${L.submissionsOf(a.id).map(s=>`<form class="form grade-form" data-id="${s.id}"><p><strong>${esc(all.find(x=>x.id===s.studentId)?.name||'')}</strong>: ${esc(s.text)}</p><div class="filters"><div class="field"><label class="label">الدرجة</label><input class="input" name="grade" type="number" min="0" max="100" value="${s.grade??''}"></div><div class="field grow"><label class="label">ملاحظة</label><input class="input" name="feedback" value="${esc(s.feedback||'')}"></div><button class="btn btn-outline btn-sm">حفظ التقييم</button></div></form>`).join('')||'<p class="text-muted">لا تسليمات بعد.</p>'}</div>`).join(''):'<p class="text-muted">لا واجبات بعد.</p>'}
-<p class="mt-6"><a class="btn btn-outline" href="#/admin">إدارة المواد والاختبارات</a></p>`}
-if(tab==='notifications'){const list=L.notificationsOf(u.id);return`<h1>الإشعارات</h1><p><button class="btn btn-outline btn-sm" id="read-all">تعليم الكل كمقروء</button></p>
-${list.length?list.map(n=>`<div class="notif-item card benefit ${n.read?'':'unread'}"><strong>${esc(n.title)}</strong><p>${esc(n.body)}</p><p class="meta">${esc(n.at.slice(0,16).replace('T',' '))}</p>${n.read?'':`<button class="btn btn-ghost btn-sm" data-read="${n.id}">تعليم كمقروء</button>`}</div>`).join(''):empty('لا إشعارات','ستصلك إشعارات الإنجازات والمحتوى الجديد هنا.','','')}`}
-if(tab==='profile'){const rem=L.reminderOf(u.id);return`<h1>ملفي وإعداداتي</h1>
+function renderTab(ctx,tab){const u=ctx.user;
+const read=Object.entries(L.progressOf(u.id)).filter(([,p])=>p.completedAt);
+const khatmah=qget('khatmah',{read:[],listened:[]});
+const kDone=new Set([...(khatmah.read||[]),...(khatmah.listened||[])]).size;
+if(tab==='overview'){const last=L.lastPosition(u.id);const lastItem=last&&contentById(last.lessonId);
+const qLast=qget('last',null);const qSurah=qLast&&surahByNumber(qLast.surah);
+const attempts=L.attemptsOf(u.id);
+return`<h1>أهلًا بك في مكتبتك يا ${esc(u.name)}</h1>
+<div class="stat-grid">${statCard('حكايات قرأتها',read.length,'book')}${statCard('محفوظاتي',L.bookmarksOf(u.id).length,'bookmark')}${statCard('من ختمتي',kDone+'/114','moon')}${statCard('مجموعاتي',L.collectionsOf(u.id).length,'folder')}</div>
+${lastItem?`<div class="card benefit mt-6"><h2>أكمل القراءة من حيث توقفت</h2><p><strong>${esc(lastItem.title)}</strong></p><a class="btn btn-primary" href="#/${lastItem.type==='story'?'story':'lesson'}/${lastItem.id}">أكمل القراءة</a></div>`
+:`<div class="card benefit mt-6"><h2>ابدأ أول حكاية</h2><p>تصفح المكتبة واختر حكاية أو قصة صوتية تعجبك.</p><a class="btn btn-primary" href="#/library">المكتبة</a></div>`}
+<div class="card benefit mt-6"><h2>${icon('book-open',22)} ختمتي</h2>
+<div class="progress" role="progressbar" aria-valuenow="${Math.round(kDone/114*100)}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:${kDone/114*100}%"></div></div>
+<p class="meta">أتممت ${kDone} من 114 سورة — قراءةً: ${(khatmah.read||[]).length}، استماعًا: ${(khatmah.listened||[]).length}</p>
+<p>${qSurah?`<a class="btn btn-primary" href="#/quran/${qSurah.n}?ayah=${qLast.ayah||1}">أكمل من سورة ${esc(qSurah.name)}</a>`:'<a class="btn btn-primary" href="#/quran">افتح المصحف</a>'}</p></div>
+${attempts.length?`<h2 class="mt-8">آخر «اختبر معلوماتك»</h2><ul>${attempts.slice(0,5).map(a=>`<li>${esc(quizzes().find(q=>q.id===a.quizId)?.title||a.quizId)} — أجبت عن ${a.score} من ${a.total} <span class="meta">${esc(a.at.slice(0,10))}</span></li>`).join('')}</ul>`:''}
+<h2 class="mt-8">قراءاتي الأخيرة</h2>${L.activityOf(u.id).length?`<ul>${L.activityOf(u.id).slice(0,10).map(a=>`<li>${esc(a.day)} — ${{lesson_complete:'قرأت حكاية',audio_listen:'استمعت إلى قصة',quiz_attempt:'اختبرت معلوماتك',companion_read:'قرأت سيرة'}[a.type]||'قراءة'}: ${esc(contentById(a.ref)?.title||a.ref)}</li>`).join('')}</ul>`:'<p class="text-muted">لا قراءات محفوظة بعد.</p>'}`}
+if(tab==='journeys'){const saved=L.enrollmentsOf(u.id);
+return`<h1>رحلاتي القصصية</h1>${saved.length?`<div class="grid grid-2">${paths().filter(p=>saved.includes(p.id)).map(p=>pathCard(p,L.pathProgress(u.id,p))).join('')}</div>`:empty('لم تحفظ رحلة بعد','احفظ أي رحلة قصصية من صفحتها لتجدها هنا.','#/library','استكشف الرحلات')}
+<h2 class="mt-8">كل الرحلات القصصية</h2><div class="grid grid-2">${paths().map(p=>pathCard(p,L.pathProgress(u.id,p))).join('')}</div>`}
+if(tab==='saved'){const items=L.bookmarksOf(u.id).map(id=>contentById(id)).filter(Boolean);
+return`<h1>محفوظاتي</h1>${items.length?`<div class="grid grid-3">${items.map(contentCard).join('')}</div>`:empty('لا محفوظات بعد','احفظ أي حكاية أو قصة بزر الحفظ في صفحتها.','#/library','المكتبة')}`}
+if(tab==='collections'){const cols=L.collectionsOf(u.id);
+return`<h1>مجموعاتي</h1><form id="col-form" class="filters card"><div class="field grow"><label class="label">مجموعة جديدة</label><input class="input" name="title" required placeholder="مثال: حكايات قبل النوم للأسرة"></div><button class="btn btn-primary">إنشاء</button></form>
+${cols.length?cols.map(c=>`<div class="card benefit mt-6"><h2>${esc(c.title)} <span class="meta">(${c.items.length})</span></h2>${c.items.length?`<div class="grid grid-3">${c.items.map(id=>contentById(id)).filter(Boolean).map(contentCard).join('')}</div>`:'<p class="text-muted">فارغة — أضف من صفحة أي حكاية.</p>'}<button class="btn btn-danger btn-sm" data-del-col="${c.id}">حذف المجموعة</button></div>`).join(''):empty('لا مجموعات بعد','أنشئ مجموعة لتنظيم حكاياتك المفضلة.','','')}`}
+if(tab==='notifications'){const list=L.notificationsOf(u.id);
+return`<h1>إشعارات المحتوى الجديد</h1><p><button class="btn btn-outline btn-sm" id="read-all">تعليم الكل كمقروء</button></p>
+${list.length?list.map(n=>`<div class="notif-item card benefit ${n.read?'':'unread'}"><strong>${esc(n.title)}</strong><p>${esc(n.body)}</p><p class="meta">${esc(n.at.slice(0,16).replace('T',' '))}</p>${n.read?'':`<button class="btn btn-ghost btn-sm" data-read="${n.id}">تعليم كمقروء</button>`}</div>`).join(''):empty('لا إشعارات','ستصلك هنا أخبار الحكايات والمحتوى الجديد.','','')}`}
+if(tab==='profile'){const rem=L.reminderOf(u.id);
+return`<h1>حسابي</h1>
 <form id="profile-form" class="card form"><div class="field"><label class="label">الاسم</label><input class="input" name="name" value="${esc(u.name)}" required></div>
-<div class="field"><label class="label">الفئة العمرية</label><select class="select" name="ageGroup">${AGE_GROUPS.map(a=>`<option value="${a.id}" ${a.id===u.ageGroup?'selected':''}>${a.ar}</option>`).join('')}</select></div>
-<p class="meta">البريد: ${esc(u.email)} — الدور: ${ROLE_AR[u.role]} — رمز الربط: ${esc(u.linkCode)}</p><button class="btn btn-primary">حفظ الملف</button></form>
-<form id="reminder-form" class="card form mt-6"><h2>تذكير التعلم</h2><div class="field"><label class="label">الوقت اليومي</label><input class="input" name="time" type="time" value="${esc(rem?.time||'19:00')}"></div>
-<div class="field"><label class="label">نص التذكير</label><input class="input" name="text" value="${esc(rem?.text||'وقت درس السيرة')}"></div><button class="btn btn-outline">ضبط التذكير</button></form>`}
-return empty('قسم غير موجود','','#/dashboard','لوحتي')}
+<p class="meta">البريد: ${esc(u.email)} — ${u.role==='admin'?'مدير المحتوى':'حساب قارئ اختياري'}</p><button class="btn btn-primary">حفظ</button></form>
+<form id="reminder-form" class="card form mt-6"><h2>تذكير قراءة يومي</h2><div class="field"><label class="label">الوقت</label><input class="input" name="time" type="time" value="${esc(rem?.time||'19:00')}"></div>
+<div class="field"><label class="label">نص التذكير</label><input class="input" name="text" value="${esc(rem?.text||'وقت حكاية من السيرة')}"></div><button class="btn btn-outline">ضبط التذكير</button></form>`}
+return empty('قسم غير موجود','','#/dashboard','مكتبتي')}
 Dashboard.mount=(ctx)=>{const u=ctx.user;if(!u)return;const on=(sel,ev,fn)=>document.querySelectorAll(sel).forEach(el=>el.addEventListener(ev,fn));
-on('#goal-form','submit',e=>{e.preventDefault();L.setWeeklyGoal(u,new FormData(e.target).get('goal'));toast('حُفظ هدفك الأسبوعي');ctx.rerender()});
 on('#col-form','submit',e=>{e.preventDefault();try{L.createCollection(u,new FormData(e.target).get('title'));ctx.rerender()}catch(err){toast(err.message,'error')}});
 on('[data-del-col]','click',e=>{L.deleteCollection(u,e.target.dataset.delCol);ctx.rerender()});
-on('[data-print]','click',()=>window.print());
-on('[data-dl-cert]','click',e=>{const c=L.certificatesOf(u.id).find(x=>x.id===e.target.dataset.dlCert);download(c.code+'.txt',`شهادة إتمام — سِراج SIRAJ\n${c.userName}\nأتمّ مسار: ${c.pathTitle}\nالتاريخ: ${c.at.slice(0,10)}\nالرمز: ${c.code}`)});
-on('#join-form','submit',e=>{e.preventDefault();try{const c=L.joinClass(u,new FormData(e.target).get('code'));toast('انضممت إلى '+c.name);ctx.rerender()}catch(err){toast(err.message,'error')}});
-on('.submit-asg','submit',e=>{e.preventDefault();try{L.submitAssignment(u,e.target.dataset.id,new FormData(e.target).get('text'));toast('تم التسليم');ctx.rerender()}catch(err){toast(err.message,'error')}});
-on('#link-form','submit',e=>{e.preventDefault();try{const k=L.linkChild(u,new FormData(e.target).get('code'));toast('ارتبط حساب '+k.name);ctx.rerender()}catch(err){toast(err.message,'error')}});
-on('[data-unlink]','click',e=>{L.unlinkChild(u,e.target.dataset.unlink);ctx.rerender()});
-on('#class-form','submit',e=>{e.preventDefault();try{L.createClass(u,new FormData(e.target).get('name'));toast('أُنشئ الفصل');ctx.rerender()}catch(err){toast(err.message,'error')}});
-on('#asg-form','submit',e=>{e.preventDefault();try{L.createAssignment(u,Object.fromEntries(new FormData(e.target)));toast('أُنشئ الواجب وأُشعر الطلاب');ctx.rerender()}catch(err){toast(err.message,'error')}});
-on('.grade-form','submit',e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));L.gradeSubmission(u,e.target.dataset.id,f.grade,f.feedback);toast('حُفظ التقييم');ctx.rerender()});
 on('#read-all','click',()=>{L.markRead(u,'all');ctx.rerender()});
 on('[data-read]','click',e=>{L.markRead(u,e.target.dataset.read);ctx.rerender()});
-on('#profile-form','submit',e=>{e.preventDefault();updateProfile(u,Object.fromEntries(new FormData(e.target)));toast('حُفظ ملفك');ctx.rerender()});
+on('#profile-form','submit',e=>{e.preventDefault();updateProfile(u,Object.fromEntries(new FormData(e.target)));toast('حُفظ حسابك');ctx.rerender()});
 on('#reminder-form','submit',e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));L.setReminder(u,f.time,f.text);toast('ضُبط التذكير')})};

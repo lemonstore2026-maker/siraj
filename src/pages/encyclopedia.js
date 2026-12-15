@@ -28,7 +28,7 @@ export function Companions(ctx){const q=(ctx.query.get('q')||'').trim(),cat=ctx.
  return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'موسوعة الصحابة والصحابيات'}])}
  <h1>موسوعة الصحابة والصحابيات</h1>
  <p class="hero-lead">${total} سيرة موثقة بالمصادر حتى الآن — الموسوعة تنمو بالمراجعة العلمية، ولا ندّعي اكتمالها. أغلفة خطية بالأسماء، بلا صور مختلقة.</p>
- <p class="hero-actions"><a class="btn btn-primary" href="#/path/path-companions">${icon('route',18)} مسار: في صحبة الصحابة</a>
+ <p class="hero-actions"><a class="btn btn-primary" href="#/path/path-companions">${icon('route',18)} رحلة قصصية: في صحبة الصحابة</a>
  <a class="btn btn-outline" href="#/ghazawat">${icon('shield',18)} موسوعة الغزوات</a>
  <a class="btn btn-outline" href="#/sources">${icon('scroll',18)} مكتبة المصادر</a></p>
  <section class="card benefit mt-6"><h2>${icon('heart')} قسم الصحابيات وأمهات المؤمنين</h2>
@@ -105,7 +105,7 @@ CompanionPage.mount=(ctx)=>{const c=R.companionById(ctx.params.id);if(!c)return;
   const got=award(ctx.user.id,10,'قراءة سيرة صحابي','companion-read:'+c.id);
   if(got)logActivity(ctx.user.id,'companion_read',c.id);
   import('../services/learning.js').then(m=>m.completeLesson(ctx.user,'companion:'+c.id)).catch(()=>{});
-  toast(got?'أحسنت! +10 نقاط':'قرأت هذه السيرة من قبل');setTimeout(()=>ctx.rerender(),600)};
+  toast(got?'حُفظت قراءتك لهذه السيرة':'قرأت هذه السيرة من قبل');setTimeout(()=>ctx.rerender(),600)};
  const quiz=companionQuiz(c,R.publishedCompanions());const root=document.getElementById('comp-quiz-root');
  let idx=0,score=0;
  const renderQ=()=>{if(idx>=quiz.length){root.innerHTML=`<p><strong>النتيجة: ${score}/${quiz.length}</strong></p>
