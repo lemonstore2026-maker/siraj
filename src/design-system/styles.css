@@ -1012,3 +1012,31 @@ a { color: var(--color-brand); }
   background-size: 24px 24px; }
 .logo-concept-grid img { max-inline-size: 100%; block-size: auto; margin-inline: auto; }
 .logo-concept-dark { background: var(--primary-900); border-radius: var(--radius-lg); padding: var(--space-4); }
+
+/* ---------- Illustrative place map ---------- */
+.place-map{border:1px solid var(--color-border);border-radius:var(--radius-lg,12px);overflow:hidden}
+.place-map-svg{display:block;width:100%;height:auto}
+.map-sea-bg{fill:#DCE9E4}
+[data-theme="dark"] .map-sea-bg{fill:#122620}
+.map-land{fill:#EFE7D7;stroke:#C6A15B;stroke-width:1.4}
+[data-theme="dark"] .map-land{fill:#20352D;stroke:#8A6A2E}
+.map-land-africa{fill:#E8DDC7}
+[data-theme="dark"] .map-land-africa{fill:#192923}
+.map-sea{font-family:var(--font-body);font-size:15px;font-weight:600;fill:#3F7F6D}
+[data-theme="dark"] .map-sea{fill:#78AFA0}
+.map-route{stroke:#C6A15B;stroke-width:2.2;stroke-dasharray:7 6;opacity:.85}
+.map-point{cursor:pointer}
+.map-dot{fill:#145747;stroke:#FFFDF8;stroke-width:1.6}
+[data-theme="dark"] .map-dot{fill:#78AFA0;stroke:#101B18}
+.map-point:hover .map-dot,.map-point:focus .map-dot{fill:#C6A15B}
+.map-point.is-highlight .map-dot{fill:#C6A15B;stroke:#FFFDF8;stroke-width:2.2}
+.map-pulse{fill:none;stroke:#C6A15B;stroke-width:2;opacity:.8;transform-origin:center;transform-box:fill-box;animation:mapPulse 1.8s ease-out infinite}
+@keyframes mapPulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.map-pulse{animation:none}}
+.map-label{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--color-text);paint-order:stroke;stroke:#FAF8F1;stroke-width:3.5px}
+[data-theme="dark"] .map-label{stroke:#101B18}
+.map-label.is-highlight{font-size:17px;font-weight:800}
+.map-compass circle{fill:var(--color-surface);stroke:var(--color-border)}
+.map-compass path{fill:#C6A15B}
+.map-compass text{font-family:var(--font-body);font-size:11px;fill:var(--color-muted)}
+.map-scale{font-family:var(--font-body);font-size:12px;fill:var(--color-muted)}
