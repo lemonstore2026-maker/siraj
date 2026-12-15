@@ -7,7 +7,7 @@ update docs. Completed = implemented + tested only.
 | Module | Status | Evidence |
 |---|---|---|
 | Foundation + RTL shell | Completed | routes test, server smoke |
-| Design system | Completed | #/design-system showcase, tokens checksum |
+| Design system | Completed (enhanced) | expanded primary/secondary/neutral/accent/semantic tokens (legacy names preserved), refined dark theme, contrast report 0 failures, typography roles (Qur'an/hadith/reference/article), heritage utilities, 66 icons, 8 logo concepts in identity/concepts/ for review (live logo unchanged), docs/BRAND.md + docs/brand/ copies, #/design-system showcase |
 | Public website | Completed | all pages functional, no href="#" test |
 | Educational engine/CMS | Completed | workflow functional test |
 | User management/dashboards | Completed | auth/parent/teacher functional tests |
@@ -18,11 +18,11 @@ update docs. Completed = implemented + tested only.
 | Deployment | Completed | live https://lemonstore2026-maker.github.io/siraj/ (GitHub Pages, verified 200) |
 | Supabase live wiring | Pending | needs project creation |
 | Audio stories | Completed | 9/9 stories narrated MP3 (67–114s each, assets/audio/), premium player, resume, offline runtime cache; tests 26/26 |
-| Companions encyclopedia | Completed (phase 1) | 37 profiles (8 women), 13 categories, network graph, per-companion quiz, CMS+revisions |
+| Companions encyclopedia | Completed (phase 2) | 41 profiles (12 women incl. Hafsa, Shifa, Umm Sulaym, Safiyya; Nusayba=Umm Amara single profile), 13 categories, 20-section profile files with TOC + completeness % (Umar exemplar 20/20, average 65%), network graph, per-companion quiz, CMS sections editing+revisions |
 | Ghazawat registry | Partial (honest) | 28 registered: 10 deep articles, 18 partial, 0 pending-research (computed) |
 | Saraya registry | Partial (honest) | 24 registered: 5 deep, 19 partial (computed); counts disputed by source, documented |
-| Sources library | Completed (phase 1) | 13 sources with critical reliability notes + tiers |
-| اعتماد sources policy | Completed | Quran primary + 9 core books (incl. صحيح السيرة النبوية – إبراهيم العلي), 3 auxiliary refs; #/sources «مصادرنا المعتمدة» + About list + docs/SOURCES-POLICY.md; core-count test |
-| Coverage tracker | Completed | admin tab, computed completeness criteria, CSV/JSON export |
+| Sources library | Completed (phase 2) | 32 sources grouped/filtered by category+priority: seerah core, 6-book companions backbone (Isaba promoted), expanded biographies, virtues, hadith verification/genealogy, auxiliary; critical notes + tiers |
+| اعتماد sources policy | Completed | Quran primary + 9 core books (incl. صحيح السيرة النبوية – إبراهيم العلي), auxiliary refs; #/sources «مصادرنا المعتمدة» + About list + docs/SOURCES-POLICY.md; core-count test |
+| Coverage tracker | Completed | admin tab, computed completeness criteria, companion 20-section completeness by section/file, sources coverage by category/priority, CSV/JSON export |
 | Lesson audio/video | Pending | story audio done; lesson media still to produce |
 | Testimonials | Pending | honest empty state |
