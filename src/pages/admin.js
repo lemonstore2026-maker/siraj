@@ -5,13 +5,14 @@ import{users,publicUser,updateUser}from'../services/auth.js';
 import{load,download,toCSV}from'../services/store.js';
 import{CATEGORIES,CONTENT_TYPES,AGE_GROUPS,LEVELS}from'../data/content.js';
 import{validateMediaFile,asciiStoragePath}from'../services/validation.js';
+import{coverageReport,completenessOf}from'../services/coverage.js';
 const ROLE_AR={student:'طالب',parent:'ولي أمر',teacher:'معلم',admin:'مدير'};
 const STATUS_AR={draft:'مسودة',review:'قيد المراجعة',published:'منشور',archived:'مؤرشف'};
 export function Admin(ctx){const u=ctx.user;if(!u)return`<section class="section container narrow">${empty('يلزم تسجيل الدخول','','#/login','دخول')}</section>`;
 if(!['admin','teacher'].includes(u.role))return`<section class="section container narrow"><div class="error-state"><h1>غير مصرّح</h1><p>لوحة الإدارة للمدير والمعلم فقط. دورك الحالي: ${ROLE_AR[u.role]}.</p><a class="btn btn-primary" href="#/dashboard">لوحتي</a></div></section>`;
 const isAdmin=u.role==='admin';const tab=ctx.query.get('tab')||'overview';
-const tabs=[['overview','نظرة عامة','chart'],['content','المحتوى التعليمي','book'],['review','قائمة المراجعة','eye'],['quizzes','الاختبارات وبنك الأسئلة','target'],['media','مكتبة الوسائط','image']];
-if(isAdmin)tabs.push(['users','المستخدمون','users'],['students','الطلاب','user'],['parents','أولياء الأمور','heart'],['teachers','المعلمون','users'],['categories','التصنيفات','grid'],['paths','المسارات','route'],['certificates','الشهادات','award'],['notify','إرسال إشعار','bell'],['messages','رسائل التواصل','mail'],['reports','التقارير والتصدير','download'],['audit','سجل التدقيق','scroll'],['settings','إعدادات المنصة','settings']);
+const tabs=[['overview','نظرة عامة','chart'],['content','المحتوى التعليمي','book'],['review','قائمة المراجعة','eye'],['quizzes','الاختبارات وبنك الأسئلة','target'],['media','مكتبة الوسائط','image'],['companions','موسوعة الصحابة','users'],['ghazawat','الغزوات','shield'],['saraya','السرايا','route'],['sources','المصادر','scroll'],['locations','الأماكن','landmark']];
+if(isAdmin)tabs.push(['users','المستخدمون','users'],['students','الطلاب','user'],['parents','أولياء الأمور','heart'],['teachers','المعلمون','users'],['categories','التصنيفات','grid'],['paths','المسارات','route'],['certificates','الشهادات','award'],['notify','إرسال إشعار','bell'],['messages','رسائل التواصل','mail'],['reports','التقارير والتصدير','download'],['audit','سجل التدقيق','scroll'],['coverage','تتبع التغطية التاريخية','chart'],['settings','إعدادات المنصة','settings']);
 return`<section class="section container"><div class="sidebar-layout"><aside class="sidebar"><div class="card benefit"><h2>${isAdmin?'إدارة منصة سِراج':'إدارة مواد المعلم'}</h2><p class="meta">${esc(u.name)} — ${ROLE_AR[u.role]}</p><a class="btn btn-primary btn-sm" href="#/admin?tab=content&edit=new">${icon('plus',16)} محتوى جديد</a> <a class="btn btn-outline btn-sm" href="#/dashboard">لوحتي</a></div>
 <nav>${tabs.map(x=>`<a class="side-link ${tab===x[0]?'active':''}" href="#/admin?tab=${x[0]}">${icon(x[2],18)} ${x[1]}</a>`).join('')}</nav></aside>
 <div class="dash-main">${renderAdmin(ctx,tab,isAdmin)}</div></div></section>`}
@@ -79,6 +80,78 @@ if(tab==='settings'){const s=R.settings();return`<h1>إعدادات المنصة
 <div class="field"><label class="label">إعلان يظهر في الرئيسية (اتركه فارغًا للإخفاء)</label><input class="input" name="announcement" value="${esc(s.announcement)}"></div>
 <div class="field"><label class="label">بريد الدعم المعروض</label><input class="input" name="supportEmail" type="email" value="${esc(s.supportEmail)}"></div>
 <button class="btn btn-primary">حفظ الإعدادات</button></form>`}
+
+if(['companions','ghazawat','saraya','sources','locations'].includes(tab)){
+ const REG={companions:{title:'موسوعة الصحابة والصحابيات',list:()=>R.companions(),kind:'companion',href:i=>'#/companion/'+i.id},
+  ghazawat:{title:'سجل الغزوات',list:()=>R.ghazawat(),kind:'ghazwa',href:i=>'#/ghazwa/'+i.id},
+  saraya:{title:'سجل السرايا والبعوث',list:()=>R.saraya(),kind:'sariyya',href:i=>'#/sariyya/'+i.id},
+  sources:{title:'مكتبة المصادر',list:()=>R.sourcesLib(),kind:null,href:i=>'#/sources?s='+i.id},
+  locations:{title:'أماكن السيرة',list:()=>R.locations(),kind:null,href:i=>'#/locations?l='+i.id}}[tab];
+ const edit=ctx.query.get('edit');
+ if(edit){const item=edit==='new'?{id:'new',name:'',title:'',status:'draft',overview:'',biography:'',dateAH:'',sources:[],references:[],verification:'partial',revisions:[]}
+   :REG.list().find(x=>x.id===edit);
+  if(!item)return empty('العنصر غير موجود','','#/admin?tab='+tab,'عودة');
+  return`<h1>${edit==='new'?'عنصر جديد':('تحرير: '+esc(item.name||item.title))}</h1>
+  <form id="reg-form" class="card form" data-tab="${tab}">
+  <input type="hidden" name="id" value="${item.id}">
+  <div class="field"><label class="label">الاسم / العنوان *</label><input class="input" name="name" value="${esc(item.name||item.title||'')}" required></div>
+  <div class="filters"><div class="field"><label class="label">الحالة</label><select class="select" name="status">
+   ${['draft','review','published','archived'].map(x=>`<option value="${x}" ${x===item.status?'selected':''}>${STATUS_AR[x]}</option>`).join('')}</select></div>
+  <div class="field"><label class="label">التاريخ الهجري / الفترة</label><input class="input" name="dateAH" value="${esc(item.dateAH||item.period||'')}"></div>
+  <div class="field"><label class="label">حالة التحقق</label><select class="select" name="verification">
+   <option value="partial" ${item.verification!=='verified'?'selected':''}>جزئي</option>
+   <option value="verified" ${item.verification==='verified'?'selected':''}>موثق</option></select></div></div>
+  <div class="field"><label class="label">النظرة العامة / السيرة المختصرة</label>
+  <textarea class="textarea" name="overview" rows="5">${esc(item.overview||item.biography||item.description||item.reliability||'')}</textarea></div>
+  <div class="field"><label class="label">المصادر (معرّف مصدر أو عنوان في كل سطر — مطلوبة للنشر)</label>
+  <textarea class="textarea" name="sources">${esc((item.sources||item.references||[]).join('\n'))}</textarea></div>
+  <fieldset class="card benefit"><legend>قائمة التحقق من المصادر</legend>
+  ${['مصادر مذكورة ومدققة','الخلافات والروايات المختلف فيها منوّهة','لا صور أو تفاصيل مختلقة','مراجعة علمية قبل النشر'].map((x,i)=>
+   `<label class="checkbox-row"><input type="checkbox" name="check${i}" ${item.verificationChecklist?.[i]?'checked':''}> ${x}</label>`).join('')}</fieldset>
+  <div class="field"><label class="label">ملاحظة التعديل (تُحفظ في سجل المراجعات)</label><input class="input" name="revisionNote"></div>
+  ${(item.revisions||[]).length?`<div class="card benefit"><h3>سجل المراجعات</h3><ul>${item.revisions.map(r=>`<li>${esc(String(r.at).slice(0,10))} — ${esc(r.editor)} — ${esc(r.note)}</li>`).join('')}</ul></div>`:''}
+  <p><button class="btn btn-primary">حفظ</button> <a class="btn btn-ghost" href="#/admin?tab=${tab}">إلغاء</a></p></form>`}
+ let items=REG.list();if(q)items=items.filter(i=>((i.name||i.title||'')+(i.overview||i.biography||'')).includes(q));
+ return`<h1>${REG.title} (${items.length})</h1>
+ <p><a class="btn btn-primary" href="#/admin?tab=${tab}&edit=new">${icon('plus',16)} عنصر جديد</a></p>${searchForm}
+ <div class="table-wrap mt-6"><table><thead><tr><th>الاسم</th><th>التاريخ/الفترة</th><th>الحالة</th><th>الاكتمال</th><th>إجراءات</th></tr></thead><tbody>
+ ${items.map(i=>`<tr><td><strong>${esc(i.name||i.title)}</strong></td><td>${esc(i.dateAH||i.period||'')}</td>
+ <td><span class="badge">${STATUS_AR[i.status]||i.status||''}</span></td>
+ <td>${REG.kind?esc({deep:'مفصّل',partial:'جزئي','pending-research':'بانتظار البحث'}[completenessOf(i,REG.kind).computed]):'—'}</td>
+ <td><a class="btn btn-ghost btn-sm" href="${REG.href(i)}">معاينة</a>
+ <a class="btn btn-ghost btn-sm" href="#/admin?tab=${tab}&edit=${i.id}">تحرير</a>
+ <button class="btn btn-ghost btn-sm" data-reg-status="review" data-tab="${tab}" data-id="${i.id}">مراجعة</button>
+ ${isAdmin?`<button class="btn btn-ghost btn-sm" data-reg-status="published" data-tab="${tab}" data-id="${i.id}">نشر</button>
+ <button class="btn btn-ghost btn-sm" data-reg-status="archived" data-tab="${tab}" data-id="${i.id}">أرشفة</button>
+ <button class="btn btn-ghost btn-sm" data-reg-del data-tab="${tab}" data-id="${i.id}">حذف</button>`:''}</td></tr>`).join('')||'<tr><td colspan="5">لا عناصر.</td></tr>'}
+ </tbody></table></div>`}
+if(tab==='coverage'){const rep=coverageReport({ghazawat:R.ghazawat(),saraya:R.saraya(),companions:R.companions(),sources:R.sourcesLib(),locations:R.locations()});
+ const block=(title,t)=>`<div class="card benefit"><h2>${title}</h2><div class="stat-grid">
+ ${statCard('الإجمالي',t.total,'layers')}${statCard('مفصّل مكتمل',t.deep,'check')}${statCard('جزئي',t.partial,'edit')}
+ ${statCard('بانتظار البحث',t['pending-research'],'search')}${statCard('غير موثق',t.unverified,'help')}
+ ${statCard('بلا مصادر كافية',t.missingReferences,'scroll')}</div></div>`;
+ return`<h1>تتبع التغطية التاريخية</h1>
+ <p class="text-muted">أرقام محسوبة من السجلات الحقيقية. لا يُعدّ مقال مكتملًا إلا باستيفاء كل المعايير: حقول أساسية + مصادر كافية + سرد بطول كافٍ + تحقق ومراجعة.</p>
+ <div class="stat-grid">${statCard('أحداث تاريخية',rep.totals.events,'flag')}${statCard('غزوات',rep.totals.ghazawat,'shield')}
+ ${statCard('سرايا',rep.totals.saraya,'route')}${statCard('سير صحابة',rep.totals.biographies,'users')}
+ ${statCard('مصادر',rep.totals.sources,'scroll')}${statCard('أماكن',rep.totals.locations,'landmark')}</div>
+ <div class="grid grid-2 mt-6">${block('الغزوات',rep.ghazawat)}${block('السرايا',rep.saraya)}${block('الصحابة والصحابيات',rep.companions)}
+ <div class="card benefit"><h2>فحوص السلامة</h2><ul>
+ <li>تكرارات محتملة (اسم+تاريخ): ${rep.duplicates.length}</li>
+ <li>روابط غير متصلة: ${rep.unconnected.length}</li>
+ <li>فجوات زمنية أكبر من سنتين: ${rep.chronologyGaps.length}</li></ul>
+ ${rep.duplicates.length?`<p class="meta">${esc(JSON.stringify(rep.duplicates.slice(0,5)))}</p>`:''}
+ ${rep.unconnected.length?`<p class="meta">${esc(JSON.stringify(rep.unconnected.slice(0,5)))}</p>`:''}</div></div>
+ <div class="card benefit mt-6"><h2>التغطية حسب تصنيف الصحابة</h2>
+ <p>${Object.entries(rep.byCompanionCategory).map(([k,v])=>`<span class="chip">${esc(k)}: ${v}</span>`).join(' ')}</p>
+ <h2>الأحداث حسب السنة الهجرية</h2>
+ <p>${Object.entries(rep.byHijriYear).map(([k,v])=>`<span class="chip">${esc(k)}: ${v}</span>`).join(' ')}</p>
+ <p><button class="btn btn-outline btn-sm" data-coverage-export="json">تصدير التقرير JSON</button>
+ <button class="btn btn-ghost btn-sm" data-coverage-export="csv">تصدير CSV</button></p></div>
+ <div class="card benefit mt-6"><h2>مقالات غير مكتملة — ما ينقصها</h2>
+ <ul>${[...rep.ghazawat.incomplete,...rep.saraya.incomplete,...rep.companions.incomplete].slice(0,40).map(x=>
+  `<li><strong>${esc(x.name)}</strong> — ينقص: ${esc(x.missing.join('، '))}</li>`).join('')||'<li>لا شيء — كل المقالات مكتملة المعايير.</li>'}</ul></div>`}
+
 return empty('قسم غير موجود','','#/admin','الإدارة')}
 function contentForm(ctx,edit){const item=edit==='new'?{id:'new',type:'seerah',title:'',subtitle:'',description:'',body:[],category:'meccan',age:'family',level:'beginner',durationMin:10,objectives:[],sources:[],related:[],status:'draft',coverPattern:1,activity:'',attachments:{audioUrl:'',videoUrl:''}}:R.contentById(edit);
 if(!item)return empty('المحتوى غير موجود','','#/admin?tab=content','المحتوى');
@@ -98,8 +171,8 @@ return`<h1>${edit==='new'?'محتوى جديد':'تحرير: '+esc(item.title)}<
 <div class="field"><label class="label">أهداف التعلم (هدف في كل سطر)</label><textarea class="textarea" name="objectives">${esc((item.objectives||[]).join('\n'))}</textarea></div>
 <div class="field"><label class="label">المصادر (مصدر في كل سطر — مطلوبة للنشر)</label><textarea class="textarea" name="sources">${esc((item.sources||[]).map(s=>s.title).join('\n'))}</textarea></div>
 <div class="field"><label class="label">نشاط تطبيقي</label><input class="input" name="activity" value="${esc(item.activity||'')}"></div>
-<div class="filters"><div class="field grow"><label class="label">رابط صوت https (اختياري)</label><input class="input" name="audioUrl" value="${esc(item.attachments?.audioUrl||'')}"></div>
-<div class="field grow"><label class="label">رابط فيديو https (اختياري)</label><input class="input" name="videoUrl" value="${esc(item.attachments?.videoUrl||'')}"></div></div>
+<div class="filters"><div class="field grow"><label class="label">رابط صوت https أو assets/audio/… (اختياري)</label><input class="input" name="audioUrl" value="${esc(item.attachments?.audioUrl||'')}"></div>
+<div class="field grow"><label class="label">رابط فيديو https أو assets/… (اختياري)</label><input class="input" name="videoUrl" value="${esc(item.attachments?.videoUrl||'')}"></div></div>
 <label class="checkbox-row"><input type="checkbox" name="featured" ${item.featured?'checked':''}> مادة مميزة في الرئيسية</label>
 <p id="err" class="field-error" role="alert"></p><p><button class="btn btn-primary">حفظ</button> <a class="btn btn-ghost" href="#/admin?tab=content">إلغاء</a></p></form>`}
 Admin.mount=(ctx)=>{const u=ctx.user;if(!u)return;const on=(s,ev,fn)=>document.querySelectorAll(s).forEach(el=>el.addEventListener(ev,fn));const wrap=fn=>e=>{try{fn(e)}catch(err){toast(err.message,'error')}};
@@ -126,4 +199,37 @@ on('#cat-form','submit',wrap(e=>{e.preventDefault();R.saveCategory(u,Object.from
 on('[data-del-cat]','click',wrap(e=>{R.deleteCategory(u,e.target.dataset.delCat);ctx.rerender()}));
 on('#path-form','submit',wrap(e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));R.savePath(u,{title:f.title,description:f.description,age:f.age,level:'beginner',featured:true,lessonIds:f.lessonIds.split(',').map(s=>s.trim()).filter(Boolean)});toast('أُنشئ المسار');ctx.rerender()}));
 on('#notify-form','submit',wrap(e=>{e.preventDefault();const n=R.sendNotification(u,Object.fromEntries(new FormData(e.target)));document.getElementById('notify-out').textContent='أُرسل إلى '+n+' مستخدم';toast('أُرسل الإشعار')}));
+
+const regSave={companions:R.saveCompanion,ghazawat:(a,i)=>R.saveEvent(a,{...i,registry:'ghazawat'}),
+ saraya:(a,i)=>R.saveEvent(a,{...i,registry:'saraya'}),sources:R.saveSource,locations:R.saveLocation};
+const regItem=(tab,id)=>({companions:R.companions,ghazawat:R.ghazawat,saraya:R.saraya,sources:R.sourcesLib,locations:R.locations}[tab]().find(x=>x.id===id));
+on('#reg-form','submit',wrap(e=>{e.preventDefault();const tab=e.target.dataset.tab;
+ const f=Object.fromEntries(new FormData(e.target));const old=f.id!=='new'?regItem(tab,f.id):{};
+ const srcs=f.sources.split('\n').map(x=>x.trim()).filter(Boolean);
+ const item={...old,id:f.id,name:f.name,title:f.name,status:f.status,revisionNote:f.revisionNote,
+  verification:tab==='companions'?{...(old.verification||{}),sourcesChecked:f.verification==='verified'}:f.verification,
+  verificationChecklist:[0,1,2,3].map(i=>!!f['check'+i])};
+ if(tab==='companions'){item.biography=f.overview;item.references=srcs;item.period=f.dateAH||old.period}
+ else if(tab==='sources'){item.reliability=f.overview}
+ else if(tab==='locations'){item.description=f.overview}
+ else{item.overview=f.overview;item.dateAH=f.dateAH;item.sources=srcs}
+ regSave[tab](u,item);toast('حُفظ مع سجل مراجعة');location.hash='#/admin?tab='+tab}));
+on('[data-reg-status]','click',wrap(e=>{const{tab,id}=e.target.dataset;const st=e.target.dataset.regStatus;
+ const item=regItem(tab,id);
+ if(tab==='companions')R.setCompanionStatus(u,id,st);
+ else if(tab==='ghazawat'||tab==='saraya')R.setEventStatus(u,item,st);
+ else regSave[tab](u,{...item,status:st,revisionNote:'تغيير الحالة إلى '+st});
+ toast('تم تحديث الحالة');ctx.rerender()}));
+on('[data-reg-del]','click',wrap(e=>{if(!confirm('حذف هذا العنصر نهائيًا؟'))return;
+ const{tab,id}=e.target.dataset;const item=regItem(tab,id);
+ if(tab==='companions')R.deleteCompanion(u,id);
+ else if(tab==='ghazawat'||tab==='saraya')R.deleteEvent(u,item);
+ else if(tab==='sources')R.deleteSource(u,id);else R.deleteLocation(u,id);
+ ctx.rerender()}));
+on('[data-coverage-export]','click',e=>{const rep=coverageReport({ghazawat:R.ghazawat(),saraya:R.saraya(),
+ companions:R.companions(),sources:R.sourcesLib(),locations:R.locations()});
+ if(e.target.dataset.coverageExport==='json')download('siraj-coverage.json',JSON.stringify(rep,null,2),'application/json');
+ else{const rows=[['section','total','deep','partial','pending','unverified','missingReferences'],
+  ...['ghazawat','saraya','companions'].map(k=>[k,rep[k].total,rep[k].deep,rep[k].partial,rep[k]['pending-research'],rep[k].unverified,rep[k].missingReferences])];
+  download('siraj-coverage.csv',rows.map(r=>r.join(',')).join('\n'),'text/csv;charset=utf-8')}});
 on('#settings-form','submit',wrap(e=>{e.preventDefault();R.saveSettings(u,Object.fromEntries(new FormData(e.target)));toast('حُفظت الإعدادات');ctx.rerender()}))};

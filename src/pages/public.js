@@ -15,7 +15,9 @@ return`${s.announcement?`<div class="announcement">${esc(s.announcement)}</div>`
 <section class="section container">${sectionHead('دروس مميزة','ابدأ من هنا')}<div class="grid grid-3">${lessons.filter(i=>i.featured).slice(0,6).map(contentCard).join('')}</div>
 <p class="mt-6"><a class="btn btn-primary" href="#/library">تصفح المكتبة كاملة</a></p></section>
 <section class="section container">${sectionHead('قصص تاريخية','حكايات تُروى وتُتعلّم منها العبر')}<div class="grid grid-3">${stories.slice(0,3).map(contentCard).join('')}</div>
-<p class="mt-6"><a class="btn btn-outline" href="#/stories">كل القصص</a></p></section>
+<p class="mt-6"><a class="btn btn-outline" href="#/stories">كل القصص</a> <a class="btn btn-gold" href="#/stories?audio=1">${icon('headphones',16)} القصص الصوتية</a></p></section>
+<section class="section container">${sectionHead('موسوعات سِراج','بحث موثق، وحالة اكتمال صريحة')}
+<div class="grid grid-4">${[['users','الصحابة والصحابيات','سير موثقة وشبكة علاقات واختبارات','# /companions'],['shield','الغزوات','سجل زمني بمقالات مفصلة للكبرى','# /ghazawat'],['route','السرايا والبعوث','مهام دعوية واستطلاعية وعسكرية','# /saraya'],['scroll','مكتبة المصادر','تقييم نقدي للمصادر الكلاسيكية','# /sources']].map(x=>`<a class="card cat-card" href="${x[3].replace(' ','')}">${icon(x[0],30)}<h3>${x[1]}</h3><p class="text-muted">${x[2]}</p></a>`).join('')}</div></section>
 <section class="section container">${sectionHead('لماذا سِراج؟','تعلّم موثّق، لا مجرد قراءة')}
 <div class="grid grid-4">${[['shield','مصادر موثقة','كل درس يذكر مراجعه، ونفرّق بين المعلومة الموثقة والتوضيح التعليمي.'],['route','تسلسل تاريخي','خط زمني تفاعلي يربط الأحداث ببعضها من المولد إلى حجة الوداع.'],['target','أهداف واضحة','أهداف تعلم ونشاط واختبار قصير في نهاية كل درس.'],['users','لكل الأعمار','محتوى مصنّف للأطفال والشباب والبالغين والأسرة والمعلمين.']].map(x=>`<div class="card benefit">${icon(x[0],30)}<h3>${x[1]}</h3><p class="text-muted">${x[2]}</p></div>`).join('')}</div></section>
 <section class="section container">${sectionHead('آراء المتعلمين','شهادات حقيقية فقط')}
@@ -27,9 +29,9 @@ export function About(){return`<section class="section container">${breadcrumb([
 ${sectionHead('لمن صُمم سِراج؟','جمهورنا')}
 <div class="grid grid-3">${[['الأطفال','قصص مبسطة وأنشطة عائلية ومسار خاص بالصغار.'],['الشباب والبالغون','دروس معمقة واختبارات وخط زمني تحليلي.'],['الأسرة','تعلّم مشترك ومتابعة ولي الأمر لتقدّم الأبناء.'],['المعلمون','فصول برمز انضمام وواجبات وتقارير تقدّم.'],['الباحثون','مصادر مذكورة وتصنيف دقيق وإحالات بين المواد.'],['المدارس','مسارات جاهزة وشهادات إتمام قابلة للطباعة.']].map(x=>`<div class="card benefit"><h3>${x[0]}</h3><p class="text-muted">${x[1]}</p></div>`).join('')}</div>
 <div class="cta-band mt-8"><h2>جرّب بنفسك</h2><p>تصفح المكتبة أو ابدأ مسارًا منظمًا.</p><a class="btn btn-gold" href="#/library">المكتبة التعليمية</a></div></section>`}
-export function Library(ctx){const q=(ctx.query.get('q')||'').trim(),cat=ctx.query.get('cat')||'',age=ctx.query.get('age')||'',level=ctx.query.get('level')||'',type=ctx.query.get('type')||'';
+export function Library(ctx){const q=(ctx.query.get('q')||'').trim(),cat=ctx.query.get('cat')||'',age=ctx.query.get('age')||'',level=ctx.query.get('level')||'',type=ctx.query.get('type')||'',audio=ctx.query.get('audio')||'';
 let items=published();const featured=items.filter(i=>i.featured).slice(0,3);const recent=[...items].sort((a,b)=>String(b.addedAt).localeCompare(String(a.addedAt))).slice(0,3);
-const filtered=items.filter(i=>(!q||(i.title+i.description+i.subtitle).includes(q))&&(!cat||i.category===cat)&&(!age||i.age===age||i.age==='all')&&(!level||i.level===level)&&(!type||i.type===type));
+const filtered=items.filter(i=>(!q||(i.title+i.description+i.subtitle).includes(q))&&(!cat||i.category===cat)&&(!age||i.age===age||i.age==='all')&&(!level||i.level===level)&&(!type||i.type===type)&&(!audio||i.attachments?.audioUrl));
 const opt=(list,val)=>list.map(o=>`<option value="${o.id}" ${o.id===val?'selected':''}>${esc(o.ar)}</option>`).join('');
 return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'المكتبة'}])}<h1>المكتبة التعليمية</h1><p class="text-muted">ابحث وصفِّ في ${items.length} مادة منشورة: دروس وقصص وأنشطة وموارد.</p>
 <form id="lib-form" class="card filters" role="search"><div class="field grow"><label class="label" for="q">بحث</label><input class="input" id="q" name="q" value="${esc(q)}" placeholder="ابحث بعنوان أو موضوع…"></div>
@@ -37,6 +39,7 @@ return`<section class="section container">${breadcrumb([{label:'الرئيسية
 <div class="field"><label class="label">العمر</label><select class="select" name="age"><option value="">الكل</option>${opt(AGE_GROUPS,age)}</select></div>
 <div class="field"><label class="label">المستوى</label><select class="select" name="level"><option value="">الكل</option>${opt(LEVELS,level)}</select></div>
 <div class="field"><label class="label">النوع</label><select class="select" name="type"><option value="">الكل</option>${opt(CONTENT_TYPES,type)}</select></div>
+<div class="field"><label class="label">الوسائط</label><select class="select" name="audio"><option value="">الكل</option><option value="1" ${audio==='1'?'selected':''}>صوتي فقط</option></select></div>
 <button class="btn btn-primary" type="submit">${icon('search',18)} تطبيق</button><a class="btn btn-ghost" href="#/library">إعادة تعيين</a></form>
 ${!q&&!cat&&!type?`${sectionHead('مميز','مواد مختارة')}<div class="grid grid-3">${featured.map(contentCard).join('')}</div>${sectionHead('جديد','أُضيف مؤخرًا')}<div class="grid grid-3">${recent.map(contentCard).join('')}</div>`:''}
 <h2 class="mt-8">النتائج (${filtered.length})</h2>
@@ -46,13 +49,13 @@ ${filtered.length?`<div class="grid grid-3">${filtered.map(contentCard).join('')
 Library.mount=()=>{document.getElementById('lib-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const p=new URLSearchParams();for(const[k,v]of f)if(v)p.set(k,v);location.hash='#/library'+(p.toString()?'?'+p:'')})};
 export function TimelinePage(ctx){const events=timeline();const sel=events.find(e=>e.id===ctx.query.get('e'))||events[0];const items=published();
 const related=(sel.lessons||[]).map(id=>items.find(i=>i.id===id)).filter(Boolean);
-return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'الخط الزمني'}])}<h1>الخط الزمني للسيرة النبوية</h1><p class="text-muted">رحلة مرتبة زمنيًا من عام الفيل إلى حجة الوداع. اختر أي محطة لعرض تفاصيلها ودروسها.</p>
+return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'الخط الزمني'}])}<h1>الخط الزمني للسيرة النبوية</h1><p class="hero-actions"><a class="btn btn-outline btn-sm" href="#/ghazawat">موسوعة الغزوات</a> <a class="btn btn-outline btn-sm" href="#/saraya">السرايا والبعوث</a></p><p class="text-muted">رحلة مرتبة زمنيًا من عام الفيل إلى حجة الوداع. اختر أي محطة لعرض تفاصيلها ودروسها.</p>
 <div class="grid grid-2 timeline-layout"><div class="timeline" role="list">${events.map(e=>`<a role="listitem" class="timeline-item ${e.id===sel.id?'active':''}" href="#/timeline?e=${e.id}"><span class="timeline-dot"></span><span class="badge">${esc(e.yearLabel)}</span><strong>${esc(e.title)}</strong><span class="text-muted">${esc(e.era)}</span></a>`).join('')}</div>
 <article class="card timeline-detail" aria-live="polite"><p class="eyebrow">${esc(sel.era)} — ${esc(sel.yearLabel)}</p><h2>${esc(sel.title)}</h2><p>${esc(sel.description)}</p><h3>المصادر</h3><ul>${(sel.sources||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
 ${related.length?`<h3>دروس مرتبطة</h3><div class="grid">${related.map(contentCard).join('')}</div>`:''}</article></div></section>`}
-export function Stories(ctx){const aud=ctx.query.get('audience')||'';let items=published().filter(i=>i.type==='story');if(aud)items=items.filter(i=>i.audience===aud||i.audience==='family');
-return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'القصص'}])}<h1>قصص من السيرة والتاريخ</h1><p class="text-muted">قصص موثقة بالمصادر، مصنفة للأطفال والبالغين والأسرة.</p>
-<nav class="chips" aria-label="تصفية القصص">${[['','الكل'],['children','قصص أطفال'],['adults','قصص للبالغين'],['family','للأسرة']].map(x=>`<a class="chip ${aud===x[0]?'active':''}" href="#/stories${x[0]?'?audience='+x[0]:''}">${x[1]}</a>`).join('')}</nav>
+export function Stories(ctx){const aud=ctx.query.get('audience')||'';const audioOnly=ctx.query.get('audio')==='1';let items=published().filter(i=>i.type==='story');if(aud)items=items.filter(i=>i.audience===aud||i.audience==='family');if(audioOnly)items=items.filter(i=>i.attachments?.audioUrl);
+return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'القصص'}])}<h1>${audioOnly?'القصص الصوتية':'قصص من السيرة والتاريخ'}</h1><p class="text-muted">قصص موثقة بالمصادر، مصنفة للأطفال والبالغين والأسرة — وكل قصة متاحة الآن بصوت يُروى ويُستمع إليه.</p>
+<nav class="chips" aria-label="تصفية القصص">${[['','الكل'],['children','قصص أطفال'],['adults','قصص للبالغين'],['family','للأسرة']].map(x=>`<a class="chip ${aud===x[0]?'active':''}" href="#/stories${x[0]?'?audience='+x[0]:''}">${x[1]}</a>`).join('')}<a class="chip ${audioOnly?'active':''}" href="#/stories?audio=1">${icon('headphones',15)} قصص صوتية</a></nav>
 ${items.length?`<div class="grid grid-3 mt-6">${items.map(contentCard).join('')}</div>`:empty('لا قصص في هذا التصنيف بعد','تابعنا، تُضاف قصص جديدة بعد مراجعتها.','#/library','تصفح المكتبة')}</section>`}
 export function Contact(){const s=settings();return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'تواصل'}])}<h1>تواصل معنا</h1>
 <div class="grid grid-2"><form id="contact-form" class="card form" novalidate><h2>أرسل رسالة</h2>

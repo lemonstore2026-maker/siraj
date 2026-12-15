@@ -3,6 +3,8 @@ import{esc,contentCard,breadcrumb,empty,cover,catName,ageName,levelName,typeName
 import{icon}from'../components/icons.js';
 import{progressOf,completeLesson,uncompleteLesson,toggleBookmark,bookmarksOf,enroll,enrollmentsOf,pathProgress,recordAttempt,savePosition,collectionsOf,createCollection,collectionToggle,award}from'../services/learning.js';
 import{download}from'../services/store.js';
+import{audioPlayer,mountAudioPlayer}from'../components/audio-player.js';
+import{logActivity}from'../services/learning.js';
 const needLogin=(ctx,action)=>{if(ctx.user)return false;modal('يلزم تسجيل الدخول',`<p>${action} يحتاج حسابًا مجانيًا لحفظ تقدّمك.</p><p><a class="btn btn-primary" href="#/register">إنشاء حساب</a> <a class="btn btn-outline" href="#/login">تسجيل الدخول</a></p>`);return true};
 export function LessonPage(ctx){const item=contentById(ctx.params.id);if(!item||item.status!=='published')return`<section class="section container">${empty('المادة غير موجودة أو غير منشورة','ربما حُذفت أو ما زالت قيد المراجعة.','#/library','عودة للمكتبة')}</section>`;
 const done=ctx.user&&progressOf(ctx.user.id)[item.id]?.completedAt;const saved=ctx.user&&bookmarksOf(ctx.user.id).includes(item.id);
@@ -16,7 +18,7 @@ ${cover(item)}<p class="eyebrow mt-6">${esc(catName(item.category))} — ${esc(t
 <button class="btn btn-outline" id="collect-btn">${icon('folder',18)} أضف لمجموعة</button>
 <button class="btn btn-ghost" id="download-btn">${icon('download',18)} تنزيل ملخص</button></div>
 ${att.videoUrl?`<div class="card benefit mt-6"><h2>${icon('video')} فيديو الدرس</h2><video controls preload="none" style="width:100%" src="${esc(att.videoUrl)}"></video></div>`:''}
-${att.audioUrl?`<div class="card benefit mt-6"><h2>${icon('headphones')} صوت الدرس</h2><audio controls preload="none" style="width:100%" src="${esc(att.audioUrl)}"></audio></div>`:''}
+${audioPlayer(item)}
 <section class="card benefit mt-6"><h2>${icon('target')} أهداف التعلم</h2><ul>${(item.objectives||[]).map(o=>`<li>${esc(o)}</li>`).join('')}</ul></section>
 <div class="lesson-body mt-6">${(item.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}</div>
 <p class="text-muted"><strong>ملاحظة بصرية:</strong> ${esc(item.illustrationNote||'غلاف هندسي تعليمي لا يوثّق مشهدًا تاريخيًا.')}</p>
@@ -26,6 +28,7 @@ ${item.quiz?`<section class="card benefit mt-6" id="lesson-quiz"><h2>${icon('hel
 ${related.length?`<h2 class="mt-8">دروس ذات صلة</h2><div class="grid grid-3">${related.map(contentCard).join('')}</div>`:''}
 </article>`}
 LessonPage.mount=(ctx)=>{const item=contentById(ctx.params.id);if(!item)return;
+mountAudioPlayer(document,{onEnded:()=>{if(ctx.user){const got=award(ctx.user.id,10,'استماع '+(item.type==='story'?'قصة صوتية':'صوت درس'),'audio:'+item.id);if(got){logActivity(ctx.user.id,'audio_listen',item.id);toast('أتممت الاستماع +10 نقاط')}else toast('أتممت الاستماع')}else toast('أتممت الاستماع — أنشئ حسابًا لحفظ تقدمك')}});
 if(ctx.user){const pos=progressOf(ctx.user.id)[item.id]?.scroll;if(pos)setTimeout(()=>window.scrollTo(0,pos),50);let tick;window.onscroll=()=>{clearTimeout(tick);tick=setTimeout(()=>savePosition(ctx.user,item.id,window.scrollY),400)}}
 document.getElementById('complete-btn').onclick=()=>{if(needLogin(ctx,'حفظ التقدم'))return;const done=progressOf(ctx.user.id)[item.id]?.completedAt;if(done){uncompleteLesson(ctx.user,item.id);toast('أُلغي إتمام الدرس')}else{completeLesson(ctx.user,item.id);toast('أحسنت! +20 نقطة')}ctx.rerender()};
 document.getElementById('bookmark-btn').onclick=()=>{if(needLogin(ctx,'الحفظ'))return;toast(toggleBookmark(ctx.user,item.id)?'حُفظ في مكتبتك':'أُزيل من المحفوظة');ctx.rerender()};
