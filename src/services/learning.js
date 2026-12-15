@@ -8,6 +8,9 @@ import{users,publicUser,requireRole}from'./auth.js';
 const day=()=>new Date().toISOString().slice(0,10);
 export const progressOf=uidv=>load('progress',{})[uidv]||{};
 export function logActivity(userId,type,ref){const a=load('activity',[]);a.unshift({id:uid('act'),userId,type,ref,day:day(),at:nowISO()});save('activity',a.slice(0,2000))}
+// DEPRECATED LMS-era helpers (points/badges/certificates/classes/parent links):
+// retained only so old local data does not break; no UI calls them after the
+// 2026-12-15 informational repositioning.
 export function award(userId,points,reason,ref){const p=load('points',[]);if(ref&&p.some(x=>x.userId===userId&&x.ref===ref))return 0;p.unshift({id:uid('pts'),userId,points,reason,ref,at:nowISO()});save('points',p);return points}
 export const pointsOf=uidv=>load('points',[]).filter(p=>p.userId===uidv).reduce((s,p)=>s+p.points,0);
 export const levelOf=pts=>({level:Math.floor(pts/200)+1,into:pts%200,next:200});
@@ -16,7 +19,7 @@ export function pathProgress(userId,path){const done=progressOf(userId);const to
 function checkBadges(user){const earned=load('badgesEarned',{});const mine=new Set(earned[user.id]||[]);const done=Object.values(progressOf(user.id)).filter(p=>p.completedAt).length;const pts=pointsOf(user.id);const bestQuiz=Math.max(0,...load('attempts',[]).filter(a=>a.userId===user.id).map(a=>a.pct));const doneIds=Object.entries(progressOf(user.id)).filter(([,p])=>p.completedAt).map(([id])=>id);
 const rules={'badge-first-lesson':done>=1,'badge-hijra':doneIds.some(id=>contentById(id)?.category==='migration'),'badge-storyteller':doneIds.filter(id=>contentById(id)?.type==='story').length>=3,'badge-quiz-master':bestQuiz>=90,'badge-seerah-complete':paths().some(p=>pathProgress(user.id,p).pct===100),'badge-character':doneIds.some(id=>contentById(id)?.category==='character'),'first-lesson':done>=1,'quiz-master':bestQuiz>=90};let changed=false;for(const b of BADGES){if(rules[b.id]&&!mine.has(b.id)){mine.add(b.id);changed=true;notify(user.id,'شارة جديدة: '+b.title,b.description,'achievement')}}if(changed){earned[user.id]=[...mine];save('badgesEarned',earned)}return[...mine]}
 export const badgesOf=uidv=>load('badgesEarned',{})[uidv]||[];
-export function completeLesson(user,lessonId){const all=load('progress',{});all[user.id]=all[user.id]||{};const already=!!all[user.id][lessonId]?.completedAt;all[user.id][lessonId]={...all[user.id][lessonId],completedAt:all[user.id][lessonId]?.completedAt||nowISO()};save('progress',all);if(!already){logActivity(user.id,'lesson_complete',lessonId);award(user.id,20,'إتمام درس','lesson:'+lessonId);load('parentLinks',[]).filter(l=>l.childId===user.id).forEach(l=>notify(l.parentId,'تقدّم جديد لابنك/ابنتك',user.name+' أتمّ درسًا: '+(contentById(lessonId)?.title||''),'parent'));for(const p of paths()){if(pathProgress(user.id,p).pct===100)issueCertificate(user,p)}checkBadges(user)}return!already}
+export function completeLesson(user,lessonId){const all=load('progress',{});all[user.id]=all[user.id]||{};const already=!!all[user.id][lessonId]?.completedAt;all[user.id][lessonId]={...all[user.id][lessonId],completedAt:all[user.id][lessonId]?.completedAt||nowISO()};save('progress',all);if(!already)logActivity(user.id,'lesson_complete',lessonId);return!already}
 export function uncompleteLesson(user,lessonId){const all=load('progress',{});if(all[user.id]?.[lessonId])delete all[user.id][lessonId].completedAt;save('progress',all)}
 export function savePosition(user,lessonId,scroll){const all=load('lastPosition',{});all[user.id]={lessonId,scroll,at:nowISO()};save('lastPosition',all);const p=load('progress',{});p[user.id]=p[user.id]||{};p[user.id][lessonId]={...p[user.id][lessonId],scroll};save('progress',p)}
 export const lastPosition=uidv=>load('lastPosition',{})[uidv]||null;
@@ -26,9 +29,9 @@ export const collectionsOf=uidv=>load('collections',[]).filter(c=>c.userId===uid
 export function createCollection(user,title){if(!title?.trim())throw new Error('اسم المجموعة مطلوب');const list=load('collections',[]);const c={id:uid('col'),userId:user.id,title:title.trim(),items:[],at:nowISO()};list.unshift(c);save('collections',list);return c}
 export function collectionToggle(user,colId,itemId){const list=load('collections',[]);const c=list.find(x=>x.id===colId&&x.userId===user.id);if(!c)throw new Error('المجموعة غير موجودة');const i=c.items.indexOf(itemId);i>=0?c.items.splice(i,1):c.items.push(itemId);save('collections',list);return c}
 export function deleteCollection(user,colId){save('collections',load('collections',[]).filter(c=>!(c.id===colId&&c.userId===user.id)))}
-export function recordAttempt(user,quizId,score,total){const pct=total?Math.round(score/total*100):0;const list=load('attempts',[]);list.unshift({id:uid('att'),userId:user.id,quizId,score,total,pct,at:nowISO()});save('attempts',list);logActivity(user.id,'quiz_attempt',quizId);award(user.id,Math.round(pct/5),'نتيجة اختبار','quiz:'+quizId+':'+pct);checkBadges(user);return pct}
+export function recordAttempt(user,quizId,score,total){const pct=total?Math.round(score/total*100):0;const list=load('attempts',[]);list.unshift({id:uid('att'),userId:user.id,quizId,score,total,pct,at:nowISO()});save('attempts',list);logActivity(user.id,'quiz_attempt',quizId);return pct}
 export const attemptsOf=uidv=>load('attempts',[]).filter(a=>a.userId===uidv);
-export function enroll(user,pathId){const all=load('enrollments',{});all[user.id]=[...new Set([...(all[user.id]||[]),pathId])];save('enrollments',all)}
+export function enroll(user,pathId){const all=load('enrollments',{});const list=all[user.id]||[];all[user.id]=list.includes(pathId)?list.filter(x=>x!==pathId):[...list,pathId];save('enrollments',all);return all[user.id].includes(pathId)}
 export const enrollmentsOf=uidv=>load('enrollments',{})[uidv]||[];
 export function setWeeklyGoal(user,n){const all=load('weeklyGoals',{});all[user.id]=Math.max(1,Math.min(30,Number(n)||3));save('weeklyGoals',all);return all[user.id]}
 export const weeklyGoalOf=uidv=>load('weeklyGoals',{})[uidv]||null;
@@ -36,7 +39,7 @@ export function weeklyDone(uidv){const since=Date.now()-7*864e5;return load('act
 export const challengesFor=uidv=>CHALLENGES.map(c=>({...c,current:c.unit==='دروس'||c.unit==='lessons'?weeklyDone(uidv):c.unit==='قصص'?Object.entries(progressOf(uidv)).filter(([id,p])=>p.completedAt&&contentById(id)?.type==='story').length:c.unit==='اختبارات'?new Set(attemptsOf(uidv).map(a=>a.quizId)).size:pointsOf(uidv)}));
 export function issueCertificate(user,path){const list=load('certificates',[]);if(list.some(c=>c.userId===user.id&&c.pathId===path.id))return null;const cert={id:uid('cert'),code:'SIRAJ-CERT-'+Math.random().toString(36).slice(2,8).toUpperCase(),userId:user.id,userName:user.name,pathId:path.id,pathTitle:path.title,at:nowISO()};list.unshift(cert);save('certificates',list);notify(user.id,'شهادة إتمام جديدة',path.title,'achievement');return cert}
 export const certificatesOf=uidv=>load('certificates',[]).filter(c=>c.userId===uidv);
-export function setReminder(user,time,text){const all=load('reminders',{});all[user.id]={time,text};save('reminders',all);notify(user.id,'تذكير تعلّم مضبوط',text+' — '+time,'reminder')}
+export function setReminder(user,time,text){const all=load('reminders',{});all[user.id]={time,text};save('reminders',all);notify(user.id,'تذكير قراءة مضبوط',text+' — '+time,'reminder')}
 export const reminderOf=uidv=>load('reminders',{})[uidv]||null;
 export const notificationsOf=uidv=>load('notifications',[]).filter(n=>n.userId===uidv);
 export function markRead(user,id){const list=load('notifications',[]);list.forEach(n=>{if(n.userId===user.id&&(id==='all'||n.id===id))n.read=true});save('notifications',list)}
