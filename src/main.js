@@ -3,18 +3,19 @@ import{LessonPage,PathPage,QuizPage}from'./pages/learn.js';
 import{Login,Register,Verify,Recover}from'./pages/auth.js';
 import{Dashboard}from'./pages/dashboard.js';
 import{Admin}from'./pages/admin.js';
+import{Companions,CompanionPage,Ghazawat,GhazwaPage,Saraya,SariyyaPage,Sources,Locations}from'./pages/encyclopedia.js';
 import{session,logout}from'./services/auth.js';
-import{published,settings}from'./services/repository.js';
+import{published,settings,publishedCompanions,ghazawat,saraya,sourcesLib}from'./services/repository.js';
 import{notificationsOf}from'./services/learning.js';
 import{esc,toast,modal,skeleton}from'./components/ui.js';
 import{icon}from'./components/icons.js';
 import{t,lang,setLang}from'./services/i18n.js';
 import'./services/logger.js';
-const ROUTES={'':[Home,'الرئيسية'],'about':[About,'عن سِراج'],'library':[Library,'المكتبة التعليمية'],'timeline':[TimelinePage,'الخط الزمني للسيرة'],'stories':[Stories,'القصص'],'contact':[Contact,'تواصل معنا'],'privacy':[Legal('privacy'),'سياسة الخصوصية'],'terms':[Legal('terms'),'شروط الاستخدام'],'disclaimer':[Legal('disclaimer'),'إخلاء مسؤولية المحتوى'],'design-system':[DesignSystem,'نظام التصميم'],'login':[Login,'تسجيل الدخول'],'register':[Register,'إنشاء حساب'],'verify':[Verify,'تأكيد البريد'],'recover':[Recover,'استعادة كلمة المرور'],'dashboard':[Dashboard,'لوحتي'],'admin':[Admin,'لوحة الإدارة']};
-const PARAM_ROUTES=[[/^lesson\/(.+)$/,LessonPage,'درس'],[/^story\/(.+)$/,LessonPage,'قصة'],[/^path\/(.+)$/,PathPage,'مسار تعليمي'],[/^quiz\/(.+)$/,QuizPage,'اختبار تفاعلي']];
+const ROUTES={'':[Home,'الرئيسية'],'about':[About,'عن سِراج'],'library':[Library,'المكتبة التعليمية'],'timeline':[TimelinePage,'الخط الزمني للسيرة'],'stories':[Stories,'القصص'],'companions':[Companions,'موسوعة الصحابة والصحابيات'],'ghazawat':[Ghazawat,'موسوعة الغزوات'],'saraya':[Saraya,'السرايا والبعوث'],'sources':[Sources,'مكتبة المصادر'],'locations':[Locations,'أماكن السيرة'],'contact':[Contact,'تواصل معنا'],'privacy':[Legal('privacy'),'سياسة الخصوصية'],'terms':[Legal('terms'),'شروط الاستخدام'],'disclaimer':[Legal('disclaimer'),'إخلاء مسؤولية المحتوى'],'design-system':[DesignSystem,'نظام التصميم'],'login':[Login,'تسجيل الدخول'],'register':[Register,'إنشاء حساب'],'verify':[Verify,'تأكيد البريد'],'recover':[Recover,'استعادة كلمة المرور'],'dashboard':[Dashboard,'لوحتي'],'admin':[Admin,'لوحة الإدارة']};
+const PARAM_ROUTES=[[/^lesson\/(.+)$/,LessonPage,'درس'],[/^story\/(.+)$/,LessonPage,'قصة'],[/^path\/(.+)$/,PathPage,'مسار تعليمي'],[/^quiz\/(.+)$/,QuizPage,'اختبار تفاعلي'],[/^companion\/(.+)$/,CompanionPage,'سيرة صحابي'],[/^ghazwa\/(.+)$/,GhazwaPage,'غزوة'],[/^sariyya\/(.+)$/,SariyyaPage,'سرية']];
 let theme=localStorage.getItem('siraj.theme')||'light';document.documentElement.dataset.theme=theme;
 function parse(){const h=location.hash.replace(/^#\/?/,'');const[path,qs]=h.split('?');return{path:path||'',query:new URLSearchParams(qs||'')}}
-function shell(user,path,content){const nav=[['',t('home')],['about',t('about')],['library',t('library')],['timeline',t('timeline')],['stories',t('stories')],['contact',t('contact')]];
+function shell(user,path,content){const nav=[['',t('home')],['library',t('library')],['companions','الصحابة'],['ghazawat','الغزوات'],['timeline',t('timeline')],['stories',t('stories')],['about',t('about')],['contact',t('contact')]];
 const unread=user?notificationsOf(user.id).filter(n=>!n.read).length:0;
 return`<header class="site-header"><div class="container header-inner">
 <button class="icon-btn nav-toggle" id="drawer-btn" aria-label="فتح القائمة">${icon('menu')}</button>
@@ -38,7 +39,7 @@ ${lang==='en'?`<div class="announcement" dir="ltr">${t('enNote')}</div>`:''}
 <main id="main" tabindex="-1">${content}</main>
 <footer class="site-footer"><div class="container footer-grid">
 <div><img src="assets/identity/siraj-horizontal.svg" alt="سِراج SIRAJ" class="footer-logo"><p>منصة عربية لتعليم سيرة النبي محمد ﷺ والتاريخ الإسلامي بمصادر موثقة.</p></div>
-<nav aria-label="روابط المنصة"><h3>المنصة</h3><a href="#/about">عن سِراج</a><a href="#/library">المكتبة</a><a href="#/timeline">الخط الزمني</a><a href="#/stories">القصص</a></nav>
+<nav aria-label="روابط المنصة"><h3>المنصة</h3><a href="#/about">عن سِراج</a><a href="#/library">المكتبة</a><a href="#/timeline">الخط الزمني</a><a href="#/stories">القصص</a><a href="#/companions">موسوعة الصحابة</a><a href="#/ghazawat">الغزوات</a><a href="#/saraya">السرايا</a><a href="#/sources">المصادر</a><a href="#/locations">الأماكن</a></nav>
 <nav aria-label="روابط التعلم"><h3>التعلم</h3><a href="#/register">إنشاء حساب</a><a href="#/dashboard">لوحتي</a><a href="#/design-system">نظام التصميم</a><a href="#/contact">تواصل</a></nav>
 <nav aria-label="روابط قانونية"><h3>قانوني</h3><a href="#/privacy">الخصوصية</a><a href="#/terms">الشروط</a><a href="#/disclaimer">إخلاء المسؤولية</a></nav>
 </div><div class="container footer-bottom">© 2026 سِراج SIRAJ — محتوى موثق بالمصادر، وأغلفة هندسية لا تصوّر النبي ﷺ.</div></footer>`}
@@ -59,10 +60,14 @@ scrim.onclick=()=>toggle(false);
 drawer.querySelectorAll('a').forEach(a=>a.onclick=()=>toggle(false));
 document.getElementById('theme-btn').onclick=()=>{theme=theme==='dark'?'light':'dark';localStorage.setItem('siraj.theme',theme);document.documentElement.dataset.theme=theme;render()};
 document.getElementById('lang-btn').onclick=()=>{setLang(lang==='ar'?'en':'ar');render()};
-document.getElementById('search-btn').onclick=()=>{const r=modal('بحث في سِراج',`<form id="global-search" class="form"><div class="field"><label class="label">ابحث في الدروس والقصص</label><input class="input" name="q" id="gs-q" placeholder="مثال: الهجرة، بدر، خديجة…"></div><div id="gs-results"></div><button class="btn btn-primary">بحث في المكتبة</button></form>`);
+document.getElementById('search-btn').onclick=()=>{const r=modal('بحث في سِراج',`<form id="global-search" class="form"><div class="field"><label class="label">ابحث في الدروس والقصص والصحابة والغزوات والمصادر</label><input class="input" name="q" id="gs-q" placeholder="مثال: الهجرة، بدر، خديجة…"></div><div id="gs-results"></div><button class="btn btn-primary">بحث في المكتبة</button></form>`);
 const input=r.querySelector('#gs-q');input.focus();
-input.addEventListener('input',()=>{const q=input.value.trim();const res=q?published().filter(i=>(i.title+i.description).includes(q)).slice(0,6):[];
-r.querySelector('#gs-results').innerHTML=res.map(i=>`<p><a href="#/${i.type==='story'?'story':'lesson'}/${i.id}">${esc(i.title)}</a></p>`).join('')||(q?'<p class="text-muted">لا نتائج فورية.</p>':'');
+input.addEventListener('input',()=>{const q=input.value.trim();const res=q?[...published().filter(i=>(i.title+i.description).includes(q)).map(i=>({title:i.title,href:'#/'+(i.type==='story'?'story':'lesson')+'/'+i.id})),
+...publishedCompanions().filter(c=>(c.name+(c.kunya||'')).includes(q)).map(c=>({title:c.name+' رضي الله '+(c.gender==='female'?'عنها':'عنه'),href:'#/companion/'+c.id})),
+...ghazawat().filter(e=>e.name.includes(q)).map(e=>({title:e.name,href:'#/ghazwa/'+e.id})),
+...saraya().filter(e=>e.name.includes(q)).map(e=>({title:e.name,href:'#/sariyya/'+e.id})),
+...sourcesLib().filter(x=>(x.title+x.author).includes(q)).map(x=>({title:x.title,href:'#/sources?s='+x.id}))].slice(0,8):[];
+r.querySelector('#gs-results').innerHTML=res.map(i=>`<p><a href="${i.href}">${esc(i.title)}</a></p>`).join('')||(q?'<p class="text-muted">لا نتائج فورية.</p>':'');
 r.querySelectorAll('#gs-results a').forEach(a=>a.onclick=()=>document.getElementById('modal-root').innerHTML='')});
 r.querySelector('#global-search').addEventListener('submit',e=>{e.preventDefault();document.getElementById('modal-root').innerHTML='';location.hash='#/library?q='+encodeURIComponent(input.value.trim())})};
 const ub=document.getElementById('user-btn');if(ub)ub.onclick=()=>ub.parentElement.classList.toggle('open');
