@@ -331,11 +331,11 @@ a.content-card:hover, .content-card.hoverable:hover {
     linear-gradient(150deg, #3F7F6D, #124C3D);
 }
 .cover-4 { /* sand / gold manuscript */
-  color: #0B3028;
+  color: #FFFDF8;
   background:
-    repeating-linear-gradient(0deg, rgba(138,106,46,.14) 0 1px, transparent 1px 24px),
-    repeating-linear-gradient(90deg, rgba(138,106,46,.10) 0 1px, transparent 1px 24px),
-    linear-gradient(150deg, #F7F3E9, #E8DDC7 60%, #E6D5A8);
+    repeating-linear-gradient(0deg, rgba(230,213,168,.16) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, rgba(230,213,168,.12) 0 1px, transparent 1px 24px),
+    linear-gradient(150deg, #145747, #092F27 65%, #6E5320);
 }
 
 /* ---------- Badges, chips, meta, progress ---------- */
@@ -893,8 +893,8 @@ a.notif-item:hover { border-color: var(--siraj-gold, #C5A15B); text-decoration: 
 .audio-seek input[type=range]:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px}
 .card-actions{display:flex;gap:8px;flex-wrap:wrap}
 .name-cover{display:flex;align-items:center;justify-content:center;min-height:150px;text-align:center;padding:16px}
-.name-cover .calligraphy{font-family:var(--font-quote);font-size:30px;line-height:1.7;color:var(--color-brand)}
-[data-theme="dark"] .name-cover .calligraphy{color:var(--siraj-gold,#C5A15B)}
+.name-cover .calligraphy{font-family:var(--font-quote);font-size:30px;line-height:1.7;color:#FFFDF8;text-shadow:0 2px 10px rgba(7,32,27,.55)}
+[data-theme="dark"] .name-cover .calligraphy{color:#FFFDF8}
 .network-wrap{overflow-x:auto}
 .network-svg{min-width:560px;width:100%;height:auto}
 .network-svg text{font-family:var(--font-body);font-size:13px;fill:var(--color-text)}
