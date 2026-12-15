@@ -6,6 +6,7 @@ import{load,download,toCSV}from'../services/store.js';
 import{CATEGORIES,CONTENT_TYPES,AGE_GROUPS,LEVELS}from'../data/content.js';
 import{validateMediaFile,asciiStoragePath}from'../services/validation.js';
 import{coverageReport,completenessOf}from'../services/coverage.js';
+import{PROFILE_SECTIONS,companionSections,companionCompleteness}from'../data/companions.js';
 const ROLE_AR={student:'طالب',parent:'ولي أمر',teacher:'معلم',admin:'مدير'};
 const STATUS_AR={draft:'مسودة',review:'قيد المراجعة',published:'منشور',archived:'مؤرشف'};
 export function Admin(ctx){const u=ctx.user;if(!u)return`<section class="section container narrow">${empty('يلزم تسجيل الدخول','','#/login','دخول')}</section>`;
@@ -108,6 +109,9 @@ if(['companions','ghazawat','saraya','sources','locations'].includes(tab)){
   <fieldset class="card benefit"><legend>قائمة التحقق من المصادر</legend>
   ${['مصادر مذكورة ومدققة','الخلافات والروايات المختلف فيها منوّهة','لا صور أو تفاصيل مختلقة','مراجعة علمية قبل النشر'].map((x,i)=>
    `<label class="checkbox-row"><input type="checkbox" name="check${i}" ${item.verificationChecklist?.[i]?'checked':''}> ${x}</label>`).join('')}</fieldset>
+  ${tab==='companions'?`<fieldset class="card benefit"><legend>أقسام الملف العشرون — اكتمال ${companionCompleteness(item).percent}%</legend>
+  <p class="meta">سطر لكل قسم بصيغة: معرّف القسم | الحالة (filled/pending/na) | المحتوى. الأقسام غير المذكورة تُشتق من حقول الملف أو تُعلَّم قيد البحث/غير منطبق. المعرّفات: ${PROFILE_SECTIONS.map(x=>x.id).join('، ')}</p>
+  <textarea class="textarea" name="sections" rows="10">${esc(companionSections(item).map(x=>x.id+' | '+x.status+' | '+String(x.body||'').replace(/\n/g,' ')).join('\n'))}</textarea></fieldset>`:''}
   <div class="field"><label class="label">ملاحظة التعديل (تُحفظ في سجل المراجعات)</label><input class="input" name="revisionNote"></div>
   ${(item.revisions||[]).length?`<div class="card benefit"><h3>سجل المراجعات</h3><ul>${item.revisions.map(r=>`<li>${esc(String(r.at).slice(0,10))} — ${esc(r.editor)} — ${esc(r.note)}</li>`).join('')}</ul></div>`:''}
   <p><button class="btn btn-primary">حفظ</button> <a class="btn btn-ghost" href="#/admin?tab=${tab}">إلغاء</a></p></form>`}
@@ -117,7 +121,7 @@ if(['companions','ghazawat','saraya','sources','locations'].includes(tab)){
  <div class="table-wrap mt-6"><table><thead><tr><th>الاسم</th><th>التاريخ/الفترة</th><th>الحالة</th><th>الاكتمال</th><th>إجراءات</th></tr></thead><tbody>
  ${items.map(i=>`<tr><td><strong>${esc(i.name||i.title)}</strong></td><td>${esc(i.dateAH||i.period||'')}</td>
  <td><span class="badge">${STATUS_AR[i.status]||i.status||''}</span></td>
- <td>${REG.kind?esc({deep:'مفصّل',partial:'جزئي','pending-research':'بانتظار البحث'}[completenessOf(i,REG.kind).computed]):'—'}</td>
+ <td>${REG.kind?esc({deep:'مفصّل',partial:'جزئي','pending-research':'بانتظار البحث'}[completenessOf(i,REG.kind).computed])+(tab==='companions'?' — '+companionCompleteness(i).percent+'% أقسام':''):'—'}</td>
  <td><a class="btn btn-ghost btn-sm" href="${REG.href(i)}">معاينة</a>
  <a class="btn btn-ghost btn-sm" href="#/admin?tab=${tab}&edit=${i.id}">تحرير</a>
  <button class="btn btn-ghost btn-sm" data-reg-status="review" data-tab="${tab}" data-id="${i.id}">مراجعة</button>
@@ -142,6 +146,14 @@ if(tab==='coverage'){const rep=coverageReport({ghazawat:R.ghazawat(),saraya:R.sa
  <li>فجوات زمنية أكبر من سنتين: ${rep.chronologyGaps.length}</li></ul>
  ${rep.duplicates.length?`<p class="meta">${esc(JSON.stringify(rep.duplicates.slice(0,5)))}</p>`:''}
  ${rep.unconnected.length?`<p class="meta">${esc(JSON.stringify(rep.unconnected.slice(0,5)))}</p>`:''}</div></div>
+ <div class="card benefit mt-6"><h2>اكتمال ملفات الصحابة بالأقسام العشرين</h2>
+ <p>متوسط الاكتمال: <strong>${rep.companionsSections.averagePercent}%</strong> — ملفات كاملة الأقسام: ${rep.companionsSections.completeFiles} من ${rep.totals.biographies}. النسبة من الأقسام المنطبقة فقط؛ «غير منطبق» لا يُحسب نقصًا.</p>
+ <p>${Object.values(rep.companionsSections.bySection).map(x=>`<span class="chip">${esc(x.ar)}: مملوء ${x.filled} — قيد البحث ${x.pending} — غير منطبق ${x.na}</span>`).join(' ')}</p>
+ <h3>أقل الملفات اكتمالًا</h3><ul>${[...rep.companionsSections.files].sort((a,b)=>a.percent-b.percent).slice(0,10).map(x=>`<li><strong>${esc(x.name)}</strong> — ${x.percent}% (${x.filled}/${x.applicable}) — قيد البحث: ${esc(x.pendingSections.join('، ')||'لا شيء')}</li>`).join('')}</ul></div>
+ <div class="card benefit mt-6"><h2>تغطية المصادر</h2>
+ <p>إجمالي المصادر: ${rep.totals.sources} — العمود الفقري لتراجم الصحابة: ${rep.sourcesCoverage.backbone} — مصادر سيرة معتمدة: ${rep.sourcesCoverage.core} + القرآن مصدرًا أول.</p>
+ <p>${Object.entries(rep.sourcesCoverage.byCategory).map(([k,v])=>`<span class="chip">${esc(k)}: ${v}</span>`).join(' ')}</p>
+ <p>${Object.entries(rep.sourcesCoverage.byPriority).map(([k,v])=>`<span class="chip">أولوية ${esc(k)}: ${v}</span>`).join(' ')}</p></div>
  <div class="card benefit mt-6"><h2>التغطية حسب تصنيف الصحابة</h2>
  <p>${Object.entries(rep.byCompanionCategory).map(([k,v])=>`<span class="chip">${esc(k)}: ${v}</span>`).join(' ')}</p>
  <h2>الأحداث حسب السنة الهجرية</h2>
@@ -209,7 +221,9 @@ on('#reg-form','submit',wrap(e=>{e.preventDefault();const tab=e.target.dataset.t
  const item={...old,id:f.id,name:f.name,title:f.name,status:f.status,revisionNote:f.revisionNote,
   verification:tab==='companions'?{...(old.verification||{}),sourcesChecked:f.verification==='verified'}:f.verification,
   verificationChecklist:[0,1,2,3].map(i=>!!f['check'+i])};
- if(tab==='companions'){item.biography=f.overview;item.references=srcs;item.period=f.dateAH||old.period}
+ if(tab==='companions'){item.biography=f.overview;item.references=srcs;item.period=f.dateAH||old.period;
+  item.sections={};for(const line of String(f.sections||'').split('\n')){const m=line.match(/^\s*([a-z-]+)\s*\|\s*(filled|pending|na)\s*\|?\s*(.*)$/);
+   if(m&&PROFILE_SECTIONS.some(x=>x.id===m[1]))item.sections[m[1]]={status:m[2],body:m[3].trim()}}}
  else if(tab==='sources'){item.reliability=f.overview}
  else if(tab==='locations'){item.description=f.overview}
  else{item.overview=f.overview;item.dateAH=f.dateAH;item.sources=srcs}

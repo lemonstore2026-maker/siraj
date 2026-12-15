@@ -1,8 +1,8 @@
 import{esc,breadcrumb,empty,sectionHead,toast,contentCard}from'../components/ui.js';
 import{icon}from'../components/icons.js';
 import*as R from'../services/repository.js';
-import{COMPANION_CATEGORIES,COMPANION_PERIODS,companionQuiz}from'../data/companions.js';
-import{SOURCE_TIERS,EVENT_TYPES,GHAZAWAT_COUNT_NOTE,SARAYA_COUNT_NOTE}from'../data/encyclopedia.js';
+import{COMPANION_CATEGORIES,COMPANION_PERIODS,companionQuiz,companionSections,companionCompleteness}from'../data/companions.js';
+import{SOURCE_TIERS,SOURCE_CATEGORIES,SOURCE_PRIORITIES,EVENT_TYPES,GHAZAWAT_COUNT_NOTE,SARAYA_COUNT_NOTE}from'../data/encyclopedia.js';
 import{completenessOf}from'../services/coverage.js';
 import{toggleBookmark,bookmarksOf,award,logActivity,progressOf}from'../services/learning.js';
 const catAr=id=>COMPANION_CATEGORIES.find(c=>c.id===id)?.ar||id;
@@ -12,11 +12,11 @@ const STATUS_AR={deep:'مقال مفصّل',partial:'مقال جزئي — قي�
 const statusBadge=(item,kind)=>{const c=completenessOf(item,kind);
  return`<span class="badge ${c.complete?'badge-gold':''}">${STATUS_AR[c.computed]||c.computed}</span>`};
 const nameCover=c=>`<div class="cover cover-${c.coverPattern||1} name-cover" role="img" aria-label="غلاف خطي باسم ${esc(c.name)}"><span class="calligraphy">${esc(c.name)}</span></div>`;
-export function companionCard(c){return`<article class="card content-card">${nameCover(c)}<div class="card-body">
+export function companionCard(c){return`<article class="card content-card biography-card">${nameCover(c)}<div class="card-body">
  <div class="meta"><span class="badge">${esc(c.gender==='female'?'صحابية':'صحابي')}</span>${(c.categories||[]).slice(0,2).map(x=>`<span>${esc(catAr(x))}</span>`).join('')}<span>${esc(periodAr(c.period))}</span></div>
  <h3><a href="#/companion/${c.id}">${esc(c.name)} رضي الله ${c.gender==='female'?'عنها':'عنه'}</a></h3>
  <p class="text-muted">${esc((c.titles||[]).join('، ')||c.kunya||'')}</p>
- <p>${esc(String(c.biography||'').slice(0,140))}…</p>
+ <p>${esc(String(c.biography||'').slice(0,140))}…</p><p class="meta">اكتمال الملف: ${companionCompleteness(c).percent}% من أقسامه المنطبقة</p>
  <a class="btn btn-outline btn-sm" href="#/companion/${c.id}">اقرأ السيرة ${icon('chevron',16)}</a></div></article>`}
 export function Companions(ctx){const q=(ctx.query.get('q')||'').trim(),cat=ctx.query.get('cat')||'',
  period=ctx.query.get('period')||'',gender=ctx.query.get('gender')||'';
@@ -31,6 +31,11 @@ export function Companions(ctx){const q=(ctx.query.get('q')||'').trim(),cat=ctx.
  <p class="hero-actions"><a class="btn btn-primary" href="#/path/path-companions">${icon('route',18)} مسار: في صحبة الصحابة</a>
  <a class="btn btn-outline" href="#/ghazawat">${icon('shield',18)} موسوعة الغزوات</a>
  <a class="btn btn-outline" href="#/sources">${icon('scroll',18)} مكتبة المصادر</a></p>
+ <section class="card benefit mt-6"><h2>${icon('heart')} قسم الصحابيات وأمهات المؤمنين</h2>
+ <p>قسم متكامل لا صفحات مختصرة: ${R.publishedCompanions().filter(c=>c.gender==='female').length} صحابية حتى الآن، من خديجة وعائشة وحفصة وأم سلمة وفاطمة وأسماء ونسيبة أم عمارة وسمية والشفاء وأم سليم وصفية بنت عبد المطلب، بملفات موثقة من الطبقات الكبرى والإصابة والاستيعاب وأسد الغابة وسير أعلام النبلاء وتاريخ دمشق.</p>
+ <p>${R.publishedCompanions().filter(c=>c.gender==='female').map(c=>`<a class="chip" href="#/companion/${c.id}">${esc(c.name)}</a>`).join(' ')}</p>
+ <p><a class="btn btn-gold btn-sm" href="#/companions?gender=female">تصفح قسم الصحابيات</a>
+ <a class="btn btn-outline btn-sm" href="#/sources?cat=companions-backbone">مصادر تراجم الصحابة</a></p></section>
  <form id="comp-form" class="card filters" role="search">
  <div class="field grow"><label class="label" for="cq">بحث بالاسم أو الكنية أو اللقب</label><input class="input" id="cq" name="q" value="${esc(q)}" placeholder="مثال: أبو بكر، ذات النطاقين…"></div>
  <div class="field"><label class="label">التصنيف</label><select class="select" name="cat"><option value="">الكل</option>${opt(COMPANION_CATEGORIES,cat)}</select></div>
@@ -71,24 +76,19 @@ export function CompanionPage(ctx){const c=R.companionById(ctx.params.id);
  <div class="hero-actions mt-6"><button class="btn ${read?'btn-gold':'btn-primary'}" id="read-btn">${icon('check',18)} ${read?'قرأت هذه السيرة':'أتممت قراءة السيرة'}</button>
  <button class="btn btn-outline" id="bm-btn">${icon('bookmark',18)} ${saved?'محفوظة':'حفظ'}</button>
  <a class="btn btn-ghost" href="#/companions">كل السير</a></div>
- <section class="card benefit mt-6"><h2>${icon('scroll')} السيرة</h2><p>${esc(c.biography)}</p>
- ${c.lineage?`<p><strong>النسب:</strong> ${esc(c.lineage)}</p>`:''}</section>
- ${c.earlyLife?`<section class="card benefit mt-6"><h2>النشأة</h2><p>${esc(c.earlyLife)}</p></section>`:''}
- ${c.conversion?`<section class="card benefit mt-6"><h2>إسلامه${c.gender==='female'?'ا':''}</h2><p>${esc(c.conversion)}</p></section>`:''}
- ${(c.majorEvents||[]).length?`<section class="card benefit mt-6"><h2>${icon('flag')} أبرز المواقف والأحداث</h2><ul>${c.majorEvents.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></section>`:''}
- ${events.length?`<section class="card benefit mt-6"><h2>${icon('shield')} مشاركات في الغزوات والسرايا</h2>
+ ${(()=>{const secs=companionSections(c),comp=companionCompleteness(c);
+  const bodyHtml=b=>String(b).split('\n').filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('');
+  return`<section class="card benefit mt-6"><h2>${icon('layers')} ملف مستقل من 20 قسمًا — اكتمال ${comp.percent}%</h2>
+  <div class="progress" role="progressbar" aria-valuenow="${comp.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="اكتمال الملف"><div class="progress-bar" style="width:${comp.percent}%"></div></div>
+  <p class="meta">${comp.filled} قسمًا مملوءًا موثقًا من ${comp.applicable} قسمًا منطبقًا — ${comp.pending} قيد البحث — ${comp.na} غير منطبق على هذه الشخصية. لا يُختلق محتوى لملء قسم.</p>
+  <nav class="chips" aria-label="فهرس أقسام الملف">${secs.map((x,i)=>`<a class="chip ${x.status==='filled'?'active':''}" href="#/companion/${c.id}" data-section-link="sec-${x.id}">${i+1}. ${esc(x.ar)}${x.status==='pending'?' (قيد البحث)':x.status==='na'?' (غير منطبق)':''}</a>`).join('')}</nav></section>
+  ${secs.map((x,i)=>`<section class="card benefit mt-6" id="sec-${x.id}"><h2>${i+1}. ${esc(x.ar)} ${x.status==='pending'?'<span class="badge">قيد البحث</span>':x.status==='na'?'<span class="badge">غير منطبق</span>':''}</h2>
+  ${x.status==='filled'?bodyHtml(x.body):x.status==='pending'?'<p class="text-muted">هذا القسم قيد البحث والتوثيق من المصادر المعتمدة، ولا نعرض فيه معلومة غير محققة.</p>':'<p class="text-muted">هذا القسم غير منطبق على هذه الشخصية.</p>'}</section>`).join('')}`})()}
+ ${events.length?`<section class="card benefit mt-6"><h2>${icon('shield')} مشاركات موثقة في الغزوات والسرايا</h2>
  <p>${events.map(e=>`<a class="chip" href="#/${e.registry==='saraya'?'sariyya':'ghazwa'}/${e.id}">${esc(e.name)} — ${esc(e.dateAH||'')}</a>`).join(' ')}</p></section>`:''}
  ${timeline.length?`<section class="card benefit mt-6"><h2>${icon('route')} محطات مرتبطة في الخط الزمني</h2>
  <p>${timeline.map(t=>`<a class="chip" href="#/timeline?e=${t.id}">${esc(t.title)}</a>`).join(' ')}</p></section>`:''}
- ${(c.virtues||[]).length?`<section class="card benefit mt-6"><h2>${icon('star')} فضائله${c.gender==='female'?'ا':''} بمراجعها</h2>
- <ul>${c.virtues.map(v=>`<li>${esc(v.text)} <span class="badge tier-badge">${esc(v.ref)}</span></li>`).join('')}</ul></section>`:''}
- ${c.hadith&&(c.hadith.count||c.hadith.note)?`<section class="card benefit mt-6"><h2>${icon('book')} روايته${c.gender==='female'?'ا':''} للحديث</h2>
- <p>${c.hadith.count?`رُوي له${c.gender==='female'?'ا':''} نحو <strong>${c.hadith.count}</strong> حديثًا بحسب عدّ المحدثين (العدّ يختلف باختلاف طريقة الحصر).`:''} ${esc(c.hadith.note||'')}</p></section>`:''}
- ${c.death?`<section class="card benefit mt-6"><h2>وفاته${c.gender==='female'?'ا':''}</h2>
- <p>${c.death.yearAH?'سنة '+c.death.yearAH+'هـ':''}${c.death.place?' — '+esc(c.death.place):''}</p>
- ${c.death.note?`<p class="text-muted">${esc(c.death.note)}</p>`:''}</section>`:''}
- ${c.disputed?`<section class="card benefit mt-6"><h2>${icon('help')} خلافات وروايات مختلف فيها</h2><p>${esc(c.disputed)}</p></section>`:''}
- ${(c.lessons||[]).length?`<section class="card benefit mt-6"><h2>${icon('target')} دروس تربوية</h2><ul>${c.lessons.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></section>`:''}
+ <p class="meta mt-6">حالة التحقق: ${c.verification?.sourcesChecked?'مصادر مدققة':'قيد التدقيق'}${c.verification?.reviewedBy?' — '+esc(c.verification.reviewedBy):''} — أغلفة خطية فقط، بلا صور مختلقة ولا بورتريهات مدّعاة.</p>
  ${related.length?`<section class="card benefit mt-6"><h2>${icon('users')} شبكة العلاقات</h2>${networkSVG(c,related)}</section>`:''}
  <section class="card benefit mt-6" id="comp-quiz"><h2>${icon('help')} اختبر فهمك — 3 أسئلة</h2><div id="comp-quiz-root"></div></section>
  <section class="card benefit mt-6"><h2>${icon('scroll')} المصادر والمراجع</h2><ul>${(c.references||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
@@ -96,6 +96,8 @@ export function CompanionPage(ctx){const c=R.companionById(ctx.params.id);
  ${recs.length?`<h2 class="mt-8">سير ذات صلة</h2><div class="grid grid-3">${recs.map(companionCard).join('')}</div>`:''}
  </article>`}
 CompanionPage.mount=(ctx)=>{const c=R.companionById(ctx.params.id);if(!c)return;
+ document.querySelectorAll('[data-section-link]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
+  document.getElementById(a.dataset.sectionLink)?.scrollIntoView({behavior:'smooth',block:'start'})}));
  const need=action=>{if(ctx.user)return false;toast(action+' يحتاج حسابًا مجانيًا','error');location.hash='#/register';return true};
  document.getElementById('bm-btn').onclick=()=>{if(need('الحفظ'))return;
   toast(toggleBookmark(ctx.user,'companion:'+c.id)?'حُفظت في مكتبتك':'أُزيلت من المحفوظة');ctx.rerender()};
@@ -121,7 +123,7 @@ CompanionPage.mount=(ctx)=>{const c=R.companionById(ctx.params.id);if(!c)return;
  renderQ()};
 // ---- Ghazawat / Saraya ----
 const eventCard=(e,kind)=>{const loc=R.locationById(e.locationId);
- return`<article class="card content-card"><div class="cover cover-${(e.id.length%4)+1} name-cover"><span class="calligraphy">${esc(e.name)}</span></div>
+ return`<article class="card content-card event-card"><div class="cover cover-${(e.id.length%4)+1} name-cover"><span class="calligraphy">${esc(e.name)}</span></div>
  <div class="card-body"><div class="meta"><span class="badge">${esc(EVENT_TYPES[e.type]||e.type)}</span>
  <span>${esc(e.dateAH||'')}</span>${loc?`<span>${esc(loc.name)}</span>`:''}${statusBadge(e,kind)}</div>
  <h3><a href="#/${kind==='sariyya'?'sariyya':'ghazwa'}/${e.id}">${esc(e.name)}</a></h3>
@@ -230,33 +232,60 @@ const bindEventBookmark=ctx=>{const b=document.getElementById('ev-bm');if(!b)ret
 GhazwaPage.mount=bindEventBookmark;SariyyaPage.mount=bindEventBookmark;
 // ---- Sources & Locations ----
 export function Sources(ctx){const sel=R.sourceById(ctx.query.get('s')||'');
+ const cat=ctx.query.get('cat')||'',prio=ctx.query.get('priority')||'',q=(ctx.query.get('q')||'').trim();
  const items=R.sourcesLib();
- const primary=items.filter(x=>x.primary),core=items.filter(x=>x.core),aux=items.filter(x=>!x.core&&!x.primary);
- const roleBadge=x=>x.primary?'<span class="badge badge-gold">المصدر الأول</span>':x.core?'<span class="badge badge-gold">مصدر معتمد</span>':'<span class="badge">مرجع مساعد</span>';
- const card=x=>`<article class="card benefit">
- <div class="meta">${roleBadge(x)}<span class="badge">${esc(x.field||'مصدر')}</span><span class="badge tier-badge">${esc(tierAr(x.tier))}</span></div>
+ const catAr=id=>SOURCE_CATEGORIES.find(x=>x.id===id)?.ar||id;
+ const prioAr=id=>SOURCE_PRIORITIES.find(x=>x.id===id)?.ar||id||'';
+ const roleBadge=x=>x.primary?'<span class="badge badge-gold">المصدر الأول</span>'
+  :x.backbone?'<span class="badge badge-gold">العمود الفقري للتراجم</span>'
+  :x.core?'<span class="badge badge-gold">مصدر معتمد</span>':'<span class="badge">مرجع مساعد</span>';
+ const card=x=>`<article class="card benefit source-card">
+ <div class="meta">${roleBadge(x)}<span class="badge">${esc(prioAr(x.priority))}</span><span class="badge tier-badge">${esc(tierAr(x.tier))}</span></div>
  <h3><a href="#/sources?s=${x.id}">${esc(x.title)}</a></h3>
  <p class="text-muted">${esc(x.author)}${x.deathAH?' (ت '+x.deathAH+'هـ)':''}</p>
- <p>${esc(String(x.reliability||'').slice(0,160))}…</p>
+ <p>${esc(x.importance||String(x.reliability||'').slice(0,160))}</p>
+ <p class="meta">${(x.categories||[]).map(c=>`<a class="chip" href="#/sources?cat=${c}">${esc(catAr(c))}</a>`).join(' ')}</p>
  <a class="btn btn-outline btn-sm" href="#/sources?s=${x.id}">التقييم الكامل</a></article>`;
+ const filtered=items.filter(x=>(!cat||(x.categories||[]).includes(cat))&&(!prio||x.priority===prio)
+  &&(!q||(x.title+x.author).includes(q)));
+ const group=(id,title,note)=>{const list=filtered.filter(x=>(x.categories||[]).includes(id));
+  return list.length?`<h2 class="mt-8">${esc(title)} (${list.length})</h2>${note?`<p class="text-muted">${esc(note)}</p>`:''}
+  <div class="grid grid-3 mt-6">${list.map(card).join('')}</div>`:''};
  return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'مكتبة المصادر'}])}
  <h1>مكتبة المصادر</h1>
- <p class="hero-lead">المصادر التي تعتمد عليها موسوعات سِراج، مع تقييم نقدي صريح لكل مصدر ودرجة ثبوته. لا مصدر فوق النقد العلمي.</p>
+ <p class="hero-lead">المصادر التي تعتمد عليها موسوعات سِراج (${items.length} مصدرًا)، مع تقييم نقدي صريح لكل مصدر ودرجة ثبوته وأولويته. لا مصدر فوق النقد العلمي.</p>
  ${sel?`<article class="card benefit mt-6"><h2>${esc(sel.title)}</h2>
- <p class="meta">${roleBadge(sel)} ${esc(sel.author)}${sel.deathAH?' (ت '+sel.deathAH+'هـ)':''} — ${esc(sel.field||'')}
+ <p class="meta">${roleBadge(sel)} <span class="badge">${esc(prioAr(sel.priority))}</span> ${esc(sel.author)}${sel.deathAH?' (ت '+sel.deathAH+'هـ)':''} — ${esc(sel.field||'')}
  <span class="badge tier-badge">${esc(tierAr(sel.tier))}</span></p>
+ ${sel.importance?`<p><strong>أهميته للمشروع:</strong> ${esc(sel.importance)}</p>`:''}
  <p><strong>التقييم النقدي:</strong> ${esc(sel.reliability||'')}</p>
  ${sel.editionsNote?`<p class="text-muted">${esc(sel.editionsNote)}</p>`:''}
- <p class="meta">حالة التحقق: ${sel.verification==='verified'?'موثق':'جزئي'}</p></article>`:''}
+ <p class="meta">التصنيفات: ${(sel.categories||[]).map(c=>esc(catAr(c))).join('، ')} — حالة التحقق: ${sel.verification==='verified'?'موثق':'جزئي'}</p></article>`:''}
+ <form id="src-form" class="card filters mt-6" role="search">
+ <div class="field grow"><label class="label">بحث بالكتاب أو المؤلف</label><input class="input" name="q" value="${esc(q)}"></div>
+ <div class="field"><label class="label">التصنيف</label><select class="select" name="cat"><option value="">الكل</option>
+ ${SOURCE_CATEGORIES.map(c=>`<option value="${c.id}" ${cat===c.id?'selected':''}>${esc(c.ar)}</option>`).join('')}</select></div>
+ <div class="field"><label class="label">الأولوية</label><select class="select" name="priority"><option value="">الكل</option>
+ ${SOURCE_PRIORITIES.map(c=>`<option value="${c.id}" ${prio===c.id?'selected':''}>${esc(c.ar)}</option>`).join('')}</select></div>
+ <button class="btn btn-primary" type="submit">${icon('search',18)} تطبيق</button><a class="btn btn-ghost" href="#/sources">إعادة تعيين</a></form>
+ <nav class="chips mt-6" aria-label="تصنيفات المصادر">${SOURCE_CATEGORIES.map(c=>`<a class="chip ${cat===c.id?'active':''}" href="#/sources?cat=${c.id}">${esc(c.ar)} (${items.filter(x=>(x.categories||[]).includes(c.id)).length})</a>`).join('')}</nav>
  <h2 class="mt-8">مصادرنا المعتمدة</h2>
  <div class="card benefit"><h3>منهجية الاعتماد</h3>
- <p>لا نعتمد على كتاب واحد، بل نجمع بين المصادر الأصلية والمراجع المحققة: القرآن الكريم مصدرًا أول، ثم صحيحا البخاري ومسلم، وكتب السيرة والتاريخ الأولى، والمراجع المحققة الجامعة. ومغازي الواقدي تُقرأ مع مراعاة النقد العلمي لرواياته، فلا يُعتمد وحده فيما خالف الصحيح. وكل معلومة في سِراج تُصنَّف بدرجة ثبوتها:</p>
- <p class="chips">${SOURCE_TIERS.map(t=>`<span class="chip">${esc(t.ar)}</span>`).join('')}</p></div>
- <div class="grid grid-3 mt-6">${[...primary,...core].map(card).join('')}</div>
- <h2 class="mt-8">مراجع مساعدة</h2>
- <p class="text-muted">مراجع نستعين بها في الشرح والتحرير والتراجم، ولا تحل محل المصادر المعتمدة عند الخلاف.</p>
- <div class="grid grid-3 mt-6">${aux.map(card).join('')}</div>
+ <p>لا نعتمد على كتاب واحد، بل نجمع بين المصادر الأصلية والمراجع المحققة: القرآن الكريم مصدرًا أول، ثم صحيحا البخاري ومسلم، وكتب السيرة والتاريخ الأولى، والمراجع المحققة الجامعة. ومغازي الواقدي تُقرأ مع مراعاة النقد العلمي لرواياته، فلا يُعتمد وحده فيما خالف الصحيح. ولموسوعة الصحابة عمود فقري من ستة كتب تراجم، وكتب فضائل تُوثَّق رواياتها بالتخريج والحكم، وكتب حديث للتحقق. وكل معلومة في سِراج تُصنَّف بدرجة ثبوتها:</p>
+ <p class="chips">${SOURCE_TIERS.map(t=>`<span class="chip">${esc(t.ar)}</span>`).join('')}</p>
+ <p class="meta">الأولويات: أساسية جدًا (ابن سعد، ابن عبد البر، ابن الأثير، ابن حجر) — أساسية للتوسع (الذهبي، ابن عساكر، أبو نعيم) — فضائل ومناقب (أحمد، النسائي، الدارقطني) — التحقق الحديثي (البخاري، مسلم، وبقية كتب الحديث).</p></div>
+ ${filtered.length?`
+ ${group('seerah-core','مصادرنا المعتمدة للسيرة','القرآن أولًا، ثم الصحيحان وكتب السيرة والتاريخ الأولى والمراجع المحققة.')}
+ ${group('companions-backbone','العمود الفقري لتراجم الصحابة','الكتب الستة الأساسية: الطبقات الكبرى، الاستيعاب، أسد الغابة، الإصابة، معرفة الصحابة لأبي نعيم، ومعرفة الصحابة لابن منده.')}
+ ${group('expanded-biographies','سير وتراجم موسعة','أهم كتابين للتوسع في سيرة الشخصية: سير أعلام النبلاء وتاريخ دمشق، مع ضرورة نقد الروايات وعدم قبول كل ما فيهما دون مراجعة.')}
+ ${group('virtues','فضائل الصحابة ومناقبهم','لتوثيق الفضائل والمواقف مع تخريج الأحاديث والحكم عليها، لا لبناء السيرة الزمنية وحدها.')}
+ ${group('hadith-verification','التحقق الحديثي والأنساب','ليست بديلًا عن كتب التراجم، لكنها ضرورية لإثراء ملفات الشخصيات والتحقق من رواياتها وأنسابها.')}
+ ${group('auxiliary','مراجع مساعدة','نستعين بها في الشرح والتحرير، ولا تحل محل المصادر المعتمدة عند الخلاف.')}`
+ :empty('لا مصادر مطابقة','جرّب تصنيفًا أو أولوية أخرى.','#/sources','عرض الكل')}
  </section>`}
+Sources.mount=()=>{document.getElementById('src-form').addEventListener('submit',e=>{e.preventDefault();
+ const p=new URLSearchParams();for(const[k,v]of new FormData(e.target))if(v)p.set(k,v);
+ location.hash='#/sources'+(p.toString()?'?'+p:'')})};
 export function Locations(ctx){const sel=R.locationById(ctx.query.get('l')||'');
  const items=R.locations();
  const eventsAt=id=>R.historicalEvents().filter(e=>e.locationId===id);
