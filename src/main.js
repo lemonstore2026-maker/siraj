@@ -40,7 +40,7 @@ ${user?`<a class="side-link" href="#/dashboard">${t('dashboard')}</a>${['admin',
 <a class="side-link" href="#/design-system">${t('design')}</a></nav></aside>
 ${lang==='en'?`<div class="announcement" dir="ltr">${t('enNote')}</div>`:''}
 <main id="main" tabindex="-1">${content}</main>
-<a class="quran-fab" href="#/quran" aria-label="القرآن الكريم">${icon('book-open',22)}<span>القرآن</span></a>
+<a class="quran-fab" id="quran-fab" href="#/quran" aria-label="القرآن الكريم" title="القرآن الكريم — اسحب لتحريك الزر">${icon('book-open',22)}<span>القرآن</span></a>
 <footer class="site-footer"><div class="container footer-grid">
 <div><img src="assets/identity/siraj-horizontal.svg" alt="سِراج SIRAJ" class="footer-logo"><p>منصة عربية لتعليم سيرة النبي محمد ﷺ والتاريخ الإسلامي بمصادر موثقة.</p></div>
 <nav aria-label="روابط المنصة"><h3>المنصة</h3><a href="#/quran">القرآن الكريم</a><a href="#/about">عن سِراج</a><a href="#/library">المكتبة</a><a href="#/timeline">الخط الزمني</a><a href="#/stories">القصص</a><a href="#/companions">موسوعة الصحابة</a><a href="#/ghazawat">الغزوات</a><a href="#/saraya">السرايا</a><a href="#/sources">المصادر</a><a href="#/locations">الأماكن</a></nav>
@@ -56,7 +56,15 @@ const[fn,title]=page;document.title=title+' — سِراج SIRAJ';
 const ctx={user,query,params,rerender:render};
 try{app.innerHTML=shell(user,path,fn(ctx));fn.mount?.(ctx)}catch(err){console.error(err);app.innerHTML=shell(user,path,`<section class="section container"><div class="error-state"><h1>حدث خطأ</h1><p>${esc(err.message)}</p><a class="btn btn-primary" href="#/">الرئيسية</a></div></section>`)}
 bindShell(user);window.scrollTo(0,0);document.getElementById('main')?.focus({preventScroll:true})}
-function bindShell(user){const drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim');
+
+function initQuranFab(){const fab=document.getElementById('quran-fab');if(!fab)return;
+try{const pos=JSON.parse(localStorage.getItem('siraj.quranFab')||'null');if(pos){fab.style.insetInlineEnd='auto';fab.style.left=Math.min(pos.x,innerWidth-76)+'px';fab.style.top=Math.min(pos.y,innerHeight-76)+'px';fab.style.bottom='auto'}}catch{}
+let start=null,moved=false;
+fab.addEventListener('pointerdown',e=>{start={x:e.clientX,y:e.clientY,left:fab.offsetLeft,top:fab.offsetTop};moved=false;fab.setPointerCapture(e.pointerId)});
+fab.addEventListener('pointermove',e=>{if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)+Math.abs(dy)>6){moved=true;fab.classList.add('dragging');fab.style.insetInlineEnd='auto';fab.style.bottom='auto';fab.style.left=Math.max(4,Math.min(innerWidth-72,start.left+dx))+'px';fab.style.top=Math.max(4,Math.min(innerHeight-72,start.top+dy))+'px'}});
+fab.addEventListener('pointerup',()=>{if(moved){localStorage.setItem('siraj.quranFab',JSON.stringify({x:fab.offsetLeft,y:fab.offsetTop}))}start=null;fab.classList.remove('dragging')});
+fab.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}})}
+function bindShell(user){initQuranFab();const drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim');
 const toggle=open=>{drawer.classList.toggle('open',open);scrim.classList.toggle('open',open)};
 document.getElementById('drawer-btn').onclick=()=>toggle(true);
 document.getElementById('drawer-close').onclick=()=>toggle(false);
