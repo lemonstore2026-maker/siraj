@@ -9,9 +9,10 @@ update docs. Completed = implemented + tested only.
 | Foundation + RTL shell | Completed | routes test, server smoke |
 | Design system | Completed (enhanced) | expanded primary/secondary/neutral/accent/semantic tokens (legacy names preserved), refined dark theme, contrast report 0 failures, typography roles (Qur'an/hadith/reference/article), heritage utilities, 66 icons, 8 logo concepts in identity/concepts/ for review (live logo unchanged), docs/BRAND.md + docs/brand/ copies, #/design-system showcase |
 | Public website | Completed | all pages functional, no href="#" test |
-| Educational engine/CMS | Completed | workflow functional test |
-| User management/dashboards | Completed | auth/parent/teacher functional tests |
-| Interactive learning | Completed | quiz types test, points/streak/badge/cert test |
+| Content engine/CMS | Completed | workflow functional test (admin-only publish) |
+| Informational repositioning (2026-12-15) | Completed | Mahmoud correction: NOT educational/LMS — شرح السنة بأسلوب قصصي للجميع؛ removed student/parent/teacher account types, parent/teacher dashboards, classes/assignments, points/badges/levels/certificates UI; optional reader account + مكتبتي (محفوظاتي/أكمل القراءة/ختمتي/مجموعاتي/إشعارات الجديد/حسابي); hero/about/meta/JSON-LD WebSite rewritten; LMS tables deprecated in schema header; repositioning assertions in tests |
+| Reader account + مكتبتي | Completed | reader/admin auth functional tests; legacy dashboard tabs redirect gracefully |
+| اختبر معلوماتك | Completed | quiz types test; results saved quietly, no points/badges |
 | Admin dashboard | Completed | bulk/export/audit in code, stats from records |
 | Database/RLS schema | Completed (SQL) | 36 tables, RLS loop, 128 policies; not yet run on live Supabase |
 | Production review | Completed | docs/PRODUCTION-REVIEW.md |
