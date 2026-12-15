@@ -1,0 +1,25 @@
+{
+  "fonts": {
+    "display": { "family": "Cairo", "use": "Main headings", "fallback": ["Tajawal", "system-ui", "sans-serif"] },
+    "body": { "family": "Tajawal", "use": "Interface and body text", "fallback": ["Cairo", "system-ui", "sans-serif"] },
+    "quote": { "family": "Amiri", "use": "Historical quotations and literary content", "fallback": ["Noto Naskh Arabic", "serif"] }
+  },
+  "scale": {
+    "display": { "font": "display", "size": 56, "lineHeight": 64, "weight": 700, "letterSpacing": 0 },
+    "h1": { "font": "display", "size": 40, "lineHeight": 48, "weight": 700, "letterSpacing": 0 },
+    "h2": { "font": "display", "size": 32, "lineHeight": 40, "weight": 700, "letterSpacing": 0 },
+    "h3": { "font": "display", "size": 24, "lineHeight": 32, "weight": 600, "letterSpacing": 0 },
+    "h4": { "font": "display", "size": 20, "lineHeight": 28, "weight": 600, "letterSpacing": 0 },
+    "bodyLarge": { "font": "body", "size": 18, "lineHeight": 30, "weight": 400, "letterSpacing": 0 },
+    "bodyMedium": { "font": "body", "size": 16, "lineHeight": 26, "weight": 400, "letterSpacing": 0 },
+    "bodySmall": { "font": "body", "size": 14, "lineHeight": 22, "weight": 400, "letterSpacing": 0 },
+    "caption": { "font": "body", "size": 12, "lineHeight": 18, "weight": 400, "letterSpacing": 0 },
+    "label": { "font": "body", "size": 13, "lineHeight": 18, "weight": 600, "letterSpacing": 0.4 },
+    "button": { "font": "body", "size": 15, "lineHeight": 20, "weight": 600, "letterSpacing": 0 },
+    "quote": { "font": "quote", "size": 24, "lineHeight": 44, "weight": 400, "letterSpacing": 0 }
+  },
+  "rtl": {
+    "arabicLineHeightScale": 1.25,
+    "note": "Multiply each lineHeight by this value for Arabic text. Arabic needs taller line boxes for diacritics such as the kasra in سِراج."
+  }
+}

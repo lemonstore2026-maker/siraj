@@ -1,0 +1,84 @@
+:root {
+  color-scheme: light;
+
+  --siraj-emerald-50: #EEF5F2;
+  --siraj-emerald-100: #D5E7E0;
+  --siraj-emerald-200: #AACFC2;
+  --siraj-emerald-300: #78AFA0;
+  --siraj-emerald-400: #3F7F6D;
+  --siraj-emerald-500: #1E6654;
+  --siraj-emerald-600: #124C3D;
+  --siraj-emerald-700: #0E3D31;
+  --siraj-emerald-800: #0B3028;
+  --siraj-emerald-900: #07201B;
+  --siraj-ivory: #F7F3E9;
+  --siraj-sand: #E8DDC7;
+  --siraj-charcoal: #242923;
+  --siraj-gold: #C5A15B;
+  --siraj-gold-light: #E6D5A8;
+  --siraj-gold-text: #8A6A2E;
+
+  --color-bg: var(--siraj-ivory);
+  --color-bg-subtle: var(--siraj-sand);
+  --color-surface: #FFFDF8;
+  --color-text: var(--siraj-charcoal);
+  --color-text-on-brand: var(--siraj-ivory);
+  --color-brand: var(--siraj-emerald-600);
+  --color-brand-hover: var(--siraj-emerald-700);
+  --color-brand-active: var(--siraj-emerald-800);
+  --color-accent: var(--siraj-gold);
+  --color-accent-text: var(--siraj-gold-text);
+  --color-border: #D9CFB8;
+  --color-focus: var(--siraj-emerald-600);
+
+  --font-display: "Cairo", "Tajawal", system-ui, sans-serif;
+  --font-body: "Tajawal", "Cairo", system-ui, sans-serif;
+  --font-quote: "Amiri", "Noto Naskh Arabic", serif;
+
+  --fs-display: 56px;
+  --fs-h1: 40px;
+  --fs-h2: 32px;
+  --fs-h3: 24px;
+  --fs-h4: 20px;
+  --fs-body-lg: 18px;
+  --fs-body: 16px;
+  --fs-body-sm: 14px;
+  --fs-caption: 12px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(11, 48, 40, 0.08);
+  --shadow-md: 0 4px 12px rgba(11, 48, 40, 0.10);
+  --shadow-lg: 0 12px 32px rgba(11, 48, 40, 0.14);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: var(--siraj-emerald-800);
+  --color-bg-subtle: var(--siraj-emerald-700);
+  --color-surface: var(--siraj-emerald-700);
+  --color-text: var(--siraj-ivory);
+  --color-text-on-brand: var(--siraj-emerald-800);
+  --color-brand: var(--siraj-gold);
+  --color-brand-hover: var(--siraj-gold-light);
+  --color-brand-active: var(--siraj-gold);
+  --color-accent: var(--siraj-gold);
+  --color-accent-text: var(--siraj-gold);
+  --color-border: var(--siraj-emerald-500);
+  --color-focus: var(--siraj-gold);
+}

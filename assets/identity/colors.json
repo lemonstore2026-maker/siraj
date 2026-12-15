@@ -1,0 +1,60 @@
+{
+  "name": "SIRAJ color system",
+  "version": "0.1.0",
+  "status": "base palette as briefed; tonal steps and gold text variant derived and documented",
+  "palette": {
+    "primary": { "emerald": "#124C3D" },
+    "primaryDeep": { "deepEmerald": "#0B3028" },
+    "accent": { "antiqueGold": "#C5A15B" },
+    "neutral": { "warmIvory": "#F7F3E9", "sand": "#E8DDC7", "charcoal": "#242923" },
+    "secondary": { "mutedTurquoise": "#78AFA0" }
+  },
+  "scales": {
+    "emerald": {
+      "50": "#EEF5F2", "100": "#D5E7E0", "200": "#AACFC2", "300": "#78AFA0",
+      "400": "#3F7F6D", "500": "#1E6654", "600": "#124C3D", "700": "#0E3D31",
+      "800": "#0B3028", "900": "#07201B"
+    },
+    "gold": { "light": "#E6D5A8", "base": "#C5A15B", "text": "#8A6A2E" }
+  },
+  "themes": {
+    "light": {
+      "background": "#F7F3E9",
+      "backgroundSubtle": "#E8DDC7",
+      "surface": "#FFFDF8",
+      "text": "#242923",
+      "textOnBrand": "#F7F3E9",
+      "brand": "#124C3D",
+      "brandHover": "#0E3D31",
+      "brandActive": "#0B3028",
+      "accentText": "#8A6A2E",
+      "border": "#D9CFB8",
+      "focusRing": "#124C3D"
+    },
+    "dark": {
+      "background": "#0B3028",
+      "backgroundSubtle": "#0E3D31",
+      "surface": "#0E3D31",
+      "text": "#F7F3E9",
+      "textOnBrand": "#0B3028",
+      "brand": "#C5A15B",
+      "brandHover": "#E6D5A8",
+      "brandActive": "#C5A15B",
+      "accentText": "#C5A15B",
+      "border": "#1E6654",
+      "focusRing": "#C5A15B"
+    }
+  },
+  "contrast": [
+    { "pair": "charcoal on ivory", "ratio": 13.4, "use": "AAA body text" },
+    { "pair": "ivory on emerald", "ratio": 8.9, "use": "AAA body text" },
+    { "pair": "ivory on deep emerald", "ratio": 12.9, "use": "AAA body text" },
+    { "pair": "charcoal on sand", "ratio": 11.0, "use": "AAA body text" },
+    { "pair": "gold text #8A6A2E on ivory", "ratio": 4.5, "use": "AA body text, tight margin" },
+    { "pair": "gold on deep emerald", "ratio": 5.9, "use": "AA body text" },
+    { "pair": "muted turquoise on deep emerald", "ratio": 5.8, "use": "AA body text" },
+    { "pair": "gold on emerald", "ratio": 4.1, "use": "large text and UI only" },
+    { "pair": "muted turquoise on emerald", "ratio": 4.0, "use": "large text and UI only" },
+    { "pair": "gold on ivory", "ratio": 2.2, "use": "decorative only, never text or focus" }
+  ]
+}
