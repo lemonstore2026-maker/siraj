@@ -1,5 +1,5 @@
 import{DAILY,FAQS,CATEGORIES,AGE_GROUPS,LEVELS,CONTENT_TYPES}from'../data/content.js';
-import{published,paths,timeline,categories,settings,submitContact,quizzes}from'../services/repository.js';
+import{published,paths,timeline,categories,settings,submitContact,quizzes,sourcesLib}from'../services/repository.js';
 import{esc,contentCard,pathCard,breadcrumb,empty,sectionHead,toast,modal,catName}from'../components/ui.js';
 import{icon,ICON_NAMES}from'../components/icons.js';
 import{isEmail}from'../services/validation.js';
@@ -26,6 +26,11 @@ return`${s.announcement?`<div class="announcement">${esc(s.announcement)}</div>`
 export function About(){return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'عن سِراج'}])}
 <div class="hero-grid"><div><p class="eyebrow">عن المنصة</p><h1>سِراج… مصباحٌ لدراسة السيرة</h1><p class="hero-lead">منصة تعليمية عربية أولًا، تُقدّم سيرة النبي محمد ﷺ والتاريخ الإسلامي بمحتوى منظم موثّق، مصمم ليُقرأ ويُدرّس ويُناقش داخل الأسرة والفصل.</p></div><div class="hero-card"><img src="assets/identity/siraj-horizontal.svg" alt="شعار سِراج"></div></div>
 <div class="grid grid-2 mt-8">${[['target','رسالتنا','أن نجعل دراسة السيرة النبوية ميسّرة وموثوقة ومحببة لكل عمر، بلغة عربية سليمة وتجربة رقمية راقية.'],['eye','رؤيتنا','مرجع عربي أول في تعليم السيرة والتاريخ الإسلامي للأسر والمدارس والباحثين.'],['layers','منهجيتنا التعليمية','تسلسل تاريخي، أهداف تعلم لكل درس، أنشطة واختبارات قصيرة، مسارات حسب العمر، ومتابعة تقدّم وشهادات.'],['shield','معايير المحتوى','لا نختلق وقائع، نذكر المصادر في كل مادة، نفرّق بين الموثّق والتوضيح التعليمي، لا نصور النبي ﷺ أبدًا، وكل محتوى يمر بمراجعة قبل النشر.']].map(x=>`<div class="card benefit">${icon(x[0],30)}<h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('')}</div>
+
+${sectionHead('مصادرنا المعتمدة','لا نعتمد على كتاب واحد')}
+<div class="card benefit"><p>نجمع في سِراج بين المصادر الأصلية والمراجع المحققة: القرآن الكريم مصدرًا أول، ثم صحيحا البخاري ومسلم، وكتب السيرة والتاريخ الأولى، والمراجع المحققة الجامعة — ومغازي الواقدي مع مراعاة النقد العلمي لرواياته. وكل معلومة تُصنَّف بدرجة ثبوتها، ويُذكر خلاف العلماء حيث وُجد.</p>
+<ul>${sourcesLib().filter(x=>x.primary||x.core).map(x=>`<li><a href="#/sources?s=${x.id}">${esc(x.title)}</a> — ${esc(x.author)}${x.primary?' <span class="badge badge-gold">المصدر الأول</span>':' <span class="badge badge-gold">مصدر معتمد</span>'}</li>`).join('')}</ul>
+<p><a class="btn btn-outline" href="#/sources">مكتبة المصادر ومنهجية الاعتماد</a></p></div>
 ${sectionHead('لمن صُمم سِراج؟','جمهورنا')}
 <div class="grid grid-3">${[['الأطفال','قصص مبسطة وأنشطة عائلية ومسار خاص بالصغار.'],['الشباب والبالغون','دروس معمقة واختبارات وخط زمني تحليلي.'],['الأسرة','تعلّم مشترك ومتابعة ولي الأمر لتقدّم الأبناء.'],['المعلمون','فصول برمز انضمام وواجبات وتقارير تقدّم.'],['الباحثون','مصادر مذكورة وتصنيف دقيق وإحالات بين المواد.'],['المدارس','مسارات جاهزة وشهادات إتمام قابلة للطباعة.']].map(x=>`<div class="card benefit"><h3>${x[0]}</h3><p class="text-muted">${x[1]}</p></div>`).join('')}</div>
 <div class="cta-band mt-8"><h2>جرّب بنفسك</h2><p>تصفح المكتبة أو ابدأ مسارًا منظمًا.</p><a class="btn btn-gold" href="#/library">المكتبة التعليمية</a></div></section>`}

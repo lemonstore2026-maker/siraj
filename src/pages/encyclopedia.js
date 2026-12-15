@@ -231,22 +231,31 @@ GhazwaPage.mount=bindEventBookmark;SariyyaPage.mount=bindEventBookmark;
 // ---- Sources & Locations ----
 export function Sources(ctx){const sel=R.sourceById(ctx.query.get('s')||'');
  const items=R.sourcesLib();
+ const primary=items.filter(x=>x.primary),core=items.filter(x=>x.core),aux=items.filter(x=>!x.core&&!x.primary);
+ const roleBadge=x=>x.primary?'<span class="badge badge-gold">المصدر الأول</span>':x.core?'<span class="badge badge-gold">مصدر معتمد</span>':'<span class="badge">مرجع مساعد</span>';
+ const card=x=>`<article class="card benefit">
+ <div class="meta">${roleBadge(x)}<span class="badge">${esc(x.field||'مصدر')}</span><span class="badge tier-badge">${esc(tierAr(x.tier))}</span></div>
+ <h3><a href="#/sources?s=${x.id}">${esc(x.title)}</a></h3>
+ <p class="text-muted">${esc(x.author)}${x.deathAH?' (ت '+x.deathAH+'هـ)':''}</p>
+ <p>${esc(String(x.reliability||'').slice(0,160))}…</p>
+ <a class="btn btn-outline btn-sm" href="#/sources?s=${x.id}">التقييم الكامل</a></article>`;
  return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'مكتبة المصادر'}])}
- <h1>مكتبة المصادر الكلاسيكية</h1>
+ <h1>مكتبة المصادر</h1>
  <p class="hero-lead">المصادر التي تعتمد عليها موسوعات سِراج، مع تقييم نقدي صريح لكل مصدر ودرجة ثبوته. لا مصدر فوق النقد العلمي.</p>
- <p class="chips">${SOURCE_TIERS.map(t=>`<span class="chip">${esc(t.ar)}</span>`).join('')}</p>
  ${sel?`<article class="card benefit mt-6"><h2>${esc(sel.title)}</h2>
- <p class="meta">${esc(sel.author)}${sel.deathAH?' (ت '+sel.deathAH+'هـ)':''} — ${esc(sel.field||'')}
+ <p class="meta">${roleBadge(sel)} ${esc(sel.author)}${sel.deathAH?' (ت '+sel.deathAH+'هـ)':''} — ${esc(sel.field||'')}
  <span class="badge tier-badge">${esc(tierAr(sel.tier))}</span></p>
  <p><strong>التقييم النقدي:</strong> ${esc(sel.reliability||'')}</p>
  ${sel.editionsNote?`<p class="text-muted">${esc(sel.editionsNote)}</p>`:''}
  <p class="meta">حالة التحقق: ${sel.verification==='verified'?'موثق':'جزئي'}</p></article>`:''}
- <div class="grid grid-3 mt-6">${items.map(s=>`<article class="card benefit">
- <div class="meta"><span class="badge">${esc(s.field||'مصدر')}</span><span class="badge tier-badge">${esc(tierAr(s.tier))}</span></div>
- <h3><a href="#/sources?s=${s.id}">${esc(s.title)}</a></h3>
- <p class="text-muted">${esc(s.author)}${s.deathAH?' (ت '+s.deathAH+'هـ)':''}</p>
- <p>${esc(String(s.reliability||'').slice(0,160))}…</p>
- <a class="btn btn-outline btn-sm" href="#/sources?s=${s.id}">التقييم الكامل</a></article>`).join('')}</div>
+ <h2 class="mt-8">مصادرنا المعتمدة</h2>
+ <div class="card benefit"><h3>منهجية الاعتماد</h3>
+ <p>لا نعتمد على كتاب واحد، بل نجمع بين المصادر الأصلية والمراجع المحققة: القرآن الكريم مصدرًا أول، ثم صحيحا البخاري ومسلم، وكتب السيرة والتاريخ الأولى، والمراجع المحققة الجامعة. ومغازي الواقدي تُقرأ مع مراعاة النقد العلمي لرواياته، فلا يُعتمد وحده فيما خالف الصحيح. وكل معلومة في سِراج تُصنَّف بدرجة ثبوتها:</p>
+ <p class="chips">${SOURCE_TIERS.map(t=>`<span class="chip">${esc(t.ar)}</span>`).join('')}</p></div>
+ <div class="grid grid-3 mt-6">${[...primary,...core].map(card).join('')}</div>
+ <h2 class="mt-8">مراجع مساعدة</h2>
+ <p class="text-muted">مراجع نستعين بها في الشرح والتحرير والتراجم، ولا تحل محل المصادر المعتمدة عند الخلاف.</p>
+ <div class="grid grid-3 mt-6">${aux.map(card).join('')}</div>
  </section>`}
 export function Locations(ctx){const sel=R.locationById(ctx.query.get('l')||'');
  const items=R.locations();
