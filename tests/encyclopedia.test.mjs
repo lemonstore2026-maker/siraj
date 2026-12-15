@@ -63,11 +63,25 @@ test('coverage: short article never complete; report computes from data',()=>{
  assert.equal(rep.totals.ghazawat,GHAZAWAT.length);
  assert.equal(rep.ghazawat.deep+rep.ghazawat.partial+rep.ghazawat['pending-research'],GHAZAWAT.length);
  assert.deepEqual(rep.unconnected,[])});
-test('sources library: classical sources with reliability + tiers',()=>{
- assert.ok(SOURCES.length>=9);
- for(const id of['bukhari','muslim','ibn-hisham','ibn-sad','waqidi','tabari','ibn-qayyim','ibn-kathir'])
-  assert.ok(SOURCES.some(s=>s.id===id),id);
+test('sources library: اعتماد core set (Quran primary + 9 core) + auxiliary',()=>{
+ assert.ok(SOURCES.length>=13);
+ const core=SOURCES.filter(s=>s.core);
+ assert.equal(core.length,9,'core اعتماد books');
+ assert.deepEqual(core.map(s=>s.id).sort(),
+  ['bukhari','ibn-hisham','ibn-kathir','ibn-qayyim','ibn-sad','ibrahim-ali','muslim','tabari','waqidi']);
+ const quran=SOURCES.find(s=>s.id==='quran');
+ assert.ok(quran&&quran.primary,'Quran is primary source');
+ const ali=SOURCES.find(s=>s.id==='ibrahim-ali');
+ assert.match(ali.title,/صحيح السيرة النبوية/);assert.match(ali.author,/إبراهيم العلي/);
+ assert.match(ali.reliability,/ولا يغني عن المصادر الأصلية/);
+ assert.match(SOURCES.find(s=>s.id==='waqidi').reliability,/متكلَّم فيه/);
+ for(const id of['mubarakpuri','ibn-hajar-fath','ibn-hajar-isaba']){
+  const aux=SOURCES.find(s=>s.id===id);assert.ok(aux&&!aux.core,id+' auxiliary')}
  for(const s of SOURCES)assert.ok(s.reliability&&s.tier,s.id);
+ const enc=readFileSync(root+'src/pages/encyclopedia.js','utf8');
+ const pub=readFileSync(root+'src/pages/public.js','utf8');
+ assert.match(enc,/مصادرنا المعتمدة/);assert.match(enc,/منهجية الاعتماد/);
+ assert.match(enc,/مراجع مساعدة/);assert.match(pub,/مصادرنا المعتمدة/);
  assert.ok(LOCATIONS.length>=12)});
 test('encyclopedia routes registered + schema tables',()=>{
  const main=readFileSync(root+'src/main.js','utf8');
