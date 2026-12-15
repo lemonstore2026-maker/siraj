@@ -1,1 +1,1 @@
-{"description":"SIRAJ Arabic-first Seerah and Islamic history educational platform","name":"siraj","private":true,"scripts":{"serve":"python3 -m http.server 4173","test":"node --test tests/*.test.mjs"},"type":"module","version":"1.0.0"}
+{"description": "SIRAJ Arabic-first informational platform explaining the Sunnah and Seerah in storytelling style for everyone", "name": "siraj", "private": true, "scripts": {"serve": "python3 -m http.server 4173", "test": "node --test tests/*.test.mjs"}, "type": "module", "version": "1.0.0"}
