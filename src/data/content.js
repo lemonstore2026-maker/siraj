@@ -477,7 +477,7 @@ export const STORIES = [
     related: ['birth', 'bani-sad'], featured: true, addedAt: '2026-12-01', status: 'published', coverPattern: 1,
     activity: 'ارسم لوحة بألوان هادئة لبادية بني سعد واكتب كلمة شكر لمن يرعاك.',
     quiz: { question: 'من أرضعت النبي ﷺ في بادية بني سعد؟', options: ['حليمة السعدية', 'أم أيمن', 'آمنة بنت وهب', 'خديجة بنت خويلد'], answer: 0, explanation: 'أرضعته ﷺ حليمة بنت أبي ذؤيب السعدية وبارك الله لها بسببه.' },
-    attachments: { audioUrl: '', videoUrl: '' },
+    attachments: { audioUrl: 'assets/audio/halima.mp3', audioDurationSec: 76, videoUrl: '' },
     illustrationNote: 'غلاف هندسي تعليمي، لا يصوّر النبي ﷺ ولا يوثّق مشهدًا تاريخيًا.',
   },
   {
@@ -498,7 +498,7 @@ export const STORIES = [
     related: ['youth-trust', 'birth'], featured: false, addedAt: '2026-12-02', status: 'published', coverPattern: 2,
     activity: 'مثّل مع أسرتك موقف خلاف بسيطًا وجرّب حلّه بإشراك الجميع كما فعل النبي ﷺ.',
     quiz: { question: 'كيف حلّ النبي ﷺ نزاع قريش في وضع الحجر الأسود؟', options: ['وضعه بنفسه دون مشاركة أحد', 'وضعه في ثوب ورفعته القبائل جميعًا ثم وضعه بيده', 'أجّل وضع الحجر سنة كاملة', 'اختار قبيلة واحدة لوضعه'], answer: 1, explanation: 'وضع ﷺ الحجر في ثوب وأمر كل قبيلة أن تأخذ بطرف منه، ثم وضعه بيده في مكانه.' },
-    attachments: { audioUrl: '', videoUrl: '' },
+    attachments: { audioUrl: 'assets/audio/black-stone.mp3', audioDurationSec: 67, videoUrl: '' },
     illustrationNote: 'غلاف هندسي تعليمي، لا يصوّر النبي ﷺ ولا يوثّق مشهدًا تاريخيًا.',
   },
   {
@@ -520,7 +520,7 @@ export const STORIES = [
     related: ['revelation-start', 'youth-trust'], featured: true, addedAt: '2026-12-02', status: 'published', coverPattern: 3,
     activity: 'اكتب رسالة شكر لشخص وقف بجانبك في وقت صعب كما وقفت خديجة رضي الله عنها بجانب النبي ﷺ.',
     quiz: { question: 'من أول من آمن بالنبي ﷺ من الناس؟', options: ['أبو بكر الصديق', 'علي بن أبي طالب', 'خديجة بنت خويلد', 'زيد بن حارثة'], answer: 2, explanation: 'خديجة رضي الله عنها أول من آمن بالنبي ﷺ وصدّقته وواسته بمالها ونفسها.' },
-    attachments: { audioUrl: '', videoUrl: '' },
+    attachments: { audioUrl: 'assets/audio/khadija.mp3', audioDurationSec: 82, videoUrl: '' },
     illustrationNote: 'غلاف هندسي تعليمي، لا يصوّر النبي ﷺ ولا يوثّق مشهدًا تاريخيًا.',
   },
   {
@@ -542,7 +542,7 @@ export const STORIES = [
     related: ['secret-dawah', 'madina-building'], featured: true, addedAt: '2026-12-03', status: 'published', coverPattern: 4,
     activity: 'استمع إلى الأذان وتأمل معاني كلماته، واكتب معنى كلمة التوحيد في قلبك.',
     quiz: { question: 'من أول مؤذن في الإسلام؟', options: ['زيد بن حارثة', 'بلال بن رباح', 'عمار بن ياسر', 'سلمان الفارسي'], answer: 1, explanation: 'بلال بن رباح رضي الله عنه مؤذن النبي ﷺ وأول مؤذن في الإسلام.' },
-    attachments: { audioUrl: '', videoUrl: '' },
+    attachments: { audioUrl: 'assets/audio/bilal.mp3', audioDurationSec: 71, videoUrl: '' },
     illustrationNote: 'غلاف هندسي تعليمي، لا يصوّر النبي ﷺ ولا يوثّق مشهدًا تاريخيًا.',
   },
   {
@@ -565,7 +565,7 @@ export const STORIES = [
     related: ['public-dawah-abyssinia', 'secret-dawah'], featured: false, addedAt: '2026-12-04', status: 'published', coverPattern: 1,
     activity: 'تدرّب على التعريف بالإسلام في دقيقتين بكلمات واضحة ولطيفة كما فعل جعفر رضي الله عنه.',
     quiz: { question: 'ماذا قرأ جعفر رضي الله عنه على النجاشي؟', options: ['سورة الكهف', 'صدر سورة مريم', 'سورة يوسف', 'سورة الفيل'], answer: 1, explanation: 'قرأ جعفر بن أبي طالب رضي الله عنه صدر سورة مريم على النجاشي فبكى.' },
-    attachments: { audioUrl: '', videoUrl: '' },
+    attachments: { audioUrl: 'assets/audio/najashi.mp3', audioDurationSec: 93, videoUrl: '' },
     illustrationNote: 'غلاف هندسي تعليمي، لا يصوّر النبي ﷺ ولا يوثّق مشهدًا تاريخيًا.',
   },
   {
@@ -586,7 +586,7 @@ export const STORIES = [
     related: ['hijra', 'abu-bakr'], featured: true, addedAt: '2026-12-05', status: 'published', coverPattern: 2,
     activity: 'اكتب ثلاثة أسرار صغيرة تحفظها لأصدقائك، ولماذا حفظ السر أمانة.',
     quiz: { question: 'لماذا سُمّيت أسماء رضي الله عنها ذات النطاقين؟', options: ['لأنها لبست نطاقين في الحج', 'لأنها شقّت نطاقها نصفين لربط الطعام والقربة', 'لأنها هاجرت مرتين', 'لأنها ابنة أبي بكر'], answer: 1, explanation: 'شقّت أسماء رضي الله عنها نطاقها نصفين ربطت بأحدهما طعام الغار وبالآخر القربة.' },
-    attachments: { audioUrl: '', videoUrl: '' },
+    attachments: { audioUrl: 'assets/audio/asma.mp3', audioDurationSec: 80, videoUrl: '' },
     illustrationNote: 'غلاف هندسي تعليمي، لا يصوّر النبي ﷺ ولا يوثّق مشهدًا تاريخيًا.',
   },
   {
@@ -608,7 +608,7 @@ export const STORIES = [
     related: ['aqaba', 'hijra'], featured: false, addedAt: '2026-12-05', status: 'published', coverPattern: 3,
     activity: 'اكتب خطة صغيرة لتعليم صديق أو أخ أصغر سورة قصيرة بالحكمة واللطف.',
     quiz: { question: 'إلى أين بعث النبي ﷺ مصعب بن عمير رضي الله عنه معلّمًا؟', options: ['الحبشة', 'الطائف', 'المدينة المنورة', 'اليمن'], answer: 2, explanation: 'بعثه النبي ﷺ إلى المدينة بعد بيعة العقبة الأولى يعلّم أهلها القرآن.' },
-    attachments: { audioUrl: '', videoUrl: '' },
+    attachments: { audioUrl: 'assets/audio/musab.mp3', audioDurationSec: 88, videoUrl: '' },
     illustrationNote: 'غلاف هندسي تعليمي، لا يصوّر النبي ﷺ ولا يوثّق مشهدًا تاريخيًا.',
   },
   {
@@ -630,7 +630,7 @@ export const STORIES = [
     related: ['hijra', 'madina-building'], featured: false, addedAt: '2026-12-06', status: 'published', coverPattern: 4,
     activity: 'اكتب ما يعنيه لك البحث الصادق عن الحق، وثلاث خطوات عملية لطلب العلم.',
     quiz: { question: 'من أشار على النبي ﷺ بحفر الخندق حول المدينة؟', options: ['عمر بن الخطاب', 'سلمان الفارسي', 'خالد بن الوليد', 'سعد بن معاذ'], answer: 1, explanation: 'أشار سلمان الفارسي رضي الله عنه بحفر الخندق كما كانت فارس تفعل في حروبها.' },
-    attachments: { audioUrl: '', videoUrl: '' },
+    attachments: { audioUrl: 'assets/audio/salman.mp3', audioDurationSec: 107, videoUrl: '' },
     illustrationNote: 'غلاف هندسي تعليمي، لا يصوّر النبي ﷺ ولا يوثّق مشهدًا تاريخيًا.',
   },
   {
@@ -653,7 +653,7 @@ export const STORIES = [
     related: ['bani-sad', 'secret-dawah'], featured: false, addedAt: '2026-12-06', status: 'published', coverPattern: 1,
     activity: 'اكتب بطاقة وفاء لشخص رعاك في صغرك واشكره على ما قدّمه لك.',
     quiz: { question: 'من الصحابي الوحيد الذي ذُكر اسمه صراحة في القرآن الكريم؟', options: ['أبو بكر الصديق', 'زيد بن حارثة', 'بلال بن رباح', 'سلمان الفارسي'], answer: 1, explanation: 'زيد بن حارثة رضي الله عنه هو الصحابي الوحيد المذكور اسمه في سورة الأحزاب.' },
-    attachments: { audioUrl: '', videoUrl: '' },
+    attachments: { audioUrl: 'assets/audio/zayd-umm-ayman.mp3', audioDurationSec: 114, videoUrl: '' },
     illustrationNote: 'غلاف هندسي تعليمي، لا يصوّر النبي ﷺ ولا يوثّق مشهدًا تاريخيًا.',
   },
 ];
@@ -704,6 +704,12 @@ export const PATHS = [
     description: 'مسار للبالغين والمتقدمين يتناول أحداث السيرة الكبرى مع الرجوع إلى المصادر الأصلية ومناقشة الدروس.',
     age: 'adults', level: 'advanced',
     lessonIds: ['public-dawah-abyssinia', 'aqaba', 'madina-building', 'badr', 'hudaybiyyah', 'farewell', 'abu-bakr', 'civilization-science'], featured: true,
+  },
+  {
+    id: 'path-companions', title: 'في صحبة الصحابة والصحابيات', subtitle: 'سير وقصص صوتية من جيل النبوة',
+    description: 'مسار يعرّفك بأعلام الصحابة والصحابيات عبر قصص موثقة تُقرأ وتُسمع، ويقترن بموسوعة الصحابة والصحابيات.',
+    age: 'all', level: 'beginner',
+    lessonIds: ['khadija', 'bilal', 'musab', 'asma', 'salman', 'zayd-umm-ayman', 'abu-bakr'], featured: true,
   },
 ];
 
