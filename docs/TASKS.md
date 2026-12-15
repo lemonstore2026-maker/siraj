@@ -12,12 +12,18 @@
 - [x] Collections, bookmarks, continue learning, notifications center, reminders
 - [x] Admin: real stats, activity chart, users/students/parents/teachers, categories, paths, quizzes/questions, certificates, media, notifications, messages, reports export, audit log, settings
 - [x] Supabase schema (36 tables, RLS, 128 policies) + seed
-- [x] Tests 18/18, server smoke 200s, identity checksums identical
+- [x] Tests 26/26, server smoke 200s, identity checksums identical
+- [x] Audio stories: 9/9 MP3 narration + premium player (seek/speed/restart/download/resume) + stories audio filter + offline runtime cache
+- [x] Companions encyclopedia: 37 profiles, 13 categories, search/filter, network graph, quiz, bookmarks/progress, CMS with verification checklist + revision history
+- [x] Ghazawat registry 28 (10 deep/18 partial), Saraya registry 24 (5 deep/19 partial), sources library 12, locations 36, coverage tracker with computed criteria + export
+- [x] Encyclopedia schema: companions/categories/relations/revisions, historical_events, participants, locations, sources, article_sources, relations + RLS
 
 ## Pending (honest)
 - [ ] Create Supabase project, run schema+seed, wire repository to Supabase, email verification/recovery via Supabase Auth
-- [ ] Deploy publicly (GitHub Pages/Vercel) + custom domain
-- [ ] Real audio/video lesson media production (players + schema ready; no fake media)
+- [x] Deploy publicly (GitHub Pages live) — custom domain pending
+- [ ] Publish audio+encyclopedia update to live repo (parent step)
+- [ ] Complete partial ghazawat (18) + saraya (19) articles to deep criteria; expand companions beyond 37
+- [ ] Lesson audio/video media production (story audio done; no fake media)
 - [ ] Real testimonials after beta users (section shows honest invitation state)
 - [ ] Full English content translation (UI toggle ready)
 - [ ] Content expansion + scholarly review pass by a qualified reviewer

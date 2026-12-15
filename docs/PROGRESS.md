@@ -15,7 +15,13 @@ update docs. Completed = implemented + tested only.
 | Admin dashboard | Completed | bulk/export/audit in code, stats from records |
 | Database/RLS schema | Completed (SQL) | 36 tables, RLS loop, 128 policies; not yet run on live Supabase |
 | Production review | Completed | docs/PRODUCTION-REVIEW.md |
-| Deployment | Pending | parent/Mahmoud step |
+| Deployment | Completed | live https://lemonstore2026-maker.github.io/siraj/ (GitHub Pages, verified 200) |
 | Supabase live wiring | Pending | needs project creation |
-| Media production | Pending | no fake audio/video |
+| Audio stories | Completed | 9/9 stories narrated MP3 (67–114s each, assets/audio/), premium player, resume, offline runtime cache; tests 26/26 |
+| Companions encyclopedia | Completed (phase 1) | 37 profiles (8 women), 13 categories, network graph, per-companion quiz, CMS+revisions |
+| Ghazawat registry | Partial (honest) | 28 registered: 10 deep articles, 18 partial, 0 pending-research (computed) |
+| Saraya registry | Partial (honest) | 24 registered: 5 deep, 19 partial (computed); counts disputed by source, documented |
+| Sources library | Completed (phase 1) | 12 classical sources with critical reliability notes + tiers |
+| Coverage tracker | Completed | admin tab, computed completeness criteria, CSV/JSON export |
+| Lesson audio/video | Pending | story audio done; lesson media still to produce |
 | Testimonials | Pending | honest empty state |

@@ -2,7 +2,9 @@
 
 1. Local mode data lives in one browser: parent/teacher/admin views only see accounts created in that browser. Production Supabase removes this.
 2. Verification/recovery codes are displayed in UI in local mode (no email transport). Production uses Supabase Auth emails.
-3. No audio/video seed lessons: players, schema and CMS fields exist; real media must be produced/uploaded (no fake media shipped).
+3. Story audio is produced (9/9 MP3 narration); lesson audio/video still pending — players/schema/CMS ready, no fake media shipped.
+10. Encyclopedias are NOT complete: ghazawat 10 deep / 18 partial of 28; saraya 5 deep / 19 partial of 24; companions 37 profiles (phase 1). Classical counts differ by source (ghazawat ~27, saraya ~47–70) and are documented as disputed in-app.
+11. Audio narration is TTS-generated from the published story text; a human-voice re-recording is a future quality upgrade.
 4. English toggle translates UI chrome; lesson content remains Arabic (noted in UI).
 5. Testimonials section is an honest invitation state until real beta feedback exists.
 6. Hash routing: SEO is title/meta/OG/JSON-LD/sitemap level; full SSR/SSG would be a future phase if organic search becomes a priority.
