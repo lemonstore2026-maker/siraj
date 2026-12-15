@@ -1,0 +1,5 @@
+const DICT={ar:{home:'الرئيسية',about:'عن سِراج',library:'المكتبة',timeline:'الخط الزمني',stories:'القصص',contact:'تواصل',login:'تسجيل الدخول',register:'حساب جديد',dashboard:'لوحتي',admin:'الإدارة',search:'بحث',logout:'خروج',start:'ابدأ التعلم',paths:'مسارات التعلم',lessons:'الدروس',design:'نظام التصميم',notifications:'الإشعارات',enNote:''},en:{home:'Home',about:'About',library:'Library',timeline:'Timeline',stories:'Stories',contact:'Contact',login:'Log in',register:'Create account',dashboard:'My dashboard',admin:'Admin',search:'Search',logout:'Log out',start:'Start learning',paths:'Learning paths',lessons:'Lessons',design:'Design system',notifications:'Notifications',enNote:'Interface in English; lesson content is currently Arabic-first.'}};
+export let lang=localStorage.getItem('siraj.lang')||'ar';
+export const t=k=>(DICT[lang]&&DICT[lang][k])||DICT.ar[k]||k;
+export function setLang(l){lang=l;localStorage.setItem('siraj.lang',l);document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr'}
+setLang(lang);
