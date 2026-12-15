@@ -1,5 +1,12 @@
 -- ============================================================================
--- SIRAJ (سِراج) — Arabic Seerah & Islamic-history education platform
+-- SIRAJ (سِراج) — Arabic informational platform explaining the Sunnah/Seerah
+-- in storytelling style for everyone (NOT an LMS; repositioned 2026-12-15).
+-- Accounts are optional readers + one content-manager admin. LMS-era tables
+-- (classes, assignments, parent_children, points_ledger, certificates,
+-- badges, weekly_goals, challenges) are DEPRECATED/unused by the UI and kept
+-- only to avoid destructive migrations; do not build new features on them.
+-- user_role enum keeps legacy values for compatibility; app issues only
+-- 'reader' (stored legacy default) and 'admin'.
 -- Production PostgreSQL / Supabase schema + Row Level Security
 -- ----------------------------------------------------------------------------
 -- Target: Supabase (Postgres 15+). Requires the built-in `auth` schema
@@ -11,7 +18,7 @@
 --
 -- Editorial rules baked into the model (from the SIRAJ brief):
 --   * Nothing is public until an admin publishes it (draft -> review ->
---     published -> archived). Teachers author; only admins publish.
+--     published -> archived). Only the content-manager admin authors/publishes.
 --   * Every content item can carry cited references (content_references).
 --   * illustration_note records the art direction per item (e.g. "never
 --     depict the Prophet ﷺ — use light/architecture/calligraphy instead").
