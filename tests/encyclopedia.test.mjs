@@ -26,7 +26,7 @@ test('audio player hooks + stories audio filter + SW audio cache',()=>{
  assert.match(learn,/mountAudioPlayer/);assert.match(player,/data-audio-play/);
  assert.match(player,/data-audio-seek/);assert.match(player,/data-audio-speed/);
  assert.match(player,/siraj\.audioPos\./);assert.match(pub,/audio=1/);
- assert.match(sw,/siraj-audio/);assert.match(sw,/siraj-v6/)});
+ assert.match(sw,/siraj-audio/);assert.match(sw,/siraj-v8/)});
 test('companions: >=24 profiles, all 13 categories, women present, relations resolve',()=>{
  assert.ok(COMPANIONS.length>=24,COMPANIONS.length);
  assert.equal(COMPANION_CATEGORIES.length,13);
@@ -196,3 +196,27 @@ test('icon system: consistent stroke/size, section icons present',()=>{
  assert.match(icons,/stroke-width="\$\{stroke\}"/);assert.match(icons,/stroke=1\.8/);
  for(const n of['lamp','arch','star8','quote','pin','feather','scale','graduation','compass','book-open','info','warning','check-circle','swords','mosque','family'])
   assert.ok(icons.includes(n+':')||icons.includes("'"+n+"'"),n)});
+test('counting rule: union registry, Ibn Sad seed 27/47, dispute status, no single-number completeness',()=>{
+ assert.equal(GHAZAWAT.filter(e=>e.inIbnSadSeed).length,27,'ghazawat seed');
+ assert.equal(SARAYA.filter(e=>e.inIbnSadSeed).length,47,'saraya seed');
+ assert.equal(GHAZAWAT.length,28,'union ghazawat = seed + Mutah classification dispute');
+ assert.ok(SARAYA.length>=50,'union saraya beyond seed');
+ for(const e of[...GHAZAWAT,...SARAYA])
+  assert.ok(['agreed','classification-disputed','merge-split','pending-research'].includes(e.countStatus),e.id);
+ const mutah=GHAZAWAT.find(e=>e.id==='mutah');
+ assert.equal(mutah.countStatus,'classification-disputed');assert.equal(mutah.inIbnSadSeed,false);
+ assert.equal(SARAYA.find(e=>e.id==='mutah-cross-ref').inIbnSadSeed,true);
+ for(const id of['khandaq','banu-qurayza','hunayn','taif','khaybar','wadi-al-qura'])
+  assert.equal(GHAZAWAT.find(e=>e.id===id).countStatus,'merge-split',id);
+ const rep=coverageReport({ghazawat:GHAZAWAT,saraya:SARAYA,companions:COMPANIONS,sources:SOURCES,locations:LOCATIONS});
+ assert.equal(rep.counting.ghazawat.seedPresent,27);assert.equal(rep.counting.ghazawat.seedCoveragePct,100);
+ assert.equal(rep.counting.saraya.seedPresent,47);assert.equal(rep.counting.saraya.unionTotal,SARAYA.length);
+ assert.ok(rep.counting.saraya.byCountStatus['classification-disputed']>=4);
+ const enc=readFileSync(root+'src/pages/encyclopedia.js','utf8');
+ assert.match(enc,/COUNT_HEADLINE/);assert.match(enc,/اختلاف العدّ بين المصادر/);
+ assert.match(enc,/COUNTS_BY_SOURCE/);
+ const data=readFileSync(root+'src/data/encyclopedia.js','utf8');
+ for(const t of['زيد بن أرقم','جابر بن عبد الله','سعيد بن المسيب','ابن الجوزي','المسعودي','الحاكم','موسى بن عقبة'])
+  assert.ok(data.includes(t),t);
+ for(const f of['src/pages/encyclopedia.js','src/pages/admin.js','README.md','docs/PROGRESS.md','docs/KNOWN-ISSUES.md'])
+  assert.ok(!readFileSync(root+f,'utf8').includes('اكتملت الموسوعة'),f)});
