@@ -2,7 +2,7 @@ import{esc,breadcrumb,empty,sectionHead,toast,contentCard}from'../components/ui.
 import{icon}from'../components/icons.js';
 import*as R from'../services/repository.js';
 import{COMPANION_CATEGORIES,COMPANION_PERIODS,companionQuiz,companionSections,companionCompleteness}from'../data/companions.js';
-import{SOURCE_TIERS,SOURCE_CATEGORIES,SOURCE_PRIORITIES,EVENT_TYPES,GHAZAWAT_COUNT_NOTE,SARAYA_COUNT_NOTE}from'../data/encyclopedia.js';
+import{SOURCE_TIERS,SOURCE_CATEGORIES,SOURCE_PRIORITIES,EVENT_TYPES,GHAZAWAT_COUNT_NOTE,SARAYA_COUNT_NOTE,COUNT_HEADLINE,COUNTS_BY_SOURCE,COUNT_STATUS_AR}from'../data/encyclopedia.js';
 import{completenessOf}from'../services/coverage.js';
 import{placeMap,placeMapCard,osmUrl,hasCoords}from'../components/map.js';
 import{toggleBookmark,bookmarksOf,award,logActivity,progressOf}from'../services/learning.js';
@@ -125,10 +125,16 @@ CompanionPage.mount=(ctx)=>{const c=R.companionById(ctx.params.id);if(!c)return;
    const n=document.getElementById('cq-next');n.hidden=false;n.onclick=()=>{idx++;renderQ()}})};
  renderQ()};
 // ---- Ghazawat / Saraya ----
+const countsTable=()=>`<section class="card benefit mt-6"><h2>اختلاف العدّ بين المصادر</h2>
+ <p class="hero-lead">${esc(COUNT_HEADLINE)}</p>
+ <p class="text-muted">قاعدة سِراج: مقام التغطية سجلُّ الاتحاد — كل حدث ورد في مصدر معتمد يدخله بحالة عدّ صريحة — وبذرة العدّ قائمة ابن سعد المفصّلة بالأسماء والتواريخ. لا نعلن اكتمالًا برقم واحد لأن المصادر نفسها تختلف بالدمج والفصل وبحدّ السرية والبعث.</p>
+ <div class="table-wrap"><table class="table"><thead><tr><th>المصدر / الرواية</th><th>الغزوات</th><th>السرايا والبعوث</th><th>ملاحظة</th><th>المرجع</th></tr></thead>
+ <tbody>${COUNTS_BY_SOURCE.map(r=>`<tr><td><strong>${esc(r.source)}</strong></td><td>${esc(r.ghazawat)}</td><td>${esc(r.saraya)}</td><td>${esc(r.note)}</td><td>${esc(r.ref)}</td></tr>`).join('')}</tbody></table></div></section>`;
+const countBadge=e=>e.countStatus&&e.countStatus!=='agreed'?`<span class="badge tier-badge">${esc(COUNT_STATUS_AR[e.countStatus]||e.countStatus)}</span>`:'';
 const eventCard=(e,kind)=>{const loc=R.locationById(e.locationId);
  return`<article class="card content-card event-card"><div class="cover cover-${(e.id.length%4)+1} name-cover"><span class="calligraphy">${esc(e.name)}</span></div>
  <div class="card-body"><div class="meta"><span class="badge">${esc(EVENT_TYPES[e.type]||e.type)}</span>
- <span>${esc(e.dateAH||'')}</span>${loc?`<span>${esc(loc.name)}</span>`:''}${statusBadge(e,kind)}</div>
+ <span>${esc(e.dateAH||'')}</span>${loc?`<span>${esc(loc.name)}</span>`:''}${statusBadge(e,kind)}${countBadge(e)}</div>
  <h3><a href="#/${kind==='sariyya'?'sariyya':'ghazwa'}/${e.id}">${esc(e.name)}</a></h3>
  <p class="text-muted">${esc(String(e.overview||'').slice(0,150))}…</p>
  <a class="btn btn-outline btn-sm" href="#/${kind==='sariyya'?'sariyya':'ghazwa'}/${e.id}">اقرأ ${kind==='sariyya'?'السرية':'الغزوة'} ${icon('chevron',16)}</a></div></article>`};
@@ -139,7 +145,8 @@ export function Ghazawat(ctx){const q=(ctx.query.get('q')||'').trim(),st=ctx.que
  if(q)items=items.filter(e=>(e.name+(e.altNames||[]).join(' ')).includes(q));
  if(st)items=items.filter(e=>completenessOf(e,'ghazwa').computed===st);
  return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'موسوعة الغزوات'}])}
- <h1>موسوعة الغزوات</h1><p class="hero-lead">سجلّ موثق لغزوات النبي ﷺ مرتب زمنيًا: ${total} غزوة في السجل، منها ${counts.deep} مقالات مفصّلة و${counts.partial} جزئية و${counts['pending-research']} بانتظار البحث — لا ندّعي اكتمال الموسوعة.</p>
+ <h1>موسوعة الغزوات</h1><p class="hero-lead">سجلّ اتحاد موثق لغزوات النبي ﷺ مرتب زمنيًا: ${total} سجلًا في مقام الاتحاد (بذرة ابن سعد 27)، منها ${counts.deep} مقالات مفصّلة و${counts.partial} جزئية و${counts['pending-research']} بانتظار البحث — لا ندّعي اكتمال الموسوعة برقم واحد.</p>
+ <p class="hero-lead">${esc(COUNT_HEADLINE)}</p>
  <p class="text-muted">${esc(GHAZAWAT_COUNT_NOTE)}</p>
  <p class="hero-actions"><a class="btn btn-outline" href="#/saraya">${icon('route',18)} السرايا والبعوث</a>
  <a class="btn btn-outline" href="#/companions">${icon('users',18)} الصحابة والصحابيات</a>
@@ -152,6 +159,7 @@ export function Ghazawat(ctx){const q=(ctx.query.get('q')||'').trim(),st=ctx.que
  <button class="btn btn-primary">${icon('search',18)} تطبيق</button></form>
  <h2 class="mt-8">النتائج (${items.length})</h2>
  ${items.length?`<div class="grid grid-3">${items.map(e=>eventCard(e,'ghazwa')).join('')}</div>`:empty('لا نتائج','جرّب كلمة أخرى.','#/ghazawat','عرض الكل')}
+ ${countsTable()}
  </section>`}
 Ghazawat.mount=()=>{document.getElementById('gh-form').addEventListener('submit',e=>{e.preventDefault();
  const p=new URLSearchParams();for(const[k,v]of new FormData(e.target))if(v)p.set(k,v);
@@ -163,7 +171,8 @@ export function Saraya(ctx){const q=(ctx.query.get('q')||'').trim(),type=ctx.que
  if(q)items=items.filter(e=>(e.name+(e.leader||'')).includes(q));
  if(type)items=items.filter(e=>e.type===type);
  return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'السرايا والبعوث'}])}
- <h1>السرايا والبعوث</h1><p class="hero-lead">سجلّ السرايا والبعوث والمهام الاستطلاعية: ${total} في السجل، منها ${counts.deep} مفصّلة و${counts.partial} جزئية و${counts['pending-research']} بانتظار البحث. ليست كل سرية قتالًا؛ فمنها الدعوة والاستطلاع والوفود.</p>
+ <h1>السرايا والبعوث</h1><p class="hero-lead">سجلّ اتحاد للسرايا والبعوث والمهام الاستطلاعية: ${total} سجلًا في مقام الاتحاد (بذرة ابن سعد 47 سرية)، منها ${counts.deep} مفصّلة و${counts.partial} جزئية و${counts['pending-research']} بانتظار البحث. ليست كل سرية قتالًا؛ فمنها الدعوة والاستطلاع والوفود.</p>
+ <p class="hero-lead">${esc(COUNT_HEADLINE)}</p>
  <p class="text-muted">${esc(SARAYA_COUNT_NOTE)}</p>
  <p class="hero-actions"><a class="btn btn-outline" href="#/ghazawat">${icon('shield',18)} الغزوات</a>
  <a class="btn btn-outline" href="#/sources">${icon('scroll',18)} المصادر</a></p>
@@ -174,6 +183,7 @@ export function Saraya(ctx){const q=(ctx.query.get('q')||'').trim(),type=ctx.que
  <button class="btn btn-primary">${icon('search',18)} تطبيق</button></form>
  <h2 class="mt-8">النتائج (${items.length})</h2>
  ${items.length?`<div class="grid grid-3">${items.map(e=>eventCard(e,'sariyya')).join('')}</div>`:empty('لا نتائج','جرّب كلمة أخرى.','#/saraya','عرض الكل')}
+ ${countsTable()}
  </section>`}
 Saraya.mount=()=>{document.getElementById('sa-form').addEventListener('submit',e=>{e.preventDefault();
  const p=new URLSearchParams();for(const[k,v]of new FormData(e.target))if(v)p.set(k,v);
@@ -195,7 +205,7 @@ export function EventPage(kind){return function(ctx){const e=R.eventById(ctx.par
  <div class="meta"><span>${icon('calendar',15)} ${esc(e.dateAH||'')}${e.gregorianApprox?' ('+esc(e.gregorianApprox)+')':''}</span>
  ${loc?`<span>${icon('landmark',15)} <a href="#/locations?l=${loc.id}">${esc(loc.name)}</a></span>`:''}
  ${e.leader?`<span>القيادة: ${esc(e.leader)}</span>`:''}${statusBadge(e,kind)}
- <span class="badge tier-badge">التحقق: ${e.verification==='verified'?'موثق':'جزئي'}</span></div>
+ <span class="badge tier-badge">التحقق: ${e.verification==='verified'?'موثق':'جزئي'}</span><span class="badge tier-badge">حالة العدّ: ${esc(COUNT_STATUS_AR[e.countStatus||'agreed']||e.countStatus||'')}</span>${e.inIbnSadSeed?'<span class="badge tier-badge">من بذرة ابن سعد</span>':'<span class="badge tier-badge">سجل اتحاد زائد على بذرة ابن سعد</span>'}</div>
  <div class="hero-actions mt-6">
  ${completenessOf(e,kind).complete?`<a class="btn ${detailed?'btn-outline':'btn-primary'}" href="#/${kind==='sariyya'?'sariyya':'ghazwa'}/${e.id}">نظرة عامة</a>
  <a class="btn ${detailed?'btn-primary':'btn-outline'}" href="#/${kind==='sariyya'?'sariyya':'ghazwa'}/${e.id}?level=detailed">المقال المفصّل للباحثين</a>`
@@ -216,6 +226,7 @@ export function EventPage(kind){return function(ctx){const e=R.eventById(ctx.par
  ${d.tierNotes?section('درجة ثبوت الروايات',d.tierNotes):''}`:`
  ${e.outcome?section('النتيجة',e.outcome):''}
  ${e.narrative?section('السرد',e.narrative):''}`}
+ ${e.countNote?section('حالة العدّ والخلاف فيه',e.countNote):''}
  ${e.disputed?section('خلافات وتصنيفات مختلف فيها',e.disputed):''}
  ${(e.quranRefs||[]).length?`<section class="card benefit mt-6"><h2>${icon('book')} آيات مرتبطة</h2>
  <ul>${e.quranRefs.map(r=>`<li>سورة ${esc(r.surah)} — الآية ${esc(String(r.ayah))}${r.note?' — '+esc(r.note):''}</li>`).join('')}</ul></section>`:''}

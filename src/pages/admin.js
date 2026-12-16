@@ -135,6 +135,9 @@ if(tab==='coverage'){const rep=coverageReport({ghazawat:R.ghazawat(),saraya:R.sa
  ${statCard('بلا مصادر كافية',t.missingReferences,'scroll')}</div></div>`;
  return`<h1>تتبع التغطية التاريخية</h1>
  <p class="text-muted">أرقام محسوبة من السجلات الحقيقية. لا يُعدّ مقال مكتملًا إلا باستيفاء كل المعايير: حقول أساسية + مصادر كافية + سرد بطول كافٍ + تحقق ومراجعة.</p>
+ <div class="card benefit mt-6"><h2>قاعدة العدّ: سجل الاتحاد وبذرة ابن سعد</h2>
+ <p class="hero-lead">${esc(rep.counting.headline)}</p><p>${esc(rep.counting.rule)}</p>
+ ${[['الغزوات',rep.counting.ghazawat],['السرايا والبعوث',rep.counting.saraya]].map(([t,c])=>`<p><strong>${t}:</strong> مقام الاتحاد ${c.unionTotal} سجلًا — بذرة ابن سعد حاضرة ${c.seedPresent}/${c.seedTotal} (${c.seedCoveragePct}%) — زائد على البذرة ${c.unionBeyondSeed} — حالات العدّ: ${Object.entries(c.byCountStatus).map(([k,v])=>esc(k)+': '+v).join('، ')}</p>`).join('')}</div>
  <div class="stat-grid">${statCard('أحداث تاريخية',rep.totals.events,'flag')}${statCard('غزوات',rep.totals.ghazawat,'shield')}
  ${statCard('سرايا',rep.totals.saraya,'route')}${statCard('سير صحابة',rep.totals.biographies,'users')}
  ${statCard('مصادر',rep.totals.sources,'scroll')}${statCard('أماكن',rep.totals.locations,'landmark')}</div>
@@ -242,7 +245,9 @@ on('[data-reg-del]','click',wrap(e=>{if(!confirm('حذف هذا العنصر ن�
 on('[data-coverage-export]','click',e=>{const rep=coverageReport({ghazawat:R.ghazawat(),saraya:R.saraya(),
  companions:R.companions(),sources:R.sourcesLib(),locations:R.locations()});
  if(e.target.dataset.coverageExport==='json')download('siraj-coverage.json',JSON.stringify(rep,null,2),'application/json');
- else{const rows=[['section','total','deep','partial','pending','unverified','missingReferences'],
-  ...['ghazawat','saraya','companions'].map(k=>[k,rep[k].total,rep[k].deep,rep[k].partial,rep[k]['pending-research'],rep[k].unverified,rep[k].missingReferences])];
+ else{const rows=[['section','total','deep','partial','pending','unverified','missingReferences','countStatus','inIbnSadSeed'],
+  ...['ghazawat','saraya','companions'].map(k=>[k,rep[k].total,rep[k].deep,rep[k].partial,rep[k]['pending-research'],rep[k].unverified,rep[k].missingReferences,'','']),
+  ...['ghazawat','saraya'].flatMap(k=>Object.entries(rep.counting[k].byCountStatus).map(([cs,v])=>[k+'-countStatus',v,'','','','','',cs,''])),
+  ...['ghazawat','saraya'].map(k=>[k+'-ibnSadSeed',rep.counting[k].seedPresent+'/'+rep.counting[k].seedTotal,'','','','','','',rep.counting[k].seedCoveragePct+'%'])];
   download('siraj-coverage.csv',rows.map(r=>r.join(',')).join('\n'),'text/csv;charset=utf-8')}});
 on('#settings-form','submit',wrap(e=>{e.preventDefault();R.saveSettings(u,Object.fromEntries(new FormData(e.target)));toast('حُفظت الإعدادات');ctx.rerender()}))};
