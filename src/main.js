@@ -5,6 +5,7 @@ import{Dashboard}from'./pages/dashboard.js';
 import{Admin}from'./pages/admin.js';
 import{Companions,CompanionPage,Ghazawat,GhazwaPage,Saraya,SariyyaPage,Sources,Locations}from'./pages/encyclopedia.js';
 import{QuranIndex,SurahPage}from'./pages/quran.js';
+import{Kids,KidsReader}from'./pages/kids.js';
 import{SURAHS}from'./data/quran.js';
 import{session,logout}from'./services/auth.js';
 import{published,settings,publishedCompanions,ghazawat,saraya,sourcesLib}from'./services/repository.js';
@@ -13,11 +14,11 @@ import{esc,toast,modal,skeleton}from'./components/ui.js';
 import{icon}from'./components/icons.js';
 import{t,lang,setLang}from'./services/i18n.js';
 import'./services/logger.js';
-const ROUTES={'':[Home,'الرئيسية'],'about':[About,'عن سِراج'],'library':[Library,'المكتبة'],'timeline':[TimelinePage,'الخط الزمني للسيرة'],'stories':[Stories,'القصص'],'quran':[QuranIndex,'القرآن الكريم'],'companions':[Companions,'موسوعة الصحابة والصحابيات'],'ghazawat':[Ghazawat,'موسوعة الغزوات'],'saraya':[Saraya,'السرايا والبعوث'],'sources':[Sources,'مكتبة المصادر'],'locations':[Locations,'أماكن السيرة'],'contact':[Contact,'تواصل معنا'],'privacy':[Legal('privacy'),'سياسة الخصوصية'],'terms':[Legal('terms'),'شروط الاستخدام'],'disclaimer':[Legal('disclaimer'),'إخلاء مسؤولية المحتوى'],'design-system':[DesignSystem,'نظام التصميم'],'login':[Login,'تسجيل الدخول'],'register':[Register,'إنشاء حساب'],'verify':[Verify,'تأكيد البريد'],'recover':[Recover,'استعادة كلمة المرور'],'dashboard':[Dashboard,'مكتبتي'],'admin':[Admin,'إدارة المحتوى']};
-const PARAM_ROUTES=[[/^lesson\/(.+)$/,LessonPage,'حكاية'],[/^story\/(.+)$/,LessonPage,'قصة'],[/^path\/(.+)$/,PathPage,'رحلة قصصية'],[/^quiz\/(.+)$/,QuizPage,'اختبر معلوماتك'],[/^companion\/(.+)$/,CompanionPage,'سيرة صحابي'],[/^ghazwa\/(.+)$/,GhazwaPage,'غزوة'],[/^sariyya\/(.+)$/,SariyyaPage,'سرية'],[/^quran\/(\d+)$/,SurahPage,'سورة من القرآن الكريم']];
+const ROUTES={'':[Home,'الرئيسية'],'about':[About,'عن سِراج'],'library':[Library,'المكتبة'],'timeline':[TimelinePage,'الخط الزمني للسيرة'],'stories':[Stories,'القصص'],'kids':[Kids,'حكايات للأطفال'],'quran':[QuranIndex,'القرآن الكريم'],'companions':[Companions,'موسوعة الصحابة والصحابيات'],'ghazawat':[Ghazawat,'موسوعة الغزوات'],'saraya':[Saraya,'السرايا والبعوث'],'sources':[Sources,'مكتبة المصادر'],'locations':[Locations,'أماكن السيرة'],'contact':[Contact,'تواصل معنا'],'privacy':[Legal('privacy'),'سياسة الخصوصية'],'terms':[Legal('terms'),'شروط الاستخدام'],'disclaimer':[Legal('disclaimer'),'إخلاء مسؤولية المحتوى'],'design-system':[DesignSystem,'نظام التصميم'],'login':[Login,'تسجيل الدخول'],'register':[Register,'إنشاء حساب'],'verify':[Verify,'تأكيد البريد'],'recover':[Recover,'استعادة كلمة المرور'],'dashboard':[Dashboard,'مكتبتي'],'admin':[Admin,'إدارة المحتوى']};
+const PARAM_ROUTES=[[/^lesson\/(.+)$/,LessonPage,'حكاية'],[/^story\/(.+)$/,LessonPage,'قصة'],[/^path\/(.+)$/,PathPage,'رحلة قصصية'],[/^quiz\/(.+)$/,QuizPage,'اختبر معلوماتك'],[/^companion\/(.+)$/,CompanionPage,'سيرة صحابي'],[/^ghazwa\/(.+)$/,GhazwaPage,'غزوة'],[/^sariyya\/(.+)$/,SariyyaPage,'سرية'],[/^quran\/(\d+)$/,SurahPage,'سورة من القرآن الكريم'],[/^kids\/(.+)$/,KidsReader,'حكاية مصوّرة للأطفال']];
 let theme=localStorage.getItem('siraj.theme')||'light';document.documentElement.dataset.theme=theme;
 function parse(){const h=location.hash.replace(/^#\/?/,'');const[path,qs]=h.split('?');return{path:path||'',query:new URLSearchParams(qs||'')}}
-function shell(user,path,content){const nav=[['',t('home')],['quran','القرآن الكريم'],['library',t('library')],['companions','الصحابة'],['ghazawat','الغزوات'],['timeline',t('timeline')],['stories',t('stories')],['about',t('about')],['contact',t('contact')]];
+function shell(user,path,content){const nav=[['',t('home')],['quran','القرآن الكريم'],['library',t('library')],['companions','الصحابة'],['ghazawat','الغزوات'],['timeline',t('timeline')],['stories',t('stories')],['kids','للأطفال'],['about',t('about')],['contact',t('contact')]];
 const unread=user?notificationsOf(user.id).filter(n=>!n.read).length:0;
 return`<header class="site-header"><div class="container header-inner">
 <button class="icon-btn nav-toggle" id="drawer-btn" aria-label="فتح القائمة">${icon('menu')}</button>
@@ -43,7 +44,7 @@ ${lang==='en'?`<div class="announcement" dir="ltr">${t('enNote')}</div>`:''}
 <a class="quran-fab" id="quran-fab" href="#/quran" aria-label="القرآن الكريم" title="القرآن الكريم — اسحب لتحريك الزر">${icon('book-open',22)}<span>القرآن</span></a>
 <footer class="site-footer"><div class="container footer-grid">
 <div><img src="assets/identity/siraj-horizontal.svg" alt="سِراج SIRAJ" class="footer-logo"><p>منصة معلوماتية عربية تشرح السنة وسيرة النبي محمد ﷺ بأسلوب قصصي مناسب للجميع، بمصادر موثقة.</p></div>
-<nav aria-label="روابط المنصة"><h3>المنصة</h3><a href="#/quran">القرآن الكريم</a><a href="#/about">عن سِراج</a><a href="#/library">المكتبة</a><a href="#/timeline">الخط الزمني</a><a href="#/stories">القصص</a><a href="#/companions">موسوعة الصحابة</a><a href="#/ghazawat">الغزوات</a><a href="#/saraya">السرايا</a><a href="#/sources">المصادر</a><a href="#/locations">الأماكن</a></nav>
+<nav aria-label="روابط المنصة"><h3>المنصة</h3><a href="#/quran">القرآن الكريم</a><a href="#/about">عن سِراج</a><a href="#/library">المكتبة</a><a href="#/timeline">الخط الزمني</a><a href="#/stories">القصص</a><a href="#/kids">حكايات للأطفال</a><a href="#/companions">موسوعة الصحابة</a><a href="#/ghazawat">الغزوات</a><a href="#/saraya">السرايا</a><a href="#/sources">المصادر</a><a href="#/locations">الأماكن</a></nav>
 <nav aria-label="روابط القراءة"><h3>القراءة</h3><a href="#/register">إنشاء حساب</a><a href="#/dashboard">مكتبتي</a><a href="#/design-system">نظام التصميم</a><a href="#/contact">تواصل</a></nav>
 <nav aria-label="روابط قانونية"><h3>قانوني</h3><a href="#/privacy">الخصوصية</a><a href="#/terms">الشروط</a><a href="#/disclaimer">إخلاء المسؤولية</a></nav>
 </div><div class="container footer-bottom">© 2026 سِراج SIRAJ — محتوى موثق بالمصادر، وأغلفة هندسية لا تصوّر النبي ﷺ.</div></footer>`}
