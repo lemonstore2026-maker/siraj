@@ -33,7 +33,7 @@ export function coverageReport({ghazawat=[],saraya=[],companions=[],sources=[],l
  const tally=(list,kind)=>{const t={total:list.length,deep:0,partial:0,'pending-research':0,unverified:0,missingReferences:0,incomplete:[]};
   for(const i of list){const c=completenessOf(i,kind);t[c.computed]++;if(c.missing.includes('verification'))t.unverified++;
    if(c.missing.some(m=>m.startsWith('sources')))t.missingReferences++;
-   if(!c.complete)t.incomplete.push({id:i.id,name:i.name,missing:c.missing})}return t};
+   if(!c.complete)t.incomplete.push({id:i.id,name:i.name,missing:c.missing,countStatus:i.countStatus||'agreed',inIbnSadSeed:!!i.inIbnSadSeed})}return t};
  const dupCheck=list=>{const seen={},dups=[];for(const i of list){const k=(i.name||'')+'|'+(i.dateAH||i.death?.yearAH||'');
    if(seen[k])dups.push({key:k,ids:[seen[k],i.id]});else seen[k]=i.id}return dups};
  const companionIds=new Set(companions.map(c=>c.id));
@@ -54,7 +54,14 @@ export function coverageReport({ghazawat=[],saraya=[],companions=[],sources=[],l
   primary:sources.filter(x=>x.primary).length};
  for(const x of sources){for(const c of x.categories||[])sourcesCoverage.byCategory[c]=(sourcesCoverage.byCategory[c]||0)+1;
   if(x.priority)sourcesCoverage.byPriority[x.priority]=(sourcesCoverage.byPriority[x.priority]||0)+1}
- return{generatedAt:new Date().toISOString(),
+ const countingOf=(list,seedTotal)=>{const byCountStatus={};for(const i of list){const k=i.countStatus||'agreed';byCountStatus[k]=(byCountStatus[k]||0)+1}
+  const seedPresent=list.filter(i=>i.inIbnSadSeed).length;
+  return{unionTotal:list.length,seedTotal,seedPresent,seedCoveragePct:seedTotal?Math.round(seedPresent/seedTotal*100):0,
+   unionBeyondSeed:list.length-seedPresent,byCountStatus}};
+ const counting={headline:'27 غزوة و47 سرية عند ابن سعد، مع اختلاف المصادر بين 19 و27 غزوة وبين 36 وأكثر من 56 سرية وبعثًا',
+  rule:'المقام سجل الاتحاد، والبذرة قائمة ابن سعد المفصلة؛ لا اكتمال برقم واحد.',
+  ghazawat:countingOf(ghazawat,27),saraya:countingOf(saraya,47)};
+ return{generatedAt:new Date().toISOString(),counting,
   totals:{ghazawat:ghazawat.length,saraya:saraya.length,biographies:companions.length,sources:sources.length,locations:locations.length,
    events:ghazawat.length+saraya.length},
   ghazawat:tally(ghazawat,'ghazwa'),saraya:tally(saraya,'sariyya'),companions:tally(companions,'companion'),
@@ -64,5 +71,5 @@ export function coverageReport({ghazawat=[],saraya=[],companions=[],sources=[],l
   duplicates:[...dupCheck(ghazawat),...dupCheck(saraya),...dupCheck(companions)],
   unconnected,chronologyGaps:gaps,byCompanionCategory:byCategory,byHijriYear:byPeriod,
   criteria:COMPLETENESS_CRITERIA,
-  note:'الحالة محسوبة من البيانات: لا يُعدّ مقال مكتملًا إلا باستيفاء كل المعايير والمراجعة.'};
+  note:'الحالة محسوبة من البيانات: لا يُعدّ مقال مكتملًا إلا باستيفاء كل المعايير والمراجعة، ولا اكتمال للموسوعة برقم واحد؛ المقام سجل الاتحاد وبذرة العدّ ابن سعد 27/47.'};
 }
