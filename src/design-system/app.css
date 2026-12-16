@@ -91,3 +91,19 @@
 .kids-toggle{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
 .kids-speed{width:auto;padding:.25em .6em}
 @media(max-width:760px){.kids-hero{grid-template-columns:1fr}.kids-audio{flex-direction:column;align-items:stretch}.kids-play{justify-content:center}}
+
+/* ---------- Header nav: emerald pill buttons, white single-line text ---------- */
+.header-inner{flex-wrap:wrap;row-gap:8px}
+.header-actions{margin-inline-start:auto;flex:none}
+.header-actions .btn,.header-actions .icon-btn{white-space:nowrap;flex:none}
+.brand{flex:none;white-space:nowrap}
+.main-nav{order:3;flex-basis:100%;justify-content:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-block:2px;margin-inline-start:0}
+.main-nav::-webkit-scrollbar{display:none}
+.main-nav .nav-link{background:#124C3D;color:#FFFDF8;white-space:nowrap;flex:none;padding:7px 15px;font-size:.9rem;font-weight:700;line-height:1.4;border:1px solid #124C3D;border-radius:999px;box-shadow:0 2px 8px rgba(11,48,40,.18)}
+.main-nav .nav-link:hover{background:#0B3028;color:#FFFDF8;border-color:#C5A15B;text-decoration:none}
+.main-nav .nav-link.active{background:linear-gradient(135deg,#E7D5A8,#C5A15B);color:#0B3028;border-color:#C5A15B}
+.main-nav .nav-link.active::after{display:none}
+[data-theme="dark"] .main-nav .nav-link{background:#145747;border-color:#1E6B57;color:#FFFDF8}
+[data-theme="dark"] .main-nav .nav-link:hover{background:#0B3028;border-color:#D5B46E}
+[data-theme="dark"] .main-nav .nav-link.active{background:linear-gradient(135deg,#E7D5A8,#D5B46E);color:#101B18;border-color:#D5B46E}
+@media(max-width:900px){.main-nav{display:none}}
