@@ -1,3 +1,8 @@
+/* Amiri Quran (OFL 1.1, assets/fonts/AmiriQuran-OFL.txt) self-hosted woff2,
+   Arabic subset from Google Fonts v19 — verified wOF2, 45KB. */
+@font-face{font-family:"Amiri Quran";font-style:normal;font-weight:400;
+ font-display:swap;src:url("../../assets/fonts/amiri-quran-arabic.woff2") format("woff2");
+ unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
 /* SIRAJ design tokens — exact burgundy palette (Mahmoud, 2026-12-17).
    Central source of truth for colour. NO green anywhere visible; the only
    green left is inside the supplied identity/ logo files (untouched,
@@ -67,6 +72,8 @@
   --color-warning: var(--semantic-warning); --color-warning-bg: var(--semantic-warning-bg);
   --color-danger: var(--semantic-error); --color-danger-bg: var(--semantic-error-bg);
   --color-info: var(--semantic-info); --color-info-bg: var(--semantic-info-bg);
+  --color-on-gold: #481329; --color-brand-text: #701F3D;
+  --color-header-bg: #FAF7F3; --color-logo-filter: none;
 
   --font-display: "Cairo", "Tajawal", system-ui, sans-serif;
   --font-body: "Tajawal", "Cairo", system-ui, sans-serif;
@@ -84,6 +91,14 @@
   --space-16: 64px; --space-24: 96px;
   --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px;
   --radius-xl: 16px; --radius-pill: 999px;
+  --surface-rose: #F6E9EE; --surface-ivory: #FAF7F3;
+  --card-border: #E8CBD4; --radius-card: 12px;
+  --motion-fast: 200ms; --motion-med: 280ms; --motion-slow: 600ms;
+  --motion-page: 250ms; --ease-motion: cubic-bezier(.2,.7,.2,1);
+  --font-reading: "Amiri", "Noto Naskh Arabic", serif;
+  --reading-fs: clamp(19px, 18px + .35vw, 20px);
+  --family-1: #701F3D; --family-2: #913B5C;
+  --family-3: #7A5F2E; --family-4: #625B5E;
   --shadow-sm: 0 1px 2px rgba(72, 19, 41, 0.08);
   --shadow-md: 0 4px 12px rgba(72, 19, 41, 0.10);
   --shadow-lg: 0 12px 32px rgba(72, 19, 41, 0.14);
@@ -103,4 +118,9 @@
   --color-warning: #E4D2AE; --color-warning-bg: rgba(197, 164, 109, 0.20);
   --color-danger: #F0A49C; --color-danger-bg: rgba(179, 55, 47, 0.28);
   --color-info: #E8CBD4; --color-info-bg: rgba(98, 91, 94, 0.32);
+  /* v16 dark-mode contrast: gold surfaces always carry dark text;
+     brand-as-text lightened to AA on dark surfaces. */
+  --color-on-gold: #261D21; --color-on-gold-hover: #261D21;
+  --color-brand-text: #E8CBD4; --color-header-bg: #1D1216;
+  --color-logo-filter: brightness(0) invert(1);
 }

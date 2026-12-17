@@ -53,7 +53,7 @@
 .qp-next{transform:scaleX(-1)}
 .quran-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}
 .quran-basmala{text-align:center;margin:18px 0 6px}
-.quran-body{line-height:2.35;text-align:justify}
+.quran-body{line-height:2.2;text-align:justify}
 .quran-body .ayah{cursor:pointer;border-radius:8px;padding:2px 4px;transition:background .2s}
 .quran-body .ayah:hover{background:var(--color-bg-subtle)}
 .quran-body .ayah:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
@@ -87,7 +87,7 @@
 .kids-play{border-radius:999px;font-size:1.2rem;padding:.8em 1.6em;flex:none}
 .kids-audio-main{flex:1;display:grid;gap:10px}
 .kids-progress{height:12px;border-radius:999px;background:var(--color-bg-subtle);overflow:hidden}
-.kids-progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--color-brand),var(--color-accent));transition:width .3s linear}
+.kids-progress>div{height:100%;width:100%;transform:scaleX(0);transform-origin:100% 50%;background:linear-gradient(90deg,var(--color-brand),var(--color-accent));transition:transform var(--motion-med) var(--ease-motion)}
 .kids-toggle{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
 .kids-speed{width:auto;padding:.25em .6em}
 @media(max-width:760px){.kids-hero{grid-template-columns:1fr}.kids-audio{flex-direction:column;align-items:stretch}.kids-play{justify-content:center}}
@@ -161,14 +161,14 @@ body{overflow-x:clip}
 .kids-hero{background:#E8CBD4;border-color:#C5A46D}
 [data-theme="dark"] .kids-hero{background:#38101F}
 /* Scroll reveal + hover lift + page transition */
-.js-motion .reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s cubic-bezier(.22,.8,.3,1)}
+.js-motion .reveal{opacity:0;transform:translateY(14px);transition:opacity var(--motion-med) var(--ease-motion),transform var(--motion-med) var(--ease-motion)}
 .js-motion .reveal.in{opacity:1;transform:none}
-.card,.btn,.chip,.surah-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background-color .25s ease}
-main .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(72,19,41,.14)}
-.btn:hover{transform:translateY(-2px)}
+.card,.btn,.chip,.surah-card{transition:transform var(--motion-fast) var(--ease-motion),opacity var(--motion-fast) var(--ease-motion)}
+main .card:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(72,19,41,.14)}
+.btn:hover{transform:translateY(-1px)}
 .btn:active{transform:translateY(0)}
-@keyframes pageEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.page-enter{animation:pageEnter .45s ease both}
+@keyframes pageEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.page-enter{animation:pageEnter var(--motion-page) var(--ease-motion) both}
 .cta-band{background:#5C1A33}
 .cta-band::before{content:"";position:absolute;inset:0;background-image:var(--flat-pattern);opacity:.09;pointer-events:none}
 @media(max-width:760px){.hero{padding-bottom:6.5rem}.page-hero::before,.page-hero::after{border-bottom-left-radius:50% 16px;border-bottom-right-radius:50% 16px}}
@@ -310,3 +310,138 @@ main .card:hover{box-shadow:0 14px 30px rgba(72,19,41,.16)}
   .brand span{display:none}
   .header-actions .btn{padding:.34rem .65rem;font-size:.82rem}
 }
+
+/* ---------- v15 reading experience + detailed plan (2026-12-17) ----------
+   Burgundy palette kept (#701F3D family); report green/petrol NOT adopted.
+   New values come from tokens.css; motion transform/opacity only. */
+/* Homepage alternating ivory / rose, page-hero deep burgundy pattern 5% */
+.flat-ivory{--flat-bg:var(--surface-ivory)}
+.flat-sand,.flat-rose{--flat-bg:var(--surface-rose)}
+[data-theme="dark"] .flat-ivory{--flat-bg:#261D21}
+[data-theme="dark"] .flat-sand,[data-theme="dark"] .flat-rose{--flat-bg:#38101F}
+.page-hero::before{background:var(--burgundy-deep)}
+.page-hero::after,.flat-burgundy::after{opacity:.05}
+.hero::before{opacity:.05}
+/* Cards: 12px radius, light burgundy border, 2px hover lift */
+.card{border-radius:var(--radius-card);border-color:var(--card-border)}
+[data-theme="dark"] .card{border-color:var(--color-border)}
+.card-teaser{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.content-card[data-family="1"] .badge-family{background:var(--family-1);color:#FFFFFF}
+.content-card[data-family="2"] .badge-family{background:var(--family-2);color:#FFFFFF}
+.content-card[data-family="3"] .badge-family{background:var(--family-3);color:#FFFFFF}
+.content-card[data-family="4"] .badge-family{background:var(--family-4);color:#FFFFFF}
+/* Quick paths strip */
+.quick-paths{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.quick-path{display:grid;gap:4px;justify-items:start;padding:16px;background:var(--color-surface);
+ border:1px solid var(--card-border);border-radius:var(--radius-card);color:var(--color-text);
+ transition:transform var(--motion-fast) var(--ease-motion),opacity var(--motion-fast) var(--ease-motion)}
+.quick-path:hover{transform:translateY(-2px);text-decoration:none}
+.quick-path .icon{color:var(--burgundy-primary)}
+[data-theme="dark"] .quick-path .icon{color:var(--burgundy-muted)}
+.quick-path-title{font-family:var(--font-display);font-weight:800}
+.quick-path-desc{color:var(--color-muted);font-size:.9rem;line-height:1.7}
+@media(max-width:900px){.quick-paths{display:flex;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+ .quick-path{flex:0 0 62%;max-width:240px}}
+.continue-reading{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;
+ padding:12px 16px;background:var(--surface-rose);border:1px solid var(--card-border);
+ border-radius:var(--radius-card);color:var(--color-text)}
+[data-theme="dark"] .continue-reading{background:var(--color-surface)}
+/* Reading page */
+.reading-progress{position:fixed;top:0;inset-inline:0;height:3px;z-index:130;background:transparent;pointer-events:none}
+.reading-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--burgundy-primary));
+ transform:scaleX(0);transform-origin:100% 50%}
+.reading-col{max-width:72ch;margin-inline:auto}
+.lesson-body{max-width:70ch;margin-inline:auto;font-family:var(--font-reading);
+ font-size:var(--reading-fs);line-height:1.95;color:var(--color-text)}
+.lesson-body p{margin:0 0 1.4rem;transition:none;animation:none}
+.reading-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;
+ padding:10px 12px;background:var(--color-surface);border:1px solid var(--card-border);border-radius:var(--radius-card)}
+.reading-tools-group{display:inline-flex;align-items:center;gap:6px}
+.reading-tools .btn[aria-pressed="true"]{background:var(--burgundy-primary);color:#FFFFFF;border-color:var(--burgundy-primary)}
+.reading-pager{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.reading-pager-card{display:grid;gap:4px;padding:18px;color:var(--color-text)}
+.reading-pager-card:hover{text-decoration:none}
+@media(max-width:640px){.reading-pager{grid-template-columns:1fr}}
+/* Hadith: Amiri, isnad/source smaller gray */
+.hadith-quote{font-family:var(--font-hadith);line-height:2}
+.hadith-quote footer,.hadith-quote cite{font-size:.85rem;color:var(--text-gray)}
+[data-theme="dark"] .hadith-quote footer,[data-theme="dark"] .hadith-quote cite{color:var(--burgundy-light)}
+/* Quran: mushaf-like central column, ivory page, ayah marker */
+.quran-body,.quran-basmala{max-width:72ch;margin-inline:auto}
+.quran-body{background:var(--surface-ivory);border:1px solid var(--card-border);
+ border-radius:var(--radius-card);padding:clamp(18px,4vw,36px);color:var(--charcoal)}
+[data-theme="dark"] .quran-body{background:#38101F;color:var(--ivory);border-color:var(--burgundy-deep)}
+.quran-body .ayah{transition:none}
+.quran-body .ayah-end{display:inline-block;padding:0 .35em;margin-inline:.15em;
+ background:var(--surface-ivory);color:var(--burgundy-primary);
+ border:1px solid var(--gold);border-radius:999px;font-size:.62em;line-height:1.7;vertical-align:middle}
+[data-theme="dark"] .quran-body .ayah-end{background:#261D21;color:var(--burgundy-light)}
+.quran-text{font-family:var(--font-quran)}
+/* Timeline scroll line */
+.timeline{position:relative}
+.timeline-progress{position:absolute;inset-inline-start:15px;top:0;bottom:0;width:3px;border-radius:3px;
+ background:linear-gradient(180deg,var(--gold),var(--burgundy-primary));
+ transform:scaleY(0);transform-origin:50% 0;pointer-events:none}
+/* Error distinct from burgundy brand */
+.error-state{background:#FBEDEC;border:1px solid #B3372F;color:var(--charcoal)}
+[data-theme="dark"] .error-state{background:#3A1714;color:#F6E9EE;border-color:#B3372F}
+.toast{display:flex;align-items:center;gap:8px}
+.toast-error{border-inline-start:4px solid #B3372F}
+/* Map: ivory / warm gray / burgundy (no green/blue) */
+.map-sea-bg{fill:#EFE9E4}
+[data-theme="dark"] .map-sea-bg{fill:#261D21}
+.map-land,.map-land-africa{fill:var(--surface-ivory)}
+[data-theme="dark"] .map-land,[data-theme="dark"] .map-land-africa{fill:#38101F}
+/* Footer: deep burgundy, 4 columns on desktop (grid in styles.css) */
+.site-footer{background:var(--burgundy-deep)}
+/* Reduced-motion audit: kill every animation/transition incl. float, pulse,
+   shimmer, spinner (spinner kept slow for loading affordance), reveal, page */
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+  transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .float-soft,.page-enter,.map-pulse,.skeleton{animation:none!important}
+ .js-motion .reveal{opacity:1;transform:none}
+ main .card:hover,.btn:hover,.quick-path:hover{transform:none}
+ .btn.is-loading::after{animation-duration:1.6s!important;animation-iteration-count:infinite!important}
+}
+
+/* ---------- v16 critical audit fixes (2026-12-17) ---------- */
+/* 1. Dark-mode contrast: gold surfaces ALWAYS dark text (white on #C5A46D
+   was 2.36:1; #261D21 on gold = 6.96:1, on champagne = 11.04:1). */
+.btn-gold{--btn-fg:var(--color-on-gold);color:var(--color-on-gold)}
+[data-theme="dark"] .btn-gold{--btn-fg:#261D21;color:#261D21}
+[data-theme="dark"] .btn-primary{--btn-bg:var(--color-accent);--btn-fg:#261D21;color:#261D21}
+[data-theme="dark"] .btn-primary:hover{--btn-bg:var(--accent-champagne);--btn-fg:#261D21;color:#261D21}
+[data-theme="dark"] .chip.active,[data-theme="dark"] .pagination .active{color:#261D21}
+[data-theme="dark"] .main-nav .nav-link.active{color:#481329}
+[data-theme="dark"] a{color:var(--color-brand-text)}
+[data-theme="dark"] .btn-outline{border-color:var(--burgundy-muted);color:var(--color-brand-text)}
+[data-theme="dark"] .eyebrow,[data-theme="dark"] .text-gold{color:var(--color-accent)}
+[data-theme="dark"] .site-header{background:var(--color-header-bg)}
+/* Light/white logo on dark surfaces via CSS filter — identity files untouched */
+[data-theme="dark"] .brand img,[data-theme="dark"] .drawer-logo{filter:brightness(0) invert(1)}
+.site-footer .footer-logo{filter:brightness(0) invert(1)}
+/* 2. Image fallback: geometric cover behind, broken img hidden by JS */
+.cover{background:linear-gradient(150deg,var(--burgundy-light),var(--surface-rose))}
+[data-theme="dark"] .cover{background:linear-gradient(150deg,#481329,#38101F)}
+img[data-fallback]{object-fit:contain}
+/* 5. Reveal/page transitions 200–300ms, opacity+transform only (text stays
+   in accessibility tree; no visibility/display hiding) */
+.js-motion .reveal{transition:opacity 280ms var(--ease-motion),transform 280ms var(--ease-motion)}
+.page-enter{animation-duration:250ms}
+/* 7. Mobile: login stays visible (compact), register compact, brand icon-only */
+@media(max-width:640px){
+  .header-actions .login-btn{display:inline-flex;padding:.38rem .7rem;font-size:.85rem}
+  .header-actions .register-btn{padding:.38rem .7rem;font-size:.85rem}
+  .brand span{display:none}
+  .header-actions{gap:4px}
+}
+/* 7. Prayer monthly table fits 390px without horizontal push */
+@media(max-width:640px){
+  .prayer-month .table-wrap{overflow-x:visible}
+  .prayer-table{width:100%;table-layout:fixed;font-size:.72rem}
+  .prayer-table th,.prayer-table td{padding:6px 1px;white-space:normal;word-break:break-word}
+}
+@media(max-width:400px){.prayer-table{font-size:.66rem}}
+/* 9. Search inputs */
+input[type="search"]{-webkit-appearance:none;appearance:none}
