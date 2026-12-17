@@ -181,3 +181,77 @@ main .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,48,40
 .hero .btn-ghost,.quran-hero .btn-ghost{color:#FFFDF8;border-color:rgba(231,213,168,.65)}
 .hero .btn-ghost:hover,.quran-hero .btn-ghost:hover{background:rgba(247,243,233,.14);color:#FFFDF8}
 .page-hero .breadcrumb [aria-current="page"]{color:#E7D5A8}
+
+/* ---------- Burgundy (عنابي) gradient direction — Mahmoud 2026-12-17 ----------
+   Primary emerald surfaces become burgundy gradient #4A0C18 → #7A1428 → #9B1B30.
+   Gold #C5A15B + ivory/sand kept; turquoise accents → soft rose.
+   White contrast: 15.5:1 / 10.7:1 / 8.1:1 on the three gradient stops.
+   identity/ logo assets untouched. Legacy token names remapped, not renamed. */
+:root{
+  --burgundy-900:#380812;--burgundy-800:#4A0C18;--burgundy-700:#64101F;
+  --burgundy-600:#7A1428;--burgundy-500:#9B1B30;--burgundy-400:#B84A62;
+  --burgundy-300:#D98A9B;--burgundy-200:#EDB9C3;--burgundy-100:#F6DCE1;--burgundy-50:#FBF0F2;
+  --gradient-brand:linear-gradient(135deg,#4A0C18 0%,#7A1428 55%,#9B1B30 100%);
+  --gradient-brand-soft:linear-gradient(160deg,#7A1428,#4A0C18);
+  --primary-50:#FBF0F2;--primary-100:#F6DCE1;--primary-200:#EDB9C3;
+  --primary-300:#D98A9B;--primary-400:#B84A62;--primary-500:#9B1B30;
+  --primary-600:#7A1428;--primary-700:#64101F;--primary-800:#4A0C18;--primary-900:#380812;
+  --siraj-emerald-50:#FBF0F2;--siraj-emerald-100:#F6E3E7;--siraj-emerald-200:#EDB9C3;
+  --siraj-emerald-300:#D98A9B;--siraj-emerald-400:#B84A62;--siraj-emerald-500:#9B1B30;
+  --siraj-emerald-600:#7A1428;--siraj-emerald-700:#64101F;--siraj-emerald-800:#4A0C18;--siraj-emerald-900:#2E060F;
+  --secondary-sage:#C98A96;--secondary-sage-text:#8A2A3E;
+  --secondary-teal:#B84A62;--secondary-teal-text:#8A1E33;--secondary-turquoise:#D98A9B;
+  --color-brand:#7A1428;--color-brand-hover:#64101F;--color-brand-active:#4A0C18;
+  --color-focus:#9B1B30;
+  --shadow-sm:0 1px 2px rgba(74,12,24,.08);
+  --shadow-md:0 4px 12px rgba(74,12,24,.12);
+  --shadow-lg:0 12px 32px rgba(74,12,24,.16);
+}
+/* Hero / page bands / CTA / Qur'an hero: burgundy gradient, white text */
+.hero{background:var(--gradient-brand)}
+.hero .hero-lead{color:#F9E8EC}.hero .hero-meta{color:#F0D3DA}
+.page-hero::before{background:var(--gradient-brand)}
+.page-hero .hero-lead,.page-hero p{color:#F9E8EC}
+.page-hero .breadcrumb,.page-hero .breadcrumb a{color:#F0D3DA}
+.quran-hero{background:var(--gradient-brand)}
+.quran-hero .hero-lead,.quran-hero p{color:#F9E8EC}
+.cta-band{background:var(--gradient-brand)}
+/* Flat sections: emerald panel → burgundy gradient; turquoise → soft rose */
+.flat-emerald{--flat-bg:linear-gradient(135deg,#4A0C18,#7A1428 55%,#9B1B30)}
+.flat-emerald .section-head p,.flat-emerald>p,.flat-emerald .text-muted{color:#F0D3DA}
+.flat-turq{--flat-bg:#F6E3E7}
+.kids-hero{background:#F6E3E7}
+/* Header nav pills: burgundy gradient, white single-line, gold active */
+.main-nav .nav-link{background:var(--gradient-brand-soft);border-color:#7A1428;color:#FFFDF8;box-shadow:0 2px 8px rgba(74,12,24,.22)}
+.main-nav .nav-link:hover{background:linear-gradient(135deg,#64101F,#9B1B30);border-color:#C5A15B;color:#FFFDF8}
+.main-nav .nav-link.active{background:linear-gradient(135deg,#E7D5A8,#C5A15B);color:#4A0C18;border-color:#C5A15B}
+/* Primary buttons + floating Qur'an button */
+.btn-primary{--btn-bg:var(--gradient-brand);box-shadow:0 6px 18px rgba(122,20,40,.32)}
+.btn-primary:hover{--btn-bg:linear-gradient(135deg,#64101F,#9B1B30)}
+.btn-gold{--btn-fg:#4A0C18}
+.quran-fab{background:var(--gradient-brand);box-shadow:0 10px 28px rgba(74,12,24,.4),0 0 0 5px rgba(197,161,91,.18)}
+.quran-fab:hover{box-shadow:0 16px 34px rgba(74,12,24,.45),0 0 0 7px rgba(197,161,91,.25)}
+/* Covers: burgundy gradients, white calligraphy stays */
+.cover-1{background:repeating-linear-gradient(45deg,rgba(197,161,91,.18) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,rgba(197,161,91,.18) 0 1px,transparent 1px 22px),linear-gradient(150deg,#9B1B30,#4A0C18)}
+.cover-2{background:radial-gradient(circle at 50% 130%,transparent 34%,rgba(197,161,91,.35) 35%,transparent 37%,transparent 48%,rgba(197,161,91,.25) 49%,transparent 51%,transparent 62%,rgba(197,161,91,.18) 63%,transparent 65%),linear-gradient(160deg,#7A1428,#2E060F)}
+.cover-3{background:radial-gradient(rgba(230,213,168,.5) 1.6px,transparent 1.7px) 0 0/26px 26px,radial-gradient(rgba(247,243,233,.28) 1.2px,transparent 1.3px) 13px 13px/26px 26px,linear-gradient(150deg,#B84A62,#64101F)}
+.cover-4{background:repeating-linear-gradient(0deg,rgba(230,213,168,.16) 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,rgba(230,213,168,.12) 0 1px,transparent 1px 24px),linear-gradient(150deg,#7A1428,#380812 65%,#6E5320)}
+.name-cover .calligraphy{text-shadow:0 2px 10px rgba(46,6,15,.55)}
+main .card:hover{box-shadow:0 14px 30px rgba(74,12,24,.16)}
+/* Dark theme: warm burgundy-charcoal surfaces, rose brand, gold accent kept */
+[data-theme="dark"]{
+  --color-bg:#1A0D11;--color-bg-subtle:#2B161D;--color-surface:#241218;--color-surface-2:#2B161D;
+  --color-text:#F7F3E9;--color-text-secondary:#D8BCC3;--color-muted:#D8BCC3;
+  --color-text-on-brand:#FFFDF8;--color-brand:#D98A9B;--color-brand-hover:#EDB9C3;--color-brand-active:#D98A9B;
+  --color-border:#4A2630;--color-border-strong:#6E3A47;--color-focus:#D5B46E;
+  --color-success:#9FD8B4;--color-success-bg:rgba(30,102,84,.35);
+}
+[data-theme="dark"] .main-nav .nav-link{background:linear-gradient(160deg,#9B1B30,#64101F);border-color:#B84A62;color:#FFFDF8}
+[data-theme="dark"] .main-nav .nav-link:hover{background:linear-gradient(135deg,#7A1428,#B84A62);border-color:#D5B46E}
+[data-theme="dark"] .main-nav .nav-link.active{background:linear-gradient(135deg,#E7D5A8,#D5B46E);color:#380812;border-color:#D5B46E}
+[data-theme="dark"] .flat-ivory{--flat-bg:#1A0D11}
+[data-theme="dark"] .flat-sand{--flat-bg:#2B1A1E}
+[data-theme="dark"] .flat-turq{--flat-bg:#2B161D}
+[data-theme="dark"] .flat-emerald{--flat-bg:linear-gradient(135deg,#380812,#64101F 55%,#7A1428)}
+[data-theme="dark"] .kids-hero{background:#2B161D}
+[data-theme="dark"] .hero-scene path:last-child{fill:#1A0D11}
