@@ -2,10 +2,10 @@
 // Never depict Prophet Muhammad ﷺ; no faces or portraits of companions.
 export const SCENE_TYPES=['desert','palms','camel','kaaba','cave','ship','madinah','market','stars','well','tent','mountains','birds','cloth','adhan','garden','road','palace','scroll','dates'];
 export const PALETTES=[
- {sky:'#F6DCE1',sky2:'#F7F3E9',sun:'#E7C46A',far:'#D98A9B',near:'#7A1428',sand:'#E8DDC7',accent:'#C5A15B'},
- {sky:'#F6D9A8',sky2:'#FFF3D6',sun:'#E8A33D',far:'#C99B5F',near:'#8A6A2E',sand:'#F0DFB8',accent:'#7A1428'},
- {sky:'#380812',sky2:'#7A1428',sun:'#F7F3E9',far:'#9B1B30',near:'#2E060F',sand:'#6E3A47',accent:'#E7C46A'},
- {sky:'#F6E3E7',sky2:'#F7F3E9',sun:'#F2C94C',far:'#D98A9B',near:'#7A1428',sand:'#EFE7D7',accent:'#C5A15B'},
+ {sky:'#F6DCE1',sky2:'#F7F3E9',sun:'#E7C46A',far:'#D98A9B',near:'#7A1E38',sand:'#E8DDC7',accent:'#C5A15B'},
+ {sky:'#F6D9A8',sky2:'#FFF3D6',sun:'#E8A33D',far:'#C99B5F',near:'#8A6A2E',sand:'#F0DFB8',accent:'#7A1E38'},
+ {sky:'#380E1A',sky2:'#7A1E38',sun:'#F7F3E9',far:'#93314B',near:'#2A0A14',sand:'#6E3A47',accent:'#E7C46A'},
+ {sky:'#F6E3E7',sky2:'#F7F3E9',sun:'#F2C94C',far:'#D98A9B',near:'#7A1E38',sand:'#EFE7D7',accent:'#C5A15B'},
 ];
 const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function palm(x,y,s,c){return`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 C6 -34 4 -62 -4 -88" stroke="#7A5A33" stroke-width="9" fill="none" stroke-linecap="round"/><g stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"><path d="M-4 -88 C-38 -108 -58 -100 -72 -84"/><path d="M-4 -88 C-24 -116 -48 -118 -62 -108"/><path d="M-4 -88 C16 -114 40 -116 56 -104"/><path d="M-4 -88 C30 -102 52 -92 64 -74"/><path d="M-4 -88 C-2 -118 12 -130 26 -132"/></g><circle cx="-10" cy="-80" r="7" fill="#C5A15B"/><circle cx="4" cy="-76" r="7" fill="#C5A15B"/></g>`}
@@ -43,7 +43,7 @@ export function sceneSVG(type,palette=0,label=''){
  else if(type==='camel'||type==='road')mid=camel(330,330,1.05,'#B98A52')+(type==='road'?camel(560,352,.72,'#9C7443')+`<path d="M60 430 Q300 386 480 414 T760 402" stroke="#B9A888" stroke-width="14" fill="none" stroke-dasharray="4 26" stroke-linecap="round"/>`:'')+palm(668,404,1.05,p.near);
  else if(type==='mountains')mid=`<path d="M-20 400 L190 170 L330 400Z" fill="${p.far}"/><path d="M220 400 L430 110 L640 400Z" fill="${p.near}"/><path d="M500 400 L660 210 L820 400Z" fill="${p.far}"/><path d="M430 110 l-42 58 30-8 18 20 20-24 28 10z" fill="#FFFDF8"/>`;
  else if(type==='birds')mid=birds(p.near)+palm(620,404,1.3,p.near)+camel(250,348,.8,'#B98A52');
- else if(type==='stars')mid=stars()+`<path d="M648 66 a52 52 0 1028 84 a42 42 0 11-28-84z" fill="#F7F3E9"/>`+palm(180,404,1.25,'#380812');
+ else if(type==='stars')mid=stars()+`<path d="M648 66 a52 52 0 1028 84 a42 42 0 11-28-84z" fill="#F7F3E9"/>`+palm(180,404,1.25,'#380E1A');
  else mid=camel(400,338,.95,'#B98A52')+palm(650,404,1.1,p.near); // desert default
  return`<svg viewBox="0 0 800 450" role="img" aria-label="${esc(label||'رسم توضيحي')}" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ks${palette}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky}"/><stop offset="1" stop-color="${p.sky2}"/></linearGradient></defs><rect width="800" height="450" fill="url(#ks${palette})"/>${night?stars():`<circle cx="672" cy="86" r="44" fill="${p.sun}"/><circle cx="672" cy="86" r="62" fill="${p.sun}" opacity=".22"/>`}${type==='stars'||type==='birds'?'':birds(p.near)}<path d="M0 348 Q180 300 380 342 T800 330 V450 H0Z" fill="${p.sand}"/><path d="M0 398 Q240 356 470 392 T800 386 V450 H0Z" fill="${p.far}" opacity=".45"/>${mid}</svg>`;
 }
