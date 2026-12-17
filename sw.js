@@ -1,4 +1,4 @@
-const CACHE='siraj-v10';const AUDIO_CACHE='siraj-audio-v1';
+const CACHE='siraj-v11';const AUDIO_CACHE='siraj-audio-v1';
 const CORE=['./','index.html','manifest.webmanifest','src/main.js','src/design-system/tokens.css','src/design-system/styles.css','src/design-system/app.css','assets/identity/siraj-symbol.svg','assets/identity/siraj-app-icon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x!==AUDIO_CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
