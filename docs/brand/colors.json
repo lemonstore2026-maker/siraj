@@ -1,88 +1,40 @@
 {
-  "name": "SIRAJ color system — enhanced",
-  "version": "0.2.0",
-  "status": "expanded scales adopted 2026-12-15; identity/ originals untouched; legacy values preserved",
-  "legacy": {
-    "emerald": "#124C3D",
-    "deepEmerald": "#0B3028",
-    "antiqueGold": "#C5A15B",
-    "warmIvory": "#F7F3E9",
-    "sand": "#E8DDC7",
-    "charcoal": "#242923",
-    "mutedTurquoise": "#78AFA0"
+  "name": "SIRAJ color system — exact burgundy palette",
+  "version": "1.0.0",
+  "status": "exact palette adopted 2026-12-17 (Mahmoud); identity/ logo files untouched and still contain supplied green pending burgundy-logo decision; no green visible in UI",
+  "palette": {
+    "primary": "#701F3D",
+    "deep": "#481329",
+    "medium": "#913B5C",
+    "muted": "#B9788D",
+    "light": "#E8CBD4",
+    "ivory": "#FAF7F3",
+    "white": "#FFFFFF",
+    "mutedGold": "#C5A46D",
+    "textGray": "#625B5E",
+    "darkCharcoal": "#261D21"
+  },
+  "derivedTints": {
+    "roseTint": "#F6E9EE",
+    "roseSurface": "#EFDCE3",
+    "goldLight": "#E4D2AE",
+    "goldText": "#7A5F2E",
+    "darkSurface": "#38101F",
+    "midBurgundy": "#5C1A33"
   },
   "primary": {
-    "50": "#EEF6F2",
-    "100": "#D7EAE1",
-    "200": "#AFD3C2",
-    "300": "#7FB49E",
-    "400": "#4E8A72",
-    "500": "#2A6E58",
-    "600": "#145747",
-    "700": "#124C3D",
-    "800": "#0E3D31",
-    "900": "#092F27"
-  },
-  "secondary": {
-    "sage": "#6F9B85",
-    "sageText": "#3F6B55",
-    "heritageTeal": "#4F9690",
-    "tealText": "#2F6B66",
-    "turquoise": "#78AFA0"
-  },
-  "neutral": {
-    "warmIvory": "#FAF8F1",
-    "pureWarmWhite": "#FFFDF8",
-    "parchment": "#EFE7D7",
-    "sand": "#E8DDC7",
-    "darkCharcoal": "#252B28",
-    "mutedSlate": "#727B75",
-    "slateText": "#5C665F"
-  },
-  "accent": {
-    "antiqueGold": "#C6A15B",
-    "softChampagne": "#E7D5A8",
-    "goldText": "#7A5A24",
-    "goldDark": "#A9823F"
-  },
-  "semantic": {
-    "success": "#1E6654",
-    "successBg": "#E3F0EA",
-    "warning": "#7A5A24",
-    "warningBg": "#F6ECD4",
-    "error": "#B3372F",
-    "errorBg": "#F9E8E4",
-    "info": "#2F5D7C",
-    "infoBg": "#E4EEF4"
+    "50": "#F6E9EE", "100": "#E8CBD4", "200": "#E8CBD4", "300": "#B9788D",
+    "400": "#913B5C", "500": "#913B5C", "600": "#701F3D", "700": "#5C1A33",
+    "800": "#481329", "900": "#481329"
   },
   "themes": {
-    "light": {
-      "background": "#FAF8F1",
-      "surface": "#FFFDF8",
-      "surface2": "#EFE7D7",
-      "text": "#252B28",
-      "textSecondary": "#5C665F",
-      "brand": "#145747",
-      "accent": "#C6A15B",
-      "accentText": "#7A5A24",
-      "border": "#D9CFB8"
-    },
-    "dark": {
-      "background": "#101B18",
-      "surface": "#192923",
-      "surface2": "#20352D",
-      "text": "#F7F3E9",
-      "textSecondary": "#B6C2BA",
-      "accent": "#78AFA0",
-      "gold": "#D5B46E",
-      "border": "#30463C",
-      "borderStrong": "#4A6558"
-    }
+    "light": {"background": "#FAF7F3", "surface": "#FFFFFF", "surface2": "#EFDCE3", "text": "#261D21", "textSecondary": "#625B5E", "brand": "#701F3D", "accent": "#C5A46D", "accentText": "#7A5F2E", "border": "#E8CBD4"},
+    "dark": {"background": "#261D21", "surface": "#38101F", "surface2": "#38101F", "text": "#FAF7F3", "textSecondary": "#E8CBD4", "accent": "#C5A46D", "gold": "#C5A46D", "border": "#481329", "borderStrong": "#913B5C"}
   },
   "rules": [
-    "Decorative gold #C6A15B never small body text on ivory (2.28:1); use goldText #7A5A24 (5.96:1)",
-    "Sage/Heritage Teal decorative or large only; text variants sageText/tealText",
-    "Muted Slate #727B75 not small text (4.11:1); secondary text #5C665F (5.61:1)"
+    "Muted #B9788D and gold #C5A46D are decorative/large only, never small text on ivory",
+    "Gradient within palette: #481329 -> #701F3D -> #913B5C, white text",
+    "No green anywhere visible; supplied logo files are the sole exception pending Mahmoud's decision"
   ],
-  "contrastReport": "docs/CONTRAST-REPORT.md"
+  "contrastReport": "docs/AUDIT-2026-12-17.md section 3"
 }
