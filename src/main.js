@@ -1,48 +1,52 @@
-import{Home,About,Library,TimelinePage,Stories,Contact,Legal,DesignSystem}from'./pages/public.js';
-import{LessonPage,PathPage,QuizPage}from'./pages/learn.js';
-import{Login,Register,Verify,Recover}from'./pages/auth.js';
-import{Dashboard}from'./pages/dashboard.js';
-import{Admin}from'./pages/admin.js';
-import{Companions,CompanionPage,Ghazawat,GhazwaPage,Saraya,SariyyaPage,Sources,Locations}from'./pages/encyclopedia.js';
-import{QuranIndex,SurahPage}from'./pages/quran.js';
-import{Kids,KidsReader}from'./pages/kids.js';
-import{Prayer}from'./pages/prayer.js';
-import{SURAHS}from'./data/quran.js';
+// SIRAJ shell + hash router. v16 perf: route modules are code-split via
+// dynamic import — first load fetches only the shell + the current route
+// group, not every page/data module (was ~770KB JS / 30 files upfront).
+// Search data (repository + surah index) loads lazily on first search open.
 import{session,logout}from'./services/auth.js';
-import{published,settings,publishedCompanions,ghazawat,saraya,sourcesLib}from'./services/repository.js';
-import{notificationsOf}from'./services/learning.js';
+import{load}from'./services/store.js';
 import{esc,toast,modal,skeleton}from'./components/ui.js';
 import{icon}from'./components/icons.js';
 import{initMotion}from'./components/motion.js';
-import{t,lang,setLang}from'./services/i18n.js';
+import{t,setLang}from'./services/i18n.js';
 import'./services/logger.js';
-const ROUTES={'':[Home,'الرئيسية'],'about':[About,'عن سِراج'],'library':[Library,'المكتبة'],'timeline':[TimelinePage,'الخط الزمني للسيرة'],'stories':[Stories,'القصص'],'kids':[Kids,'حكايات للأطفال'],'prayer':[Prayer,'مواقيت الصلاة'],'quran':[QuranIndex,'القرآن الكريم'],'companions':[Companions,'موسوعة الصحابة والصحابيات'],'ghazawat':[Ghazawat,'موسوعة الغزوات'],'saraya':[Saraya,'السرايا والبعوث'],'sources':[Sources,'مكتبة المصادر'],'locations':[Locations,'أماكن السيرة'],'contact':[Contact,'تواصل معنا'],'privacy':[Legal('privacy'),'سياسة الخصوصية'],'terms':[Legal('terms'),'شروط الاستخدام'],'disclaimer':[Legal('disclaimer'),'إخلاء مسؤولية المحتوى'],'design-system':[DesignSystem,'نظام التصميم'],'login':[Login,'تسجيل الدخول'],'register':[Register,'إنشاء حساب'],'verify':[Verify,'تأكيد البريد'],'recover':[Recover,'استعادة كلمة المرور'],'dashboard':[Dashboard,'مكتبتي'],'admin':[Admin,'إدارة المحتوى']};
-const PARAM_ROUTES=[[/^lesson\/(.+)$/,LessonPage,'حكاية'],[/^story\/(.+)$/,LessonPage,'قصة'],[/^path\/(.+)$/,PathPage,'رحلة قصصية'],[/^quiz\/(.+)$/,QuizPage,'اختبر معلوماتك'],[/^companion\/(.+)$/,CompanionPage,'سيرة صحابي'],[/^ghazwa\/(.+)$/,GhazwaPage,'غزوة'],[/^sariyya\/(.+)$/,SariyyaPage,'سرية'],[/^quran\/(\d+)$/,SurahPage,'سورة من القرآن الكريم'],[/^kids\/(.+)$/,KidsReader,'حكاية مصوّرة للأطفال']];
+// EN toggle hidden until full translation exists (v16): i18n code preserved,
+// but a partial EN/LTR shell over Arabic content confused readers. Force ar.
+setLang('ar');
+const pub=()=>import('./pages/public.js'),learn=()=>import('./pages/learn.js'),
+auth=()=>import('./pages/auth.js'),dash=()=>import('./pages/dashboard.js'),
+admin=()=>import('./pages/admin.js'),enc=()=>import('./pages/encyclopedia.js'),
+quran=()=>import('./pages/quran.js'),kids=()=>import('./pages/kids.js'),
+prayer=()=>import('./pages/prayer.js');
+// [loader, exportName|factory, title]
+const ROUTES={'':[pub,'Home','الرئيسية'],'about':[pub,'About','عن سِراج'],'library':[pub,'Library','المكتبة'],'timeline':[pub,'TimelinePage','الخط الزمني للسيرة'],'stories':[pub,'Stories','القصص'],'kids':[kids,'Kids','حكايات للأطفال'],'prayer':[prayer,'Prayer','مواقيت الصلاة'],'quran':[quran,'QuranIndex','القرآن الكريم'],'companions':[enc,'Companions','موسوعة الصحابة والصحابيات'],'ghazawat':[enc,'Ghazawat','موسوعة الغزوات'],'saraya':[enc,'Saraya','السرايا والبعوث'],'sources':[enc,'Sources','مكتبة المصادر'],'locations':[enc,'Locations','أماكن السيرة'],'contact':[pub,'Contact','تواصل معنا'],'privacy':[pub,m=>m.Legal('privacy'),'سياسة الخصوصية'],'terms':[pub,m=>m.Legal('terms'),'شروط الاستخدام'],'disclaimer':[pub,m=>m.Legal('disclaimer'),'إخلاء مسؤولية المحتوى'],'design-system':[pub,'DesignSystem','نظام التصميم'],'login':[auth,'Login','تسجيل الدخول'],'register':[auth,'Register','إنشاء حساب'],'verify':[auth,'Verify','تأكيد البريد'],'recover':[auth,'Recover','استعادة كلمة المرور'],'dashboard':[dash,'Dashboard','مكتبتي'],'admin':[admin,'Admin','إدارة المحتوى']};
+const PARAM_ROUTES=[[/^lesson\/(.+)$/,learn,'LessonPage','حكاية'],[/^story\/(.+)$/,learn,'LessonPage','قصة'],[/^path\/(.+)$/,learn,'PathPage','رحلة قصصية'],[/^quiz\/(.+)$/,learn,'QuizPage','اختبر معلوماتك'],[/^companion\/(.+)$/,enc,'CompanionPage','سيرة صحابي'],[/^ghazwa\/(.+)$/,enc,'GhazwaPage','غزوة'],[/^sariyya\/(.+)$/,enc,'SariyyaPage','سرية'],[/^quran\/(\d+)$/,quran,'SurahPage','سورة من القرآن الكريم'],[/^kids\/(.+)$/,kids,'KidsReader','حكاية مصوّرة للأطفال']];
 let theme=localStorage.getItem('siraj.theme')||'light';document.documentElement.dataset.theme=theme;
 function parse(){const h=location.hash.replace(/^#\/?/,'');const[path,qs]=h.split('?');return{path:path||'',query:new URLSearchParams(qs||'')}}
 const SECTION_OF={lesson:'library',story:'stories',path:'library',quiz:'library',companion:'companions',ghazwa:'ghazawat',sariyya:'saraya',quran:'quran',kids:'kids'};
-function shell(user,path,content){const section=SECTION_OF[path.split('/')[0]]||path;const nav=[['',t('home')],['quran','القرآن الكريم'],['prayer','مواقيت الصلاة'],['library',t('library')],['companions','الصحابة'],['ghazawat','الغزوات'],['timeline',t('timeline')],['stories',t('stories')],['kids','للأطفال'],['about',t('about')],['contact',t('contact')]];
-const unread=user?notificationsOf(user.id).filter(n=>!n.read).length:0;
+// v16: no duplicate «القرآن الكريم» in desktop nav — gold CTA + FAB remain.
+// Drawer (mobile, no CTA) keeps the Quran link.
+function shell(user,path,content){const section=SECTION_OF[path.split('/')[0]]||path;
+const nav=[['',t('home')],['prayer','مواقيت الصلاة'],['library',t('library')],['companions','الصحابة'],['ghazawat','الغزوات'],['timeline',t('timeline')],['stories',t('stories')],['kids','للأطفال'],['about',t('about')],['contact',t('contact')]];
+const drawerNav=[['',t('home')],['quran','القرآن الكريم'],...nav.slice(1)];
+const unread=user?load('notifications',[]).filter(n=>n.userId===user.id&&!n.read).length:0;
 return`<header class="site-header"><div class="container header-inner">
 <button class="icon-btn nav-toggle" id="drawer-btn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="drawer">${icon('menu')}</button>
-<a class="brand" href="#/"><img src="assets/identity/siraj-symbol.svg" alt=""><span>سِراج<small>SIRAJ</small></span></a>
+<a class="brand" href="#/"><img src="assets/identity/siraj-symbol.svg" alt="" aria-hidden="true"><span>سِراج<small>SIRAJ</small></span></a>
 <nav class="main-nav" aria-label="التنقل الرئيسي">${nav.map(n=>`<a class="nav-link ${section===n[0]?'active':''}" ${section===n[0]?'aria-current="page"':''} href="#/${n[0]}">${n[1]}</a>`).join('')}</nav>
 <div class="header-actions">
 <a class="btn btn-gold btn-sm quran-nav-btn" href="#/quran" aria-label="القرآن الكريم">${icon('book-open',16)} القرآن الكريم</a>
 <button class="icon-btn" id="search-btn" aria-label="${t('search')}">${icon('search')}</button>
 <button class="icon-btn" id="theme-btn" aria-label="الوضع الليلي/النهاري">${icon(theme==='dark'?'sun':'moon')}</button>
-<button class="icon-btn" id="lang-btn" aria-label="Language">${icon('globe')}<span>${lang==='ar'?'EN':'ع'}</span></button>
 ${user?`<a class="icon-btn" href="#/dashboard?tab=notifications" aria-label="${t('notifications')}" ${unread?`data-count="${unread}"`:''}>${icon('bell')}</a>
 <span class="dropdown"><button class="btn btn-outline btn-sm" id="user-btn" aria-haspopup="true" aria-expanded="false">${icon('user',16)} ${esc(user.name.split(' ')[0])}</button>
 <span class="dropdown-menu" id="user-menu"><a href="#/dashboard">${t('dashboard')}</a>${user.role==='admin'?`<a href="#/admin">${t('admin')}</a>`:''}<a href="#/dashboard?tab=profile">حسابي</a><button id="logout-btn">${t('logout')}</button></span></span>`
-:`<a class="btn btn-ghost btn-sm login-btn" href="#/login">${t('login')}</a><a class="btn btn-primary btn-sm" href="#/register">${t('register')}</a>`}
+:`<a class="btn btn-ghost btn-sm login-btn" href="#/login">${t('login')}</a><a class="btn btn-primary btn-sm register-btn" href="#/register">${t('register')}</a>`}
 </div></div></header>
 <div class="scrim" id="scrim"></div><aside class="drawer" id="drawer" aria-label="قائمة جانبية" aria-hidden="true"><button class="icon-btn" id="drawer-close" aria-label="إغلاق القائمة">${icon('x')}</button>
-<img loading="lazy" decoding="async" src="assets/identity/siraj-horizontal.svg" alt="سِراج SIRAJ">
-<nav>${nav.map(n=>`<a class="side-link ${section===n[0]?'active':''}" ${section===n[0]?'aria-current="page"':''} href="#/${n[0]}">${n[1]}</a>`).join('')}
+<img loading="lazy" decoding="async" src="assets/identity/siraj-horizontal.svg" alt="سِراج SIRAJ" class="drawer-logo">
+<nav>${drawerNav.map(n=>`<a class="side-link ${section===n[0]?'active':''}" ${section===n[0]?'aria-current="page"':''} href="#/${n[0]}">${n[1]}</a>`).join('')}
 ${user?`<a class="side-link" href="#/dashboard">${t('dashboard')}</a>${user.role==='admin'?`<a class="side-link" href="#/admin">${t('admin')}</a>`:''}`:`<a class="side-link" href="#/login">${t('login')}</a><a class="side-link" href="#/register">${t('register')}</a>`}
 <a class="side-link" href="#/design-system">${t('design')}</a></nav></aside>
-${lang==='en'?`<div class="announcement" dir="ltr">${t('enNote')}</div>`:''}
 <main id="main" tabindex="-1">${content}</main>
 <a class="quran-fab" id="quran-fab" href="#/quran" aria-label="القرآن الكريم" title="القرآن الكريم — اسحب لتحريك الزر">${icon('book-open',22)}<span>القرآن</span></a>
 <footer class="site-footer"><div class="container footer-grid">
@@ -51,14 +55,23 @@ ${lang==='en'?`<div class="announcement" dir="ltr">${t('enNote')}</div>`:''}
 <nav aria-label="روابط القراءة"><h3>القراءة</h3><a href="#/register">إنشاء حساب</a><a href="#/dashboard">مكتبتي</a><a href="#/design-system">نظام التصميم</a><a href="#/contact">تواصل</a></nav>
 <nav aria-label="روابط قانونية"><h3>قانوني</h3><a href="#/privacy">الخصوصية</a><a href="#/terms">الشروط</a><a href="#/disclaimer">إخلاء المسؤولية</a></nav>
 </div><div class="container footer-bottom">© 2026 سِراج SIRAJ — محتوى موثق بالمصادر، وأغلفة هندسية لا تصوّر النبي ﷺ.</div></footer>`}
-function render(){window.onscroll=null;try{window.__sirajCleanup?.()}catch{}window.__sirajCleanup=null;const{path,query}=parse();const user=session();
-let page=ROUTES[path],params={};
-if(!page)for(const[re,fn,title]of PARAM_ROUTES){const m=path.match(re);if(m){page=[fn,title];params={id:decodeURIComponent(m[1])};break}}
+const moduleCache=new Map();
+function loadRoute(loader){if(!moduleCache.has(loader))moduleCache.set(loader,loader());return moduleCache.get(loader)}
+let renderSeq=0;
+async function render(){const seq=++renderSeq;window.onscroll=null;try{window.__sirajCleanup?.()}catch{}window.__sirajCleanup=null;const{path,query}=parse();const user=session();
+let route=ROUTES[path],params={};
+if(!route)for(const[re,loader,name,title]of PARAM_ROUTES){const m=path.match(re);if(m){route=[loader,name,title];params={id:decodeURIComponent(m[1])};break}}
 const app=document.getElementById('app');
-if(!page){document.title='غير موجود — سِراج';app.innerHTML=shell(user,path,`<section class="section container"><div class="error-state"><h1>404 — الصفحة غير موجودة</h1><p>الرابط الذي طلبته غير متاح.</p><a class="btn btn-primary" href="#/">العودة للرئيسية</a></div></section>`);bindShell(user);return}
-const[fn,title]=page;document.title=title+' — سِراج SIRAJ';
+if(!route){document.title='غير موجود — سِراج';app.innerHTML=shell(user,path,`<section class="section container"><div class="error-state"><h1>404 — الصفحة غير موجودة</h1><p>الرابط الذي طلبته غير متاح.</p><a class="btn btn-primary" href="#/">العودة للرئيسية</a></div></section>`);bindShell(user);return}
+const[loader,name,title]=route;document.title=title+' — سِراج SIRAJ';
 const ctx={user,query,params,rerender:render};
-try{app.innerHTML=shell(user,path,fn(ctx));fn.mount?.(ctx)}catch(err){console.error(err);app.innerHTML=shell(user,path,`<section class="section container"><div class="error-state"><h1>حدث خطأ</h1><p>${esc(err.message)}</p><a class="btn btn-primary" href="#/">الرئيسية</a></div></section>`)}
+try{
+ if(!moduleCache.has(loader)){app.innerHTML=shell(user,path,`<section class="section container">${skeleton()}</section>`);bindShell(user)}
+ const mod=await loadRoute(loader);
+ if(seq!==renderSeq)return; // a newer navigation won
+ const fn=typeof name==='function'?name(mod):mod[name];
+ app.innerHTML=shell(user,path,fn(ctx));fn.mount?.(ctx);
+}catch(err){if(seq!==renderSeq)return;console.error(err);app.innerHTML=shell(user,path,`<section class="section container"><div class="error-state"><h1>حدث خطأ</h1><p>${esc(err.message)}</p><a class="btn btn-primary" href="#/">الرئيسية</a></div></section>`)}
 bindShell(user);initMotion(path);window.scrollTo(0,0);document.getElementById('main')?.focus({preventScroll:true})}
 
 function initQuranFab(){const fab=document.getElementById('quran-fab');if(!fab)return;
@@ -68,6 +81,12 @@ fab.addEventListener('pointerdown',e=>{start={x:e.clientX,y:e.clientY,left:fab.o
 fab.addEventListener('pointermove',e=>{if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)+Math.abs(dy)>6){moved=true;fab.classList.add('dragging');fab.style.insetInlineEnd='auto';fab.style.bottom='auto';fab.style.left=Math.max(4,Math.min(innerWidth-72,start.left+dx))+'px';fab.style.top=Math.max(4,Math.min(innerHeight-72,start.top+dy))+'px'}});
 fab.addEventListener('pointerup',()=>{if(moved){localStorage.setItem('siraj.quranFab',JSON.stringify({x:fab.offsetLeft,y:fab.offsetTop}))}start=null;fab.classList.remove('dragging')});
 fab.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}})}
+// v16: broken/empty images never show as broken boxes — geometric symbol
+// fallback once, then hide the <img> (cover pattern remains behind it).
+document.addEventListener('error',e=>{const img=e.target;
+if(!img||img.tagName!=='IMG')return;
+if(img.dataset.fallback){img.style.display='none';return}
+img.dataset.fallback='1';img.src='assets/identity/siraj-symbol.svg'},true);
 function bindShell(user){initQuranFab();const drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim');
 const drawerBtn=document.getElementById('drawer-btn');
 const toggle=open=>{drawer.classList.toggle('open',open);scrim.classList.toggle('open',open);drawer.setAttribute('aria-hidden',String(!open));drawerBtn.setAttribute('aria-expanded',String(open));if(open)document.getElementById('drawer-close').focus();else drawerBtn.focus()};
@@ -76,8 +95,11 @@ document.getElementById('drawer-close').onclick=()=>toggle(false);
 scrim.onclick=()=>toggle(false);
 drawer.querySelectorAll('a').forEach(a=>a.onclick=()=>toggle(false));
 document.getElementById('theme-btn').onclick=()=>{theme=theme==='dark'?'light':'dark';localStorage.setItem('siraj.theme',theme);document.documentElement.dataset.theme=theme;render()};
-document.getElementById('lang-btn').onclick=()=>{setLang(lang==='ar'?'en':'ar');render()};
-document.getElementById('search-btn').onclick=()=>{const r=modal('بحث في سِراج',`<form id="global-search" class="form"><div class="field"><label class="label">ابحث في الحكايات والقصص والصحابة والغزوات والمصادر</label><input class="input" name="q" id="gs-q" placeholder="مثال: الهجرة، بدر، خديجة…"></div><div id="gs-results"></div><button class="btn btn-primary">بحث في المكتبة</button></form>`);
+document.getElementById('search-btn').onclick=async()=>{
+ // Lazy-load search data only when search is first opened (v16 perf).
+ const[repo,ency,qdata]=await Promise.all([import('./services/repository.js'),import('./services/repository-ency.js'),import('./data/quran.js')]);
+ const{published}=repo;const{publishedCompanions,ghazawat,saraya,sourcesLib}=ency;const{SURAHS}=qdata;
+ const r=modal('بحث في سِراج',`<form id="global-search" class="form"><div class="field"><label class="label" for="gs-q">ابحث في الحكايات والقصص والصحابة والغزوات والمصادر</label><input type="search" class="input" name="q" id="gs-q" placeholder="مثال: الهجرة، بدر، خديجة…"></div><div id="gs-results"></div><button class="btn btn-primary">بحث في المكتبة</button></form>`);
 const input=r.querySelector('#gs-q');input.focus();
 input.addEventListener('input',()=>{const q=input.value.trim();const res=q?[...published().filter(i=>(i.title+i.description).includes(q)).map(i=>({title:i.title,href:'#/'+(i.type==='story'?'story':'lesson')+'/'+i.id})),
 ...publishedCompanions().filter(c=>(c.name+(c.kunya||'')).includes(q)).map(c=>({title:c.name+' رضي الله '+(c.gender==='female'?'عنها':'عنه'),href:'#/companion/'+c.id})),
@@ -86,12 +108,12 @@ input.addEventListener('input',()=>{const q=input.value.trim();const res=q?[...p
 ...SURAHS.filter(s=>s.name.includes(q)||('سورة '+s.name).includes(q)).map(s=>({title:'سورة '+s.name,href:'#/quran/'+s.n})),
 ...sourcesLib().filter(x=>(x.title+x.author).includes(q)).map(x=>({title:x.title,href:'#/sources?s='+x.id}))].slice(0,8):[];
 r.querySelector('#gs-results').innerHTML=res.map(i=>`<p><a href="${i.href}">${esc(i.title)}</a></p>`).join('')||(q?'<p class="text-muted">لا نتائج فورية.</p>':'');
-r.querySelectorAll('#gs-results a').forEach(a=>a.onclick=()=>document.getElementById('modal-root').innerHTML='')});
-r.querySelector('#global-search').addEventListener('submit',e=>{e.preventDefault();document.getElementById('modal-root').innerHTML='';location.hash='#/library?q='+encodeURIComponent(input.value.trim())})};
+r.querySelectorAll('#gs-results a').forEach(a=>a.onclick=()=>r.closeModal())});
+r.querySelector('#global-search').addEventListener('submit',e=>{e.preventDefault();r.closeModal();location.hash='#/library?q='+encodeURIComponent(input.value.trim())})};
 const ub=document.getElementById('user-btn');if(ub){ub.onclick=e=>{e.stopPropagation();const open=ub.parentElement.classList.toggle('open');ub.setAttribute('aria-expanded',String(open))};document.onclick=e=>{if(ub.isConnected&&!ub.parentElement.contains(e.target)){ub.parentElement.classList.remove('open');ub.setAttribute('aria-expanded','false')}}}
 document.onkeydown=e=>{if(e.key==='Escape'){if(drawer.classList.contains('open'))toggle(false);if(ub){ub.parentElement.classList.remove('open');ub.setAttribute('aria-expanded','false')}}};
 const skip=document.querySelector('.skip-link');if(skip&&!skip.dataset.bound){skip.dataset.bound='1';skip.addEventListener('click',e=>{e.preventDefault();document.getElementById('main')?.focus()})}
 document.getElementById('logout-btn')?.addEventListener('click',()=>{logout();toast('تم تسجيل الخروج');location.hash='#/';render()})}
 window.addEventListener('hashchange',render);
 render();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')){let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing||sessionStorage.getItem('siraj-sw-v15'))return;refreshing=true;sessionStorage.setItem('siraj-sw-v15','1');location.reload()});navigator.serviceWorker.register('sw.js?v=15',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing||sessionStorage.getItem('siraj-sw-v16'))return;refreshing=true;sessionStorage.setItem('siraj-sw-v16','1');location.reload()});navigator.serviceWorker.register('sw.js?v=16',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
