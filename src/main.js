@@ -89,4 +89,4 @@ const ub=document.getElementById('user-btn');if(ub)ub.onclick=()=>ub.parentEleme
 document.getElementById('logout-btn')?.addEventListener('click',()=>{logout();toast('تم تسجيل الخروج');location.hash='#/';render()})}
 window.addEventListener('hashchange',render);
 render();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing||sessionStorage.getItem('siraj-sw-v12'))return;refreshing=true;sessionStorage.setItem('siraj-sw-v12','1');location.reload()});navigator.serviceWorker.register('sw.js?v=12',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
