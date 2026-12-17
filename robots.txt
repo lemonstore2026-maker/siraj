@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: /sitemap.xml
+Sitemap: https://lemonstore2026-maker.github.io/siraj/sitemap.xml
