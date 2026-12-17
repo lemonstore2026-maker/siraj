@@ -35,7 +35,7 @@ function animateCounter(el) {
   const target = Number(el.dataset.count);
   if (!Number.isFinite(target)) return;
   if (reducedMotion()) { el.textContent = String(target); return; }
-  const start = performance.now(), dur = 1100;
+  const start = performance.now(), dur = 600; // --motion-slow
   const tick = now => {
     const p = Math.min(1, (now - start) / dur);
     el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
@@ -55,14 +55,19 @@ export function initMotion(path = '') {
   }
   const items = [...root.querySelectorAll(`main ${REVEAL_SELECTOR}`)]
     .filter(el => !el.classList.contains('reveal'));
-  // stagger siblings inside each grid
+  // Elements already in the viewport show immediately (no empty areas, no
+  // hidden headings for screen readers — reveal is opacity/transform only,
+  // never visibility/display). Only below-fold items stagger (50ms, max 5).
+  const vh = typeof innerHeight !== 'undefined' ? innerHeight : 800;
   const seen = new Map();
   for (const el of items) {
+    el.classList.add('reveal');
+    const rect = el.getBoundingClientRect?.();
+    if (!rect || rect.top < vh) { el.classList.add('in'); continue; }
     const parent = el.parentElement;
     const i = seen.get(parent) || 0;
     seen.set(parent, i + 1);
-    el.style.transitionDelay = `${Math.min(i, 7) * 70}ms`;
-    el.classList.add('reveal');
+    el.style.transitionDelay = `${Math.min(i, 4) * 50}ms`;
   }
   const counters = [...root.querySelectorAll('[data-count]')];
   if (reducedMotion() || typeof IntersectionObserver === 'undefined') {
@@ -76,11 +81,11 @@ export function initMotion(path = '') {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
       e.target.classList.add('in');
-      setTimeout(() => { e.target.style.transitionDelay = ''; }, 900);
+      setTimeout(() => { e.target.style.transitionDelay = ''; }, 350);
       if (e.target.dataset.count !== undefined) animateCounter(e.target);
       observer.unobserve(e.target);
     }
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px 40px 0px' });
   items.forEach(el => observer.observe(el));
   counters.forEach(el => { if (!el.classList.contains('reveal')) observer.observe(el); });
 }
