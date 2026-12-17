@@ -6,7 +6,7 @@ test('no fake href="#" links',()=>{assert.ok(!/href="#"/.test(src));assert.ok(!/
 test('all routes registered',()=>{const main=readFileSync(root+'src/main.js','utf8');for(const r of['about','library','timeline','stories','contact','privacy','terms','disclaimer','design-system','login','register','verify','recover','dashboard','admin'])assert.ok(main.includes("'"+r+"'"),r)});
 test('identity copies byte-identical',()=>{const h=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 for(const f of['siraj-symbol.svg','siraj-horizontal.svg','siraj-symbol-monochrome.svg','siraj-app-icon.svg','colors.json','typography.json','design-tokens.css'])assert.equal(h(root+'identity/'+f),h(root+'assets/identity/'+f),f);
-const tk=readFileSync(root+'src/design-system/tokens.css','utf8');assert.ok(tk.includes('--siraj-emerald-600: #124C3D')&&tk.includes('--primary-600: #145747'),'legacy tokens preserved in enhanced tokens')});
+const tk=readFileSync(root+'src/design-system/tokens.css','utf8');assert.ok(tk.includes('--burgundy-primary: #701F3D')&&tk.includes('--primary-600: #701F3D'),'legacy tokens preserved in enhanced tokens')});
 test('schema has RLS and core tables',()=>{const sql=readFileSync(root+'supabase/schema.sql','utf8').toLowerCase();
 for(const t of['profiles','parent_children','content_items','quizzes','quiz_questions','lesson_progress','points_ledger','certificates','classes','assignments','notifications','audit_logs','platform_settings'])assert.ok(sql.includes(t),t);
 assert.ok(sql.includes('enable row level security'),'RLS enabled');assert.ok((sql.match(/create table/g)||[]).length>=30,'tables');

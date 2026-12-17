@@ -11,7 +11,7 @@ test('motion module: reveal, counters, page-hero band, reduced-motion guard',()=
 test('flat backgrounds + hero scene + counters wired on homepage',()=>{
  const pub=read('src/pages/public.js');
  assert.match(pub,/hero-scene/);assert.equal((pub.match(/data-count=/g)||[]).length,4);
- for(const c of['flat-ivory','flat-sand','flat-turq','flat-emerald'])assert.ok(pub.includes(c),c);
+ for(const c of['flat-ivory','flat-sand','flat-rose','flat-burgundy'])assert.ok(pub.includes(c),c);
  const css=read('src/design-system/app.css');
- for(const c of['.flat-emerald','.page-hero','.hero-scene','.js-motion .reveal','prefers-reduced-motion','.main-nav .nav-link{background:#7A1E38'])
+ for(const c of['.flat-burgundy','.page-hero','.hero-scene','.js-motion .reveal','prefers-reduced-motion','.main-nav .nav-link{background:var(--gradient-brand-soft)'])
   assert.ok(css.includes(c),c)}); // header pills preserved
