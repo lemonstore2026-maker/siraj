@@ -107,3 +107,77 @@
 [data-theme="dark"] .main-nav .nav-link:hover{background:#0B3028;border-color:#D5B46E}
 [data-theme="dark"] .main-nav .nav-link.active{background:linear-gradient(135deg,#E7D5A8,#D5B46E);color:#101B18;border-color:#D5B46E}
 @media(max-width:900px){.main-nav{display:none}}
+
+/* ---------- Flat backgrounds + motion polish (MADAR-style, SIRAJ identity) ---------- */
+body{overflow-x:clip}
+:root{--flat-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23C5A15B' stroke-width='1'%3E%3Cpath d='M28 4 52 28 28 52 4 28Z'/%3E%3Ccircle cx='28' cy='28' r='7'/%3E%3Cpath d='M0 14h14M42 14h14M0 42h14M42 42h14'/%3E%3C/g%3E%3C/svg%3E")}
+/* Hero: flat deep-emerald scene, white text, layered dunes/arches/crescent */
+.hero{background:#0B3028;color:#FFFDF8;padding-bottom:clamp(7rem,14vw,10rem)}
+.hero::before{content:"";position:absolute;inset:0;background-image:var(--flat-pattern);opacity:.08;pointer-events:none}
+.hero .hero-grid{position:relative;z-index:2}
+.hero h1{color:#FFFDF8}
+.hero .hero-lead{color:#EAF3EE}
+.hero .eyebrow{color:#E7D5A8}
+.hero .hero-meta{color:#D5E7E0}
+.hero .hero-meta b{color:#E7D5A8;font-size:1.15em}
+.hero-scene{position:absolute;inset-inline:0;bottom:-1px;height:clamp(110px,16vw,190px);pointer-events:none;z-index:1}
+.hero-scene svg{display:block;width:100%;height:100%}
+@keyframes floatSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.float-soft{animation:floatSoft 6s ease-in-out infinite}
+/* Alternating flat homepage sections (full-bleed behind the container) */
+.flat{position:relative;isolation:isolate}
+.flat::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:var(--flat-bg,#FAF8F1);z-index:-2}
+.flat::after{content:"";position:absolute;inset:0 calc(50% - 50vw);background-image:var(--flat-pattern);opacity:.05;z-index:-1;pointer-events:none}
+.flat-ivory{--flat-bg:#FAF8F1}
+.flat-sand{--flat-bg:#EFE7D7}
+.flat-turq{--flat-bg:#E3F0EA}
+.flat-emerald{--flat-bg:#0E3D31;color:#F7F3E9}
+.flat-emerald::after{opacity:.09}
+.flat-emerald h2,.flat-emerald h3{color:#FFFDF8}
+.flat-emerald .section-head p,.flat-emerald>p,.flat-emerald .text-muted{color:#D5E7E0}
+.flat-emerald .eyebrow{color:#E7D5A8}
+.flat-emerald .card{color:var(--color-text)}
+.flat-emerald .card h3{color:var(--color-text)}
+.flat-emerald .card .text-muted{color:var(--color-muted)}
+[data-theme="dark"] .flat-ivory{--flat-bg:#101B18}
+[data-theme="dark"] .flat-sand{--flat-bg:#1B2A24}
+[data-theme="dark"] .flat-turq{--flat-bg:#16281F}
+[data-theme="dark"] .flat-emerald{--flat-bg:#0B3028}
+[data-theme="dark"] .hero-scene path:last-child{fill:#101B18}
+/* Page-hero band: flat emerald, arched bottom edge, white text */
+.page-hero{position:relative;isolation:isolate;padding:clamp(1.4rem,4vw,2.4rem) 0 clamp(2rem,5vw,3rem);margin-bottom:clamp(1.6rem,4vw,2.6rem);color:#FFFDF8}
+.page-hero::before{content:"";position:absolute;top:calc(-1 * clamp(2.5rem,7vw,4.5rem));bottom:0;inset-inline:calc(50% - 50vw);background:#124C3D;z-index:-2;border-bottom-left-radius:50% 26px;border-bottom-right-radius:50% 26px}
+.page-hero::after{content:"";position:absolute;top:calc(-1 * clamp(2.5rem,7vw,4.5rem));bottom:0;inset-inline:calc(50% - 50vw);background-image:var(--flat-pattern);opacity:.09;z-index:-1;pointer-events:none;border-bottom-left-radius:50% 26px;border-bottom-right-radius:50% 26px}
+.page-hero h1{color:#FFFDF8;margin-block:.25em}
+.page-hero .hero-lead,.page-hero p{color:#EAF3EE}
+.page-hero .breadcrumb,.page-hero .breadcrumb a{color:#D5E7E0}
+.page-hero .breadcrumb a:hover{color:#E7D5A8}
+/* Qur'an + kids heroes go flat too */
+.quran-hero{background:#124C3D;color:#FFFDF8;border-color:#C5A15B;position:relative;overflow:hidden}
+.quran-hero h1{color:#FFFDF8}
+.quran-hero .hero-lead,.quran-hero p{color:#EAF3EE}
+.quran-hero .eyebrow{color:#E7D5A8}
+.quran-hero .card,.quran-hero .btn-outline{color:var(--color-text)}
+.kids-hero{background:#E3F0EA;border-color:#C5A15B}
+[data-theme="dark"] .kids-hero{background:#16281F}
+/* Scroll reveal + hover lift + page transition */
+.js-motion .reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s cubic-bezier(.22,.8,.3,1)}
+.js-motion .reveal.in{opacity:1;transform:none}
+.card,.btn,.chip,.surah-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background-color .25s ease}
+main .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,48,40,.14)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+@keyframes pageEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.page-enter{animation:pageEnter .45s ease both}
+.cta-band{background:#0E3D31}
+.cta-band::before{content:"";position:absolute;inset:0;background-image:var(--flat-pattern);opacity:.09;pointer-events:none}
+@media(max-width:760px){.hero{padding-bottom:6.5rem}.page-hero::before,.page-hero::after{border-bottom-left-radius:50% 16px;border-bottom-right-radius:50% 16px}}
+@media(prefers-reduced-motion:reduce){
+  .float-soft,.page-enter{animation:none}
+  .js-motion .reveal{opacity:1;transform:none;transition:none}
+  .card,.btn,.chip,.surah-card{transition:none}
+  main .card:hover,.btn:hover{transform:none}
+}
+.hero .btn-ghost,.quran-hero .btn-ghost{color:#FFFDF8;border-color:rgba(231,213,168,.65)}
+.hero .btn-ghost:hover,.quran-hero .btn-ghost:hover{background:rgba(247,243,233,.14);color:#FFFDF8}
+.page-hero .breadcrumb [aria-current="page"]{color:#E7D5A8}
