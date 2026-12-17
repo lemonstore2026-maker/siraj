@@ -17,7 +17,7 @@ test('kids scenes: svg renders, no depiction language',()=>{
  assert.doesNotMatch(data,/قال النبي ﷺ ل|وجه النبي|صورة النبي/)});
 test('kids routes + entry points wired',()=>{
  const main=fs.readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
- assert.match(main,/'kids':\[Kids/);assert.match(main,/kids\\\//);assert.match(main,/\['kids','للأطفال'\]/);
+ assert.match(main,/'kids':\[kids,'Kids'/);assert.match(main,/kids\\\//);assert.match(main,/\['kids','للأطفال'\]/);
  const pub=fs.readFileSync(new URL('../src/pages/public.js',import.meta.url),'utf8');
  assert.match(pub,/#\/kids/);assert.match(pub,/حكايات للأطفال مصوّرة ومسموعة/);
  const page=fs.readFileSync(new URL('../src/pages/kids.js',import.meta.url),'utf8');

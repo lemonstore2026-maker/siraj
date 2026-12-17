@@ -25,11 +25,11 @@ test('next prayer rolls to tomorrow fajr after isha',()=>{
  assert.equal(n.key,'fajr');assert.equal(n.at.getDate(),18)});
 test('prayer section wired: route, nav pill, homepage card, no external API',()=>{
  const main=read('src/main.js');
- assert.match(main,/'prayer':\[Prayer,'مواقيت الصلاة'\]/);
+ assert.match(main,/'prayer':\[prayer,'Prayer','مواقيت الصلاة'\]/);
  assert.match(main,/\['prayer','مواقيت الصلاة'\]/);
  const pub=read('src/pages/public.js');assert.match(pub,/prayer-home-card/);assert.match(pub,/#\/prayer/);
  const page=read('src/pages/prayer.js');
  for(const x of['countdown','qibla-dial','prayer-table','geolocation','Notification','AudioContext','islamic'])
   assert.ok(page.includes(x),x);
  assert.ok(!/fetch\(|https?:\/\//.test(read('src/services/prayer.js')));
- assert.match(read('sw.js'),/siraj-v14/)});
+ assert.match(read('sw.js'),/siraj-v16/)});

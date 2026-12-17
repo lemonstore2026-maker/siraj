@@ -14,13 +14,13 @@ test('audit: contrast AA for text pairs',()=>{
  const cr=(a,b)=>{const[x,y]=[lum(a),lum(b)];return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
  for(const[a,b]of[['#FFFFFF','#701F3D'],['#FFFFFF','#481329'],['#FFFFFF','#913B5C'],['#261D21','#FAF7F3'],['#625B5E','#FAF7F3'],['#701F3D','#FAF7F3'],['#913B5C','#FAF7F3'],['#7A5F2E','#FAF7F3'],['#481329','#E8CBD4'],['#FAF7F3','#261D21'],['#E8CBD4','#38101F']])
   assert.ok(cr(a,b)>=4.5,`${a} on ${b} = ${cr(a,b).toFixed(2)}`)});
-test('audit: skip-link, nav active/aria, drawer, geolocation, cache v14',()=>{
+test('audit: skip-link, nav active/aria, drawer, geolocation, cache v15',()=>{
  const main=read('src/main.js');
  assert.match(main,/skip-link/);assert.match(main,/preventDefault\(\)/);
  assert.match(main,/SECTION_OF/);assert.match(main,/aria-current="page"/);
  assert.match(main,/aria-expanded/);assert.match(main,/Escape/);
  assert.match(read('vercel.json'),/geolocation=\(self\)/);
- assert.match(read('sw.js'),/siraj-v14/);assert.match(read('index.html'),/\?v=14/);
+ assert.match(read('sw.js'),/siraj-v16/);assert.match(read('index.html'),/\?v=16/);
  assert.match(read('index.html'),/theme-color" content="#701F3D"/);
  const css=read('src/design-system/app.css');
  assert.match(css,/@media\(max-width:640px\)/);assert.match(css,/\.quran-nav-btn.*display:none/s);

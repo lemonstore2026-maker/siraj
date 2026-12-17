@@ -26,7 +26,7 @@ test('reciters: Mahmoud set, verified URL patterns, no Alafasy',()=>{
 });
 test('quran route, nav button, floating button, CSP',()=>{
   const main=readFileSync(root+'src/main.js','utf8');
-  assert.ok(main.includes("'quran':[QuranIndex,'القرآن الكريم']"),'route');
+  assert.ok(main.includes("'quran':[quran,'QuranIndex','القرآن الكريم']"),'route');
   assert.ok(main.includes('quran-nav-btn')&&main.includes('القرآن الكريم'),'header button');
   assert.ok(main.includes('quran-fab'),'mobile floating button');
   const v=readFileSync(root+'vercel.json','utf8');
