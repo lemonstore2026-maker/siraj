@@ -20,25 +20,26 @@ const ROUTES={'':[Home,'الرئيسية'],'about':[About,'عن سِراج'],'li
 const PARAM_ROUTES=[[/^lesson\/(.+)$/,LessonPage,'حكاية'],[/^story\/(.+)$/,LessonPage,'قصة'],[/^path\/(.+)$/,PathPage,'رحلة قصصية'],[/^quiz\/(.+)$/,QuizPage,'اختبر معلوماتك'],[/^companion\/(.+)$/,CompanionPage,'سيرة صحابي'],[/^ghazwa\/(.+)$/,GhazwaPage,'غزوة'],[/^sariyya\/(.+)$/,SariyyaPage,'سرية'],[/^quran\/(\d+)$/,SurahPage,'سورة من القرآن الكريم'],[/^kids\/(.+)$/,KidsReader,'حكاية مصوّرة للأطفال']];
 let theme=localStorage.getItem('siraj.theme')||'light';document.documentElement.dataset.theme=theme;
 function parse(){const h=location.hash.replace(/^#\/?/,'');const[path,qs]=h.split('?');return{path:path||'',query:new URLSearchParams(qs||'')}}
-function shell(user,path,content){const nav=[['',t('home')],['quran','القرآن الكريم'],['prayer','مواقيت الصلاة'],['library',t('library')],['companions','الصحابة'],['ghazawat','الغزوات'],['timeline',t('timeline')],['stories',t('stories')],['kids','للأطفال'],['about',t('about')],['contact',t('contact')]];
+const SECTION_OF={lesson:'library',story:'stories',path:'library',quiz:'library',companion:'companions',ghazwa:'ghazawat',sariyya:'saraya',quran:'quran',kids:'kids'};
+function shell(user,path,content){const section=SECTION_OF[path.split('/')[0]]||path;const nav=[['',t('home')],['quran','القرآن الكريم'],['prayer','مواقيت الصلاة'],['library',t('library')],['companions','الصحابة'],['ghazawat','الغزوات'],['timeline',t('timeline')],['stories',t('stories')],['kids','للأطفال'],['about',t('about')],['contact',t('contact')]];
 const unread=user?notificationsOf(user.id).filter(n=>!n.read).length:0;
 return`<header class="site-header"><div class="container header-inner">
-<button class="icon-btn nav-toggle" id="drawer-btn" aria-label="فتح القائمة">${icon('menu')}</button>
+<button class="icon-btn nav-toggle" id="drawer-btn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="drawer">${icon('menu')}</button>
 <a class="brand" href="#/"><img src="assets/identity/siraj-symbol.svg" alt=""><span>سِراج<small>SIRAJ</small></span></a>
-<nav class="main-nav" aria-label="التنقل الرئيسي">${nav.map(n=>`<a class="nav-link ${path===n[0]?'active':''}" href="#/${n[0]}">${n[1]}</a>`).join('')}</nav>
+<nav class="main-nav" aria-label="التنقل الرئيسي">${nav.map(n=>`<a class="nav-link ${section===n[0]?'active':''}" ${section===n[0]?'aria-current="page"':''} href="#/${n[0]}">${n[1]}</a>`).join('')}</nav>
 <div class="header-actions">
 <a class="btn btn-gold btn-sm quran-nav-btn" href="#/quran" aria-label="القرآن الكريم">${icon('book-open',16)} القرآن الكريم</a>
 <button class="icon-btn" id="search-btn" aria-label="${t('search')}">${icon('search')}</button>
 <button class="icon-btn" id="theme-btn" aria-label="الوضع الليلي/النهاري">${icon(theme==='dark'?'sun':'moon')}</button>
 <button class="icon-btn" id="lang-btn" aria-label="Language">${icon('globe')}<span>${lang==='ar'?'EN':'ع'}</span></button>
 ${user?`<a class="icon-btn" href="#/dashboard?tab=notifications" aria-label="${t('notifications')}" ${unread?`data-count="${unread}"`:''}>${icon('bell')}</a>
-<span class="dropdown"><button class="btn btn-outline btn-sm" id="user-btn" aria-haspopup="true">${icon('user',16)} ${esc(user.name.split(' ')[0])}</button>
+<span class="dropdown"><button class="btn btn-outline btn-sm" id="user-btn" aria-haspopup="true" aria-expanded="false">${icon('user',16)} ${esc(user.name.split(' ')[0])}</button>
 <span class="dropdown-menu" id="user-menu"><a href="#/dashboard">${t('dashboard')}</a>${user.role==='admin'?`<a href="#/admin">${t('admin')}</a>`:''}<a href="#/dashboard?tab=profile">حسابي</a><button id="logout-btn">${t('logout')}</button></span></span>`
-:`<a class="btn btn-ghost btn-sm" href="#/login">${t('login')}</a><a class="btn btn-primary btn-sm" href="#/register">${t('register')}</a>`}
+:`<a class="btn btn-ghost btn-sm login-btn" href="#/login">${t('login')}</a><a class="btn btn-primary btn-sm" href="#/register">${t('register')}</a>`}
 </div></div></header>
-<div class="scrim" id="scrim"></div><aside class="drawer" id="drawer" aria-label="قائمة جانبية"><button class="icon-btn" id="drawer-close" aria-label="إغلاق القائمة">${icon('x')}</button>
+<div class="scrim" id="scrim"></div><aside class="drawer" id="drawer" aria-label="قائمة جانبية" aria-hidden="true"><button class="icon-btn" id="drawer-close" aria-label="إغلاق القائمة">${icon('x')}</button>
 <img src="assets/identity/siraj-horizontal.svg" alt="سِراج SIRAJ">
-<nav>${nav.map(n=>`<a class="side-link ${path===n[0]?'active':''}" href="#/${n[0]}">${n[1]}</a>`).join('')}
+<nav>${nav.map(n=>`<a class="side-link ${section===n[0]?'active':''}" ${section===n[0]?'aria-current="page"':''} href="#/${n[0]}">${n[1]}</a>`).join('')}
 ${user?`<a class="side-link" href="#/dashboard">${t('dashboard')}</a>${user.role==='admin'?`<a class="side-link" href="#/admin">${t('admin')}</a>`:''}`:`<a class="side-link" href="#/login">${t('login')}</a><a class="side-link" href="#/register">${t('register')}</a>`}
 <a class="side-link" href="#/design-system">${t('design')}</a></nav></aside>
 ${lang==='en'?`<div class="announcement" dir="ltr">${t('enNote')}</div>`:''}
@@ -68,7 +69,8 @@ fab.addEventListener('pointermove',e=>{if(!start)return;const dx=e.clientX-start
 fab.addEventListener('pointerup',()=>{if(moved){localStorage.setItem('siraj.quranFab',JSON.stringify({x:fab.offsetLeft,y:fab.offsetTop}))}start=null;fab.classList.remove('dragging')});
 fab.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}})}
 function bindShell(user){initQuranFab();const drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim');
-const toggle=open=>{drawer.classList.toggle('open',open);scrim.classList.toggle('open',open)};
+const drawerBtn=document.getElementById('drawer-btn');
+const toggle=open=>{drawer.classList.toggle('open',open);scrim.classList.toggle('open',open);drawer.setAttribute('aria-hidden',String(!open));drawerBtn.setAttribute('aria-expanded',String(open));if(open)document.getElementById('drawer-close').focus();else drawerBtn.focus()};
 document.getElementById('drawer-btn').onclick=()=>toggle(true);
 document.getElementById('drawer-close').onclick=()=>toggle(false);
 scrim.onclick=()=>toggle(false);
@@ -86,8 +88,10 @@ input.addEventListener('input',()=>{const q=input.value.trim();const res=q?[...p
 r.querySelector('#gs-results').innerHTML=res.map(i=>`<p><a href="${i.href}">${esc(i.title)}</a></p>`).join('')||(q?'<p class="text-muted">لا نتائج فورية.</p>':'');
 r.querySelectorAll('#gs-results a').forEach(a=>a.onclick=()=>document.getElementById('modal-root').innerHTML='')});
 r.querySelector('#global-search').addEventListener('submit',e=>{e.preventDefault();document.getElementById('modal-root').innerHTML='';location.hash='#/library?q='+encodeURIComponent(input.value.trim())})};
-const ub=document.getElementById('user-btn');if(ub)ub.onclick=()=>ub.parentElement.classList.toggle('open');
+const ub=document.getElementById('user-btn');if(ub){ub.onclick=e=>{e.stopPropagation();const open=ub.parentElement.classList.toggle('open');ub.setAttribute('aria-expanded',String(open))};document.onclick=e=>{if(ub.isConnected&&!ub.parentElement.contains(e.target)){ub.parentElement.classList.remove('open');ub.setAttribute('aria-expanded','false')}}}
+document.onkeydown=e=>{if(e.key==='Escape'){if(drawer.classList.contains('open'))toggle(false);if(ub){ub.parentElement.classList.remove('open');ub.setAttribute('aria-expanded','false')}}};
+const skip=document.querySelector('.skip-link');if(skip&&!skip.dataset.bound){skip.dataset.bound='1';skip.addEventListener('click',e=>{e.preventDefault();document.getElementById('main')?.focus()})}
 document.getElementById('logout-btn')?.addEventListener('click',()=>{logout();toast('تم تسجيل الخروج');location.hash='#/';render()})}
 window.addEventListener('hashchange',render);
 render();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')){let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing||sessionStorage.getItem('siraj-sw-v13'))return;refreshing=true;sessionStorage.setItem('siraj-sw-v13','1');location.reload()});navigator.serviceWorker.register('sw.js?v=13',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing||sessionStorage.getItem('siraj-sw-v14'))return;refreshing=true;sessionStorage.setItem('siraj-sw-v14','1');location.reload()});navigator.serviceWorker.register('sw.js?v=14',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
