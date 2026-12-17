@@ -12,6 +12,7 @@ import{published,settings,publishedCompanions,ghazawat,saraya,sourcesLib}from'./
 import{notificationsOf}from'./services/learning.js';
 import{esc,toast,modal,skeleton}from'./components/ui.js';
 import{icon}from'./components/icons.js';
+import{initMotion}from'./components/motion.js';
 import{t,lang,setLang}from'./services/i18n.js';
 import'./services/logger.js';
 const ROUTES={'':[Home,'الرئيسية'],'about':[About,'عن سِراج'],'library':[Library,'المكتبة'],'timeline':[TimelinePage,'الخط الزمني للسيرة'],'stories':[Stories,'القصص'],'kids':[Kids,'حكايات للأطفال'],'quran':[QuranIndex,'القرآن الكريم'],'companions':[Companions,'موسوعة الصحابة والصحابيات'],'ghazawat':[Ghazawat,'موسوعة الغزوات'],'saraya':[Saraya,'السرايا والبعوث'],'sources':[Sources,'مكتبة المصادر'],'locations':[Locations,'أماكن السيرة'],'contact':[Contact,'تواصل معنا'],'privacy':[Legal('privacy'),'سياسة الخصوصية'],'terms':[Legal('terms'),'شروط الاستخدام'],'disclaimer':[Legal('disclaimer'),'إخلاء مسؤولية المحتوى'],'design-system':[DesignSystem,'نظام التصميم'],'login':[Login,'تسجيل الدخول'],'register':[Register,'إنشاء حساب'],'verify':[Verify,'تأكيد البريد'],'recover':[Recover,'استعادة كلمة المرور'],'dashboard':[Dashboard,'مكتبتي'],'admin':[Admin,'إدارة المحتوى']};
@@ -56,7 +57,7 @@ if(!page){document.title='غير موجود — سِراج';app.innerHTML=shell(
 const[fn,title]=page;document.title=title+' — سِراج SIRAJ';
 const ctx={user,query,params,rerender:render};
 try{app.innerHTML=shell(user,path,fn(ctx));fn.mount?.(ctx)}catch(err){console.error(err);app.innerHTML=shell(user,path,`<section class="section container"><div class="error-state"><h1>حدث خطأ</h1><p>${esc(err.message)}</p><a class="btn btn-primary" href="#/">الرئيسية</a></div></section>`)}
-bindShell(user);window.scrollTo(0,0);document.getElementById('main')?.focus({preventScroll:true})}
+bindShell(user);initMotion(path);window.scrollTo(0,0);document.getElementById('main')?.focus({preventScroll:true})}
 
 function initQuranFab(){const fab=document.getElementById('quran-fab');if(!fab)return;
 try{const pos=JSON.parse(localStorage.getItem('siraj.quranFab')||'null');if(pos){fab.style.insetInlineEnd='auto';fab.style.left=Math.min(pos.x,innerWidth-76)+'px';fab.style.top=Math.min(pos.y,innerHeight-76)+'px';fab.style.bottom='auto'}}catch{}
