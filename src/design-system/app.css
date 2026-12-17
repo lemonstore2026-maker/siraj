@@ -259,3 +259,30 @@ main .card:hover{box-shadow:0 14px 30px rgba(74,20,32,.16)}
 /* v12: reference عنابي فاتح + remaining green sweep (map dots, success) */
 .map-dot{fill:#93314B}.map-dot.active{fill:#C5A15B}
 :root{--color-success:#7A1E38;--color-success-bg:#F6E3E7}
+
+/* Prayer times — burgundy gradient identity */
+.prayer-hero{background:linear-gradient(150deg,#93314B,#7A1E38 45%,#4A1420);color:#FFFDF8;border-radius:28px;padding:34px 26px 10px;text-align:center;box-shadow:0 18px 44px rgba(74,20,32,.32);margin-bottom:26px}
+.prayer-hero h1{color:#FFFDF8;margin:6px 0}
+.prayer-dates{color:#F3D9DF;line-height:1.9}.prayer-dates span{color:#E7D5A8;font-weight:700}
+.next-prayer{display:flex;flex-direction:column;align-items:center;gap:2px;margin:16px auto 4px}
+.next-prayer strong{font-size:2rem;color:#E7D5A8}
+.countdown{font-size:clamp(2.6rem,9vw,4.4rem);font-weight:800;letter-spacing:2px;font-variant-numeric:tabular-nums;line-height:1.15}
+.sun-arc{width:min(560px,100%);height:auto}
+.prayer-cards{gap:14px}
+.prayer-card{text-align:center;padding:20px 10px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.prayer-card span{color:var(--color-muted);font-weight:700}
+.prayer-card strong{font-size:1.55rem;font-variant-numeric:tabular-nums}
+.prayer-card.is-next{background:linear-gradient(150deg,#93314B,#4A1420);color:#FFFDF8;border-color:#C5A15B;transform:translateY(-4px)}
+.prayer-card.is-next span{color:#E7D5A8}.prayer-card.is-next em{font-style:normal;background:#C5A15B;color:#380E1A;border-radius:999px;padding:1px 12px;font-weight:800;font-size:.8rem}
+.prayer-card.is-past{opacity:.55}
+.qibla-card{text-align:center}.qibla-dial{width:min(240px,80vw);height:auto;transition:transform .3s}
+.prayer-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.prayer-table th,.prayer-table td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--color-border);white-space:nowrap}
+.prayer-table thead th{background:linear-gradient(150deg,#7A1E38,#4A1420);color:#FFFDF8}
+.prayer-table .today-row{background:#F6E3E7;font-weight:800}
+[data-theme="dark"] .prayer-table .today-row{background:#4A2630}
+.table-wrap{overflow-x:auto}
+.prayer-home-card{display:flex;gap:24px;align-items:center;justify-content:space-between;background:linear-gradient(150deg,#93314B,#4A1420);color:#FFFDF8;border-radius:28px;padding:32px;box-shadow:0 16px 40px rgba(74,20,32,.3)}
+.prayer-home-card h2{color:#FFFDF8}.prayer-home-card .hero-lead{color:#F3D9DF}.prayer-home-card .eyebrow{color:#E7D5A8}
+.prayer-home-art{color:#E7D5A8;opacity:.9;flex:none}
+@media(max-width:700px){.prayer-home-card{flex-direction:column;text-align:center}.prayer-cards{grid-template-columns:repeat(2,1fr)}}
