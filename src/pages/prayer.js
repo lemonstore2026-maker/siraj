@@ -23,19 +23,19 @@ export function Prayer(){const s=prayerSettings();const now=new Date();
   monthRows.push(`<tr class="${d===now.getDate()?'today-row':''}"><td>${d}</td>${PRAYERS.map(([k])=>`<td>${fmtTime(t[k])}</td>`).join('')}</tr>`)}
  return`<section class="section container prayer-page">
  <div class="prayer-hero">
-  <p class="eyebrow" style="color:#E7D5A8">${icon('sun',16)} سِراج لمواقيت الصلاة</p>
+  <p class="eyebrow" style="color:#E4D2AE">${icon('sun',16)} سِراج لمواقيت الصلاة</p>
   <h1>مواقيت الصلاة — ${esc(s.city)}</h1>
   <p class="prayer-dates">${greg(now)}<br><span>${hijri(now)}</span></p>
   <div class="next-prayer"><span>الصلاة القادمة</span><strong id="next-name">${next.name}</strong>
   <span id="next-at">${fmtTime(next.at.getHours()+next.at.getMinutes()/60)}</span>
   <div class="countdown" id="countdown" aria-live="off">--:--:--</div>
-  <span class="meta" style="color:#F3D9DF">متبقٍّ على الأذان</span></div>
+  <span class="meta" style="color:#E8CBD4">متبقٍّ على الأذان</span></div>
   <svg class="sun-arc" viewBox="0 0 400 190" aria-hidden="true">
-   <path d="M40 170 A160 140 0 0 1 360 170" fill="none" stroke="rgba(231,213,168,.45)" stroke-width="2" stroke-dasharray="5 6"/>
-   <line x1="20" y1="170" x2="380" y2="170" stroke="rgba(247,243,233,.35)"/>
-   <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="13" fill="#E7D5A8"/><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="20" fill="none" stroke="#C5A15B" opacity=".6"/>
-   <text x="40" y="188" fill="#F3D9DF" font-size="12" text-anchor="middle">الشروق ${fmtTime(times.sunrise)}</text>
-   <text x="360" y="188" fill="#F3D9DF" font-size="12" text-anchor="middle">المغرب ${fmtTime(times.maghrib)}</text></svg>
+   <path d="M40 170 A160 140 0 0 1 360 170" fill="none" stroke="rgba(228,210,174,.45)" stroke-width="2" stroke-dasharray="5 6"/>
+   <line x1="20" y1="170" x2="380" y2="170" stroke="rgba(250,247,243,.35)"/>
+   <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="13" fill="#E4D2AE"/><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="20" fill="none" stroke="#C5A46D" opacity=".6"/>
+   <text x="40" y="188" fill="#E8CBD4" font-size="12" text-anchor="middle">الشروق ${fmtTime(times.sunrise)}</text>
+   <text x="360" y="188" fill="#E8CBD4" font-size="12" text-anchor="middle">المغرب ${fmtTime(times.maghrib)}</text></svg>
  </div>
  <div class="grid grid-3 prayer-cards">${PRAYERS.map(([k,name])=>`
   <div class="card prayer-card ${next.key===k&&dates[k]>now?'is-next':''} ${dates[k]<=now?'is-past':''}">
@@ -63,8 +63,8 @@ export function Prayer(){const s=prayerSettings();const now=new Date();
     ${[0,45,90,135,180,225,270,315].map(a=>`<line x1="110" y1="14" x2="110" y2="${a%90?'24':'30'}" stroke="var(--color-muted)" transform="rotate(${a} 110 110)"/>`).join('')}
     <text x="110" y="34" text-anchor="middle" font-weight="700">ش</text>
     <g id="qibla-needle" transform="rotate(${qibla.toFixed(1)} 110 110)">
-     <polygon points="110,26 122,110 98,110" fill="#93314B"/><polygon points="110,194 120,110 100,110" fill="#C5A15B"/></g>
-    <circle cx="110" cy="110" r="8" fill="#7A1E38"/></svg>
+     <polygon points="110,26 122,110 98,110" fill="#913B5C"/><polygon points="110,194 120,110 100,110" fill="#C5A46D"/></g>
+    <circle cx="110" cy="110" r="8" fill="#701F3D"/></svg>
    <p><strong>${qibla.toFixed(1)}°</strong> من الشمال — نحو مكة المكرمة</p>
    <p><button class="btn btn-outline btn-sm" id="p-compass">فعّل بوصلة الجهاز</button></p>
    <p class="text-muted" id="p-compass-note">السهم ثابت على اتجاه القبلة من موقعك. بوصلة الجهاز (إن توفرت) تدير القرص مع اتجاه هاتفك.</p>
