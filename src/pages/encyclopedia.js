@@ -1,6 +1,8 @@
 import{esc,breadcrumb,empty,sectionHead,toast,contentCard}from'../components/ui.js';
 import{icon}from'../components/icons.js';
-import*as R from'../services/repository.js';
+import*as RContent from'../services/repository.js';
+import*as REncy from'../services/repository-ency.js';
+const R={...RContent,...REncy};
 import{COMPANION_CATEGORIES,COMPANION_PERIODS,companionQuiz,companionSections,companionCompleteness}from'../data/companions.js';
 import{SOURCE_TIERS,SOURCE_CATEGORIES,SOURCE_PRIORITIES,EVENT_TYPES,GHAZAWAT_COUNT_NOTE,SARAYA_COUNT_NOTE,COUNT_HEADLINE,COUNTS_BY_SOURCE,COUNT_STATUS_AR}from'../data/encyclopedia.js';
 import{completenessOf}from'../services/coverage.js';
@@ -38,7 +40,7 @@ export function Companions(ctx){const q=(ctx.query.get('q')||'').trim(),cat=ctx.
  <p><a class="btn btn-gold btn-sm" href="#/companions?gender=female">تصفح قسم الصحابيات</a>
  <a class="btn btn-outline btn-sm" href="#/sources?cat=companions-backbone">مصادر تراجم الصحابة</a></p></section>
  <form id="comp-form" class="card filters" role="search">
- <div class="field grow"><label class="label" for="cq">بحث بالاسم أو الكنية أو اللقب</label><input class="input" id="cq" name="q" value="${esc(q)}" placeholder="مثال: أبو بكر، ذات النطاقين…"></div>
+ <div class="field grow"><label class="label" for="cq">بحث بالاسم أو الكنية أو اللقب</label><input type="search" class="input" id="cq" name="q" value="${esc(q)}" placeholder="مثال: أبو بكر، ذات النطاقين…"></div>
  <div class="field"><label class="label">التصنيف</label><select class="select" name="cat"><option value="">الكل</option>${opt(COMPANION_CATEGORIES,cat)}</select></div>
  <div class="field"><label class="label">الفترة</label><select class="select" name="period"><option value="">الكل</option>${opt(COMPANION_PERIODS,period)}</select></div>
  <div class="field"><label class="label">الجنس</label><select class="select" name="gender"><option value="">الكل</option><option value="male" ${gender==='male'?'selected':''}>الصحابة</option><option value="female" ${gender==='female'?'selected':''}>الصحابيات</option></select></div>
@@ -81,7 +83,7 @@ export function CompanionPage(ctx){const c=R.companionById(ctx.params.id);
  ${(()=>{const secs=companionSections(c),comp=companionCompleteness(c);
   const bodyHtml=b=>String(b).split('\n').filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('');
   return`<section class="card benefit mt-6"><h2>${icon('layers')} ملف مستقل من 20 قسمًا — اكتمال ${comp.percent}%</h2>
-  <div class="progress" role="progressbar" aria-valuenow="${comp.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="اكتمال الملف"><div class="progress-bar" style="width:${comp.percent}%"></div></div>
+  <div class="progress" role="progressbar" aria-valuenow="${comp.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="اكتمال الملف"><div class="progress-bar" style="transform:scaleX(${comp.percent/100})"></div></div>
   <p class="meta">${comp.filled} قسمًا مملوءًا موثقًا من ${comp.applicable} قسمًا منطبقًا — ${comp.pending} قيد البحث — ${comp.na} غير منطبق على هذه الشخصية. لا يُختلق محتوى لملء قسم.</p>
   <nav class="chips" aria-label="فهرس أقسام الملف">${secs.map((x,i)=>`<a class="chip ${x.status==='filled'?'active':''}" href="#/companion/${c.id}" data-section-link="sec-${x.id}">${i+1}. ${esc(x.ar)}${x.status==='pending'?' (قيد البحث)':x.status==='na'?' (غير منطبق)':''}</a>`).join('')}</nav></section>
   ${secs.map((x,i)=>`<section class="card benefit mt-6" id="sec-${x.id}"><h2>${i+1}. ${esc(x.ar)} ${x.status==='pending'?'<span class="badge">قيد البحث</span>':x.status==='na'?'<span class="badge">غير منطبق</span>':''}</h2>
@@ -153,7 +155,7 @@ export function Ghazawat(ctx){const q=(ctx.query.get('q')||'').trim(),st=ctx.que
  <a class="btn btn-outline" href="#/sources">${icon('scroll',18)} المصادر</a>
  <a class="btn btn-outline" href="#/timeline">${icon('calendar',18)} الخط الزمني</a></p>
  <form id="gh-form" class="card filters" role="search"><div class="field grow"><label class="label">بحث</label>
- <input class="input" name="q" value="${esc(q)}" placeholder="مثال: بدر، الخندق…"></div>
+ <input type="search" class="input" name="q" value="${esc(q)}" placeholder="مثال: بدر، الخندق…"></div>
  <div class="field"><label class="label">حالة المقال</label><select class="select" name="status"><option value="">الكل</option>
  ${Object.entries({deep:'مفصّل',partial:'جزئي','pending-research':'بانتظار البحث'}).map(([k,v])=>`<option value="${k}" ${st===k?'selected':''}>${v}</option>`).join('')}</select></div>
  <button class="btn btn-primary">${icon('search',18)} تطبيق</button></form>
@@ -177,7 +179,7 @@ export function Saraya(ctx){const q=(ctx.query.get('q')||'').trim(),type=ctx.que
  <p class="hero-actions"><a class="btn btn-outline" href="#/ghazawat">${icon('shield',18)} الغزوات</a>
  <a class="btn btn-outline" href="#/sources">${icon('scroll',18)} المصادر</a></p>
  <form id="sa-form" class="card filters" role="search"><div class="field grow"><label class="label">بحث بالاسم أو القائد</label>
- <input class="input" name="q" value="${esc(q)}"></div>
+ <input type="search" class="input" name="q" value="${esc(q)}"></div>
  <div class="field"><label class="label">النوع</label><select class="select" name="type"><option value="">الكل</option>
  ${Object.entries(EVENT_TYPES).map(([k,v])=>`<option value="${k}" ${type===k?'selected':''}>${v}</option>`).join('')}</select></div>
  <button class="btn btn-primary">${icon('search',18)} تطبيق</button></form>
@@ -277,7 +279,7 @@ export function Sources(ctx){const sel=R.sourceById(ctx.query.get('s')||'');
  ${sel.editionsNote?`<p class="text-muted">${esc(sel.editionsNote)}</p>`:''}
  <p class="meta">التصنيفات: ${(sel.categories||[]).map(c=>esc(catAr(c))).join('، ')} — حالة التحقق: ${sel.verification==='verified'?'موثق':'جزئي'}</p></article>`:''}
  <form id="src-form" class="card filters mt-6" role="search">
- <div class="field grow"><label class="label">بحث بالكتاب أو المؤلف</label><input class="input" name="q" value="${esc(q)}"></div>
+ <div class="field grow"><label class="label">بحث بالكتاب أو المؤلف</label><input type="search" class="input" name="q" value="${esc(q)}"></div>
  <div class="field"><label class="label">التصنيف</label><select class="select" name="cat"><option value="">الكل</option>
  ${SOURCE_CATEGORIES.map(c=>`<option value="${c.id}" ${cat===c.id?'selected':''}>${esc(c.ar)}</option>`).join('')}</select></div>
  <div class="field"><label class="label">الأولوية</label><select class="select" name="priority"><option value="">الكل</option>

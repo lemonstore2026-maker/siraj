@@ -21,10 +21,10 @@ export function QuranIndex(ctx){
   <div class="hero-actions">${last?`<a class="btn btn-gold btn-lg" href="#/quran/${last.surah}?ayah=${last.ayah}">${icon('bookmark',18)} أكمل القراءة — ${esc(surahByNumber(last.surah)?.name||'')}، الآية ${last.ayah}</a>`:''}
   <a class="btn btn-ghost btn-lg" href="#/quran/1">${icon('book-open',18)} ابدأ بالفاتحة</a></div></div>
   <div class="card benefit mt-6"><h2>${icon('target',22)} ختمتي</h2>
-  <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:${pct}%"></div></div>
+  <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="transform:scaleX(${pct/100})"></div></div>
   <p class="meta">أتممت ${done.size} من 114 سورة (${pct}%) — قراءةً: ${khatmah.read.length}، استماعًا: ${khatmah.listened.length}. تُحسب من سجلاتك الفعلية على هذا الجهاز.</p></div>
   <form id="quran-search" class="card filters mt-6" role="search"><div class="field grow"><label class="label" for="qq">ابحث عن سورة</label>
-  <input class="input" id="qq" name="q" value="${esc(q)}" placeholder="مثال: الكهف، يس، 36…"></div>
+  <input type="search" class="input" id="qq" name="q" value="${esc(q)}" placeholder="مثال: الكهف، يس، 36…"></div>
   <button class="btn btn-primary" type="submit">${icon('search',18)} بحث</button>${q?'<a class="btn btn-ghost" href="#/quran">الكل</a>':''}</form>
   <h2 class="mt-8">فهرس السور (${list.length})</h2>
   ${list.length?`<div class="grid grid-3">${list.map(s=>`<a class="card surah-card" href="#/quran/${s.n}">
@@ -78,7 +78,7 @@ SurahPage.mount=async ctx=>{
     return{n:a.n,text};
   });
   let reciter=RECITERS.find(r=>r.id===get('reciter','minshawi'))||RECITERS[0];
-  let speed=get('speed',1),fontSize=get('fontSize',1.65),autoScroll=get('autoScroll',true);
+  let speed=get('speed',1),fontSize=get('fontSize',1.85),autoScroll=get('autoScroll',true);
   let current=startAyah,playing=false;
   const khatmah=get('khatmah',{read:[],listened:[]});
   const audio=new Audio();audio.preload='auto';
@@ -95,7 +95,7 @@ SurahPage.mount=async ctx=>{
         ${[0.75,1,1.25,1.5].map(v=>`<option value="${v}" ${v===speed?'selected':''}>${v}×</option>`).join('')}</select></label>
       <label class="meta"><input type="checkbox" id="qp-scroll" ${autoScroll?'checked':''}> تمرير تلقائي</label>
     </div>
-    <div class="progress" role="progressbar" aria-label="تقدّم التلاوة"><div class="progress-bar" id="qp-bar" style="width:0%"></div></div>
+    <div class="progress" role="progressbar" aria-label="تقدّم التلاوة"><div class="progress-bar" id="qp-bar" style="transform:scaleX(0)"></div></div>
     <p class="meta" id="qp-mode"></p>
   </div>
   <div class="quran-tools">
@@ -119,7 +119,7 @@ SurahPage.mount=async ctx=>{
     root.querySelectorAll('.ayah.current').forEach(e=>e.classList.remove('current'));
     const el=$('ayah-'+current);if(el){el.classList.add('current');if(scroll&&autoScroll)el.scrollIntoView({behavior:'smooth',block:'center'})}
     status.textContent=`الآية ${current} من ${s.ayahs} — ${reciter.name}`;
-    if(reciter.mode==='ayah')bar.style.width=Math.round(current/s.ayahs*100)+'%';
+    if(reciter.mode==='ayah')bar.style.transform='scaleX('+(current/s.ayahs)+')';
   }
   function savePos(){set('last',{surah:s.n,ayah:current});set('listenPos',{surah:s.n,ayah:current,reciter:reciter.id,time:audio.currentTime||0})}
   function loadAyah(ayah,autoplay=true){
@@ -135,11 +135,11 @@ SurahPage.mount=async ctx=>{
   audio.addEventListener('play',()=>{playing=true;playBtn.innerHTML=icon('pause',18)+' <span>إيقاف مؤقت</span>'});
   audio.addEventListener('pause',()=>{playing=false;playBtn.innerHTML=icon('play',18)+' <span>استمع</span>';savePos()});
   audio.addEventListener('timeupdate',()=>{
-    if(reciter.mode==='surah'&&audio.duration)bar.style.width=Math.round(audio.currentTime/audio.duration*100)+'%';
+    if(reciter.mode==='surah'&&audio.duration)bar.style.transform='scaleX('+(audio.currentTime/audio.duration)+')';
   });
   audio.addEventListener('ended',()=>{
     if(reciter.mode==='ayah'&&current<s.ayahs){loadAyah(current+1);return}
-    playing=false;playBtn.innerHTML=icon('play',18)+' <span>استمع</span>';bar.style.width='100%';markListened();savePos();
+    playing=false;playBtn.innerHTML=icon('play',18)+' <span>استمع</span>';bar.style.transform='scaleX(1)';markListened();savePos();
   });
   audio.addEventListener('error',()=>{if(audio.src)toast('تعذّر تحميل التلاوة، جرّب قارئًا آخر أو تحقق من الاتصال','error')});
   playBtn.onclick=()=>{

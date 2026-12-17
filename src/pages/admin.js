@@ -1,6 +1,8 @@
 import{esc,empty,statCard,toast,modal,catName,typeName}from'../components/ui.js';
 import{icon}from'../components/icons.js';
-import*as R from'../services/repository.js';
+import*as RContent from'../services/repository.js';
+import*as REncy from'../services/repository-ency.js';
+const R={...RContent,...REncy};
 import{users,publicUser,updateUser}from'../services/auth.js';
 import{load,download,toCSV}from'../services/store.js';
 import{CATEGORIES,CONTENT_TYPES,AGE_GROUPS,LEVELS}from'../data/content.js';
@@ -18,7 +20,7 @@ return`<section class="section container"><div class="sidebar-layout"><aside cla
 <nav>${tabs.map(x=>`<a class="side-link ${tab===x[0]?'active':''}" href="#/admin?tab=${x[0]}">${icon(x[2],18)} ${x[1]}</a>`).join('')}</nav></aside>
 <div class="dash-main">${renderAdmin(ctx,tab,isAdmin)}</div></div></section>`}
 function renderAdmin(ctx,tab,isAdmin){const u=ctx.user,q=(ctx.query.get('q')||'').trim();
-const searchForm=`<form class="filters" method="get" onsubmit="event.preventDefault();location.hash='#/admin?tab=${tab}&q='+encodeURIComponent(this.q.value)"><div class="field grow"><label class="label">بحث</label><input class="input" name="q" value="${esc(q)}"></div><button class="btn btn-outline">بحث</button></form>`;
+const searchForm=`<form class="filters" method="get" onsubmit="event.preventDefault();location.hash='#/admin?tab=${tab}&q='+encodeURIComponent(this.q.value)"><div class="field grow"><label class="label">بحث</label><input type="search" class="input" name="q" value="${esc(q)}"></div><button class="btn btn-outline">بحث</button></form>`;
 if(tab==='overview'){const all=users();const content=R.allContent();const act=load('activity',[]);const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5).toISOString().slice(0,10);return{d,n:act.filter(a=>a.day===d).length}});const max=Math.max(1,...days.map(x=>x.n));
 const recent=[...all].sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).slice(0,5);
 return`<h1>نظرة عامة</h1><div class="stat-grid">${statCard('القرّاء',all.filter(x=>x.role!=='admin').length,'users')}${statCard('مدير المحتوى',all.filter(x=>x.role==='admin').length,'shield')}${statCard('حكايات ومقالات منشورة',content.filter(c=>c.status==='published').length,'book')}${statCard('بانتظار المراجعة',content.filter(c=>c.status==='review').length,'eye')}${statCard('رسائل جديدة',load('messages',[]).filter(m=>m.status==='new').length,'mail')}</div>
