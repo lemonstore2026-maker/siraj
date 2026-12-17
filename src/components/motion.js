@@ -13,7 +13,7 @@ export function reducedMotion() {
   return typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-// Wrap breadcrumb + h1 + lead of index pages in a flat emerald band.
+// Wrap breadcrumb + h1 + lead of index pages in a flat burgundy band.
 export function applyPageHeroBand(root, path) {
   if (!BAND_ROUTES.has(path)) return false;
   const section = root.querySelector('main .section');
