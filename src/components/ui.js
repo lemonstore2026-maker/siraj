@@ -10,7 +10,7 @@ export const typeName=id=>CONTENT_TYPES.find(c=>c.id===id)?.ar||id;
 // legacy durationMin seed value. Teaser = short description excerpt.
 export const readingMinutes=item=>Math.max(1,Math.round((item.body||[]).join(' ').split(/\s+/).filter(Boolean).length/150));
 export const teaser=(item,n=110)=>{const t=String(item.description||'').trim();return t.length>n?t.slice(0,n).trim()+'…':t};
-// Four category colour families (burgundy/gold/gray only — no green/blue).
+// Four category colour families (emerald/gold/gray only — no green/blue).
 const FAMILY={'before-prophethood':1,revelation:1,meccan:1,migration:2,medinan:2,'major-events':2,character:3,companions:3,farewell:4,civilization:4,history:4};
 export const catFamily=id=>FAMILY[id]||4;
 export const cover=(item,h='')=>`<div class="cover cover-${item.coverPattern||1}" ${h} role="img" aria-label="غلاف هندسي"><img src="assets/identity/siraj-symbol.svg" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>`;

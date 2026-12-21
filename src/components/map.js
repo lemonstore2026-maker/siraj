@@ -31,7 +31,7 @@ export function placeMap(locations, { highlightId = null, zoom = false, title = 
   const visible = pts.filter(inView);
   const makkah = pts.find(l => l.id === 'makkah'), madinah = pts.find(l => l.id === 'madinah');
   const route = makkah && madinah && (inView(makkah) || inView(madinah))
-    ? `<line class="map-route" x1="${x(makkah.lng)}" y1="${y(makkah.lat)}" x2="${x(madinah.lng)}" y2="${y(madinah.lat)}"><title>طريق الهجرة بين مكة والمدينة (توضيحي)</title></line>` : '';
+    ? `<path class="map-route-glow" d="M${x(makkah.lng)} ${y(makkah.lat)} Q${(x(makkah.lng)+x(madinah.lng))/2-46} ${(y(makkah.lat)+y(madinah.lat))/2} ${x(madinah.lng)} ${y(madinah.lat)}" fill="none"/><path class="map-route" pathLength="100" d="M${x(makkah.lng)} ${y(makkah.lat)} Q${(x(makkah.lng)+x(madinah.lng))/2-46} ${(y(makkah.lat)+y(madinah.lat))/2} ${x(madinah.lng)} ${y(madinah.lat)}" fill="none"><title>طريق الهجرة بين مكة والمدينة (توضيحي)</title></path>` : '';
   const label = (l, cls) => `<text class="map-label ${cls}" x="${x(l.lng) + 9}" y="${y(l.lat) + 4}">${esc(l.name.replace(/\s*\(.*\)/, ''))}</text>`;
   const point = l => {
     const isHi = hi && l.id === hi.id;

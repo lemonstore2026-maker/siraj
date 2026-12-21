@@ -5,15 +5,16 @@ const BAND_ROUTES = new Set(['companions', 'ghazawat', 'saraya', 'sources', 'loc
 const REVEAL_SELECTOR = [
   '.hero-grid > *', '.section-head', '.grid > .card', '.grid > a.card',
   '.cta-band', '.kids-hero', '.quran-hero', '.empty-state', '.timeline-item',
-  '.surah-card', '.kids-card', '.benefit'
+  '.surah-card', '.kids-card', '.benefit', '.cat-tile', '.home-action'
 ].join(',');
 let observer = null;
+let parallaxCleanup = null;
 
 export function reducedMotion() {
   return typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-// Wrap breadcrumb + h1 + lead of index pages in a flat burgundy band.
+// Wrap breadcrumb + h1 + lead of index pages in a flat emerald band.
 export function applyPageHeroBand(root, path) {
   if (!BAND_ROUTES.has(path)) return false;
   const section = root.querySelector('main .section');
@@ -44,9 +45,48 @@ function animateCounter(el) {
   requestAnimationFrame(tick);
 }
 
+
+// Cinematic hero parallax: layers shift by data-depth on pointer (fine
+// pointers only) and scroll. Transform only, rAF-throttled, fully off under
+// prefers-reduced-motion; listeners cleaned up on route change.
+export function initParallax() {
+  parallaxCleanup?.(); parallaxCleanup = null;
+  const hero = document.querySelector('.hero-cinematic');
+  const layers = hero ? [...hero.querySelectorAll('.hero-layer')] : [];
+  if (!hero || !layers.length || reducedMotion()) return false;
+  let px = 0, py = 0, ticking = false;
+  const apply = () => {
+    ticking = false;
+    const rect = hero.getBoundingClientRect();
+    const scrollP = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height)));
+    for (const layer of layers) {
+      const d = Number(layer.dataset.depth) || 0;
+      layer.style.transform = `translate3d(${(-px * d).toFixed(1)}px, ${(-py * d * 0.6 + scrollP * d * 1.6).toFixed(1)}px, 0)`;
+    }
+  };
+  const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(apply); } };
+  const fine = typeof matchMedia !== 'undefined' && matchMedia('(pointer: fine)').matches;
+  const onPointer = e => {
+    const r = hero.getBoundingClientRect();
+    px = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    py = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    queue();
+  };
+  if (fine) hero.addEventListener('pointermove', onPointer, { passive: true });
+  addEventListener('scroll', queue, { passive: true });
+  parallaxCleanup = () => {
+    if (fine) hero.removeEventListener('pointermove', onPointer);
+    removeEventListener('scroll', queue);
+    layers.forEach(l => { l.style.transform = ''; });
+  };
+  apply();
+  return true;
+}
+
 export function initMotion(path = '') {
   const root = document;
   applyPageHeroBand(root, path);
+  initParallax();
   const main = root.getElementById('main');
   if (main && !reducedMotion()) {
     main.classList.remove('page-enter');
