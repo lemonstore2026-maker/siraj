@@ -43,13 +43,13 @@ ${audioPlayer(item)}
 <p class="text-muted"><strong>ملاحظة بصرية:</strong> ${esc(item.illustrationNote||'غلاف هندسي لا يوثّق مشهدًا تاريخيًا.')}</p>
 ${item.activity?`<section class="card benefit mt-6"><h2>${icon('edit')} وقفة تأمل</h2><p>${esc(item.activity)}</p><button class="btn btn-outline" id="activity-btn">تأملت فيها</button></section>`:''}
 ${item.quiz?`<section class="card benefit mt-6" id="lesson-quiz"><h2>${icon('help')} اختبر معلوماتك</h2><p><strong>${esc(item.quiz.question)}</strong></p><div class="quiz-options">${item.quiz.options.map((o,i)=>`<button class="quiz-option" data-i="${i}">${esc(o)}</button>`).join('')}</div><p id="quiz-feedback" role="status"></p></section>`:''}
-<section class="card benefit mt-6"><h2>${icon('scroll')} المصادر والمراجع</h2><ul>${(item.sources||[]).map(x=>`<li><strong>${esc(x.title)}</strong>${x.note?' — '+esc(x.note):''}</li>`).join('')}</ul></section>
+<section class="card benefit mt-6"><h2>${icon('scroll')} المصادر والمراجع</h2><ul>${(item.sources||[]).map(x=>`<li><strong>${esc(x.title)}</strong>${x.note?' — '+esc(x.note):''}</li>`).join('')}</ul><p class="mt-4"><a href="#/contact?topic=${encodeURIComponent('ملاحظة على حكاية')}&msg=${encodeURIComponent('ملاحظة على مادة «'+item.title+'» ('+item.id+'): ')}">لاحظت معلومة تحتاج مراجعة؟ أرسل ملاحظتك</a></p></section>
 </div>
 <nav class="reading-pager mt-8" aria-label="الحكاية السابقة والتالية">
 ${prev?`<a class="card reading-pager-card" href="${hrefOf(prev)}"><span class="meta">${item.type==='story'?'القصة السابقة':'الحكاية السابقة'}</span><strong>${esc(prev.title)}</strong><span class="meta">${esc(catName(prev.category))} — قراءة ~${readingMinutes(prev)} دقيقة</span></a>`:'<span></span>'}
 ${next?`<a class="card reading-pager-card" href="${hrefOf(next)}"><span class="meta">${item.type==='story'?'القصة التالية':'الحكاية التالية'}</span><strong>${esc(next.title)}</strong><span class="meta">${esc(catName(next.category))} — قراءة ~${readingMinutes(next)} دقيقة</span></a>`:'<span></span>'}
 </nav>
-${related.length?`<h2 class="mt-8">حكايات ذات صلة</h2><div class="grid grid-3">${related.map(contentCard).join('')}</div>`:''}
+${related.length?`<h2 class="mt-8">قد يهمك أيضاً</h2><div class="grid grid-3">${related.map(contentCard).join('')}</div>`:''}
 </article>`}
 LessonPage.mount=(ctx)=>{const item=contentById(ctx.params.id);if(!item)return;
 mountAudioPlayer(document,{onEnded:()=>{if(ctx.user)logActivity(ctx.user.id,'audio_listen',item.id);toast('أتممت الاستماع')}});
