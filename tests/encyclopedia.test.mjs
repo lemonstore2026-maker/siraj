@@ -26,7 +26,7 @@ test('audio player hooks + stories audio filter + SW audio cache',()=>{
  assert.match(learn,/mountAudioPlayer/);assert.match(player,/data-audio-play/);
  assert.match(player,/data-audio-seek/);assert.match(player,/data-audio-speed/);
  assert.match(player,/siraj\.audioPos\./);assert.match(pub,/audio=1/);
- assert.match(sw,/siraj-audio/);assert.match(sw,/siraj-v17/)});
+ assert.match(sw,/siraj-audio/);assert.match(sw,/siraj-v18/)});
 test('companions: >=24 profiles, all 13 categories, women present, relations resolve',()=>{
  assert.ok(COMPANIONS.length>=24,COMPANIONS.length);
  assert.equal(COMPANION_CATEGORIES.length,13);
@@ -164,13 +164,13 @@ test('coverage: companion sections + sources coverage computed',()=>{
  assert.equal(rep.sourcesCoverage.byPriority.essential,4)});
 test('design system: expanded tokens, dark theme, heritage + typography roles',()=>{
  const tokens=readFileSync(root+'src/design-system/tokens.css','utf8');
- for(const t of['--burgundy-primary: #701F3D','--burgundy-deep: #481329','--burgundy-medium: #913B5C',
-  '--burgundy-muted: #B9788D','--burgundy-light: #E8CBD4','--ivory: #FAF7F3','--white: #FFFFFF',
-  '--gold: #C5A46D','--text-gray: #625B5E','--charcoal: #261D21',
-  '--primary-600: #701F3D','--primary-900: #481329','--accent-gold: #C5A46D',
+ for(const t of['--emerald-primary: #124C3D','--emerald-deep: #0B2F26','--emerald-medium: #176B50',
+  '--emerald-muted: #78AFA0','--emerald-light: #DDE9DC','--ivory: #F7F3E9','--white: #FFFFFF',
+  '--gold: #C6A15B','--text-gray: #55615A','--charcoal: #202522',
+  '--primary-600: #124C3D','--primary-900: #0B2F26','--accent-gold: #C6A15B',
   '--semantic-success','--semantic-warning','--semantic-error','--semantic-info',
-  '--font-quran','Scheherazade New','--color-bg: #261D21','--color-surface: #38101F',
-  '--color-text-secondary: #E8CBD4','--color-accent: #C5A46D','--color-border: #481329'])
+  '--font-quran','Scheherazade New','--color-bg: #0A2620','--color-surface: #10362B',
+  '--color-text-secondary: #DDE9DC','--color-accent: #C6A15B','--color-border: #0B2F26'])
   assert.ok(tokens.includes(t),t);
  const styles=readFileSync(root+'src/design-system/styles.css','utf8');
  for(const c of['.quran-text','.hadith-quote','.reference-text','.article-body','.timeline-date',
@@ -188,7 +188,7 @@ test('logo concepts exist, identity originals untouched',()=>{
  for(const f of['siraj-symbol.svg','siraj-horizontal.svg','siraj-app-icon.svg','colors.json','typography.json','design-tokens.css'])
   assert.equal(readFileSync(root+'identity/'+f,'utf8'),readFileSync(root+'assets/identity/'+f,'utf8'),f+' untouched copy');
  const brand=JSON.parse(readFileSync(root+'docs/brand/colors.json','utf8'));
- assert.equal(brand.primary['600'],'#701F3D');assert.equal(brand.dark?.background||brand.themes.dark.background,'#261D21');
+ assert.equal(brand.primary['600'],'#124C3D');assert.equal(brand.dark?.background||brand.themes.dark.background,'#0A2620');
  assert.ok(existsSync(root+'docs/BRAND.md'));assert.ok(existsSync(root+'docs/CONTRAST-REPORT.md'));
  assert.match(readFileSync(root+'docs/CONTRAST-REPORT.md','utf8'),/فاشلة متبقية.*: 0/)});
 test('icon system: consistent stroke/size, section icons present',()=>{
