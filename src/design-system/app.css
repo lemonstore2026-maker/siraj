@@ -445,3 +445,8 @@ img[data-fallback]{object-fit:contain}
 @media(max-width:400px){.prayer-table{font-size:.66rem}}
 /* 9. Search inputs */
 input[type="search"]{-webkit-appearance:none;appearance:none}
+
+/* Proposal visual patterns (2026-12-21): flat mosque motif in trust section */
+.trust-card{display:grid;grid-template-columns:minmax(200px,320px) 1fr;gap:1.25rem;align-items:center}
+.trust-motif{width:100%;height:auto;display:block}
+@media(max-width:640px){.trust-card{grid-template-columns:1fr}}
