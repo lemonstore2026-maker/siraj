@@ -50,7 +50,7 @@ ${user?`<a class="side-link" href="#/dashboard">${t('dashboard')}</a>${user.role
 <main id="main" tabindex="-1">${content}</main>
 <a class="quran-fab" id="quran-fab" href="#/quran" aria-label="القرآن الكريم" title="القرآن الكريم — اسحب لتحريك الزر">${icon('book-open',22)}<span>القرآن</span></a>
 <footer class="site-footer"><div class="container footer-grid">
-<div><img loading="lazy" decoding="async" src="assets/identity/siraj-horizontal.svg" alt="سِراج SIRAJ" class="footer-logo"><p>منصة معلوماتية عربية تشرح السنة وسيرة النبي محمد ﷺ بأسلوب قصصي مناسب للجميع، بمصادر موثقة.</p></div>
+<div><img loading="lazy" decoding="async" src="assets/identity/siraj-horizontal.svg" alt="سِراج SIRAJ" class="footer-logo"><p>منصة معلوماتية عربية تشرح السنة وسيرة النبي محمد ﷺ بأسلوب قصصي مناسب للجميع، بمصادر موثقة.</p><p class="footer-tagline">معرفة موثوقة، وسرد يقرّب المعنى</p></div>
 <nav aria-label="روابط المنصة"><h3>المنصة</h3><a href="#/quran">القرآن الكريم</a><a href="#/about">عن سِراج</a><a href="#/library">المكتبة</a><a href="#/timeline">الخط الزمني</a><a href="#/stories">القصص</a><a href="#/kids">حكايات للأطفال</a><a href="#/prayer">مواقيت الصلاة</a><a href="#/companions">موسوعة الصحابة</a><a href="#/ghazawat">الغزوات</a><a href="#/saraya">السرايا</a><a href="#/sources">المصادر</a><a href="#/locations">الأماكن</a></nav>
 <nav aria-label="روابط القراءة"><h3>القراءة</h3><a href="#/register">إنشاء حساب</a><a href="#/dashboard">مكتبتي</a><a href="#/design-system">نظام التصميم</a><a href="#/contact">تواصل</a></nav>
 <nav aria-label="روابط قانونية"><h3>قانوني</h3><a href="#/privacy">الخصوصية</a><a href="#/terms">الشروط</a><a href="#/disclaimer">إخلاء المسؤولية</a></nav>
@@ -98,16 +98,17 @@ document.getElementById('theme-btn').onclick=()=>{theme=theme==='dark'?'light':'
 document.getElementById('search-btn').onclick=async()=>{
  // Lazy-load search data only when search is first opened (v16 perf).
  const[repo,ency,qdata]=await Promise.all([import('./services/repository.js'),import('./services/repository-ency.js'),import('./data/quran.js')]);
- const{published}=repo;const{publishedCompanions,ghazawat,saraya,sourcesLib}=ency;const{SURAHS}=qdata;
+ const{published}=repo;const{publishedCompanions,ghazawat,saraya,sourcesLib,locations}=ency;const{SURAHS}=qdata;
  const r=modal('بحث في سِراج',`<form id="global-search" class="form"><div class="field"><label class="label" for="gs-q">ابحث في الحكايات والقصص والصحابة والغزوات والمصادر</label><input type="search" class="input" name="q" id="gs-q" placeholder="مثال: الهجرة، بدر، خديجة…"></div><div id="gs-results"></div><button class="btn btn-primary">بحث في المكتبة</button></form>`);
 const input=r.querySelector('#gs-q');input.focus();
-input.addEventListener('input',()=>{const q=input.value.trim();const res=q?[...published().filter(i=>(i.title+i.description).includes(q)).map(i=>({title:i.title,href:'#/'+(i.type==='story'?'story':'lesson')+'/'+i.id})),
-...publishedCompanions().filter(c=>(c.name+(c.kunya||'')).includes(q)).map(c=>({title:c.name+' رضي الله '+(c.gender==='female'?'عنها':'عنه'),href:'#/companion/'+c.id})),
-...ghazawat().filter(e=>e.name.includes(q)).map(e=>({title:e.name,href:'#/ghazwa/'+e.id})),
-...saraya().filter(e=>e.name.includes(q)).map(e=>({title:e.name,href:'#/sariyya/'+e.id})),
-...SURAHS.filter(s=>s.name.includes(q)||('سورة '+s.name).includes(q)).map(s=>({title:'سورة '+s.name,href:'#/quran/'+s.n})),
-...sourcesLib().filter(x=>(x.title+x.author).includes(q)).map(x=>({title:x.title,href:'#/sources?s='+x.id}))].slice(0,8):[];
-r.querySelector('#gs-results').innerHTML=res.map(i=>`<p><a href="${i.href}">${esc(i.title)}</a></p>`).join('')||(q?'<p class="text-muted">لا نتائج فورية.</p>':'');
+input.addEventListener('input',()=>{const q=input.value.trim();const res=q?[...published().filter(i=>(i.title+i.description).includes(q)).map(i=>({kind:i.type==='story'?'قصة':'حكاية',title:i.title,href:'#/'+(i.type==='story'?'story':'lesson')+'/'+i.id})),
+...publishedCompanions().filter(c=>(c.name+(c.kunya||'')).includes(q)).map(c=>({kind:c.gender==='female'?'صحابية':'صحابي',title:c.name+' رضي الله '+(c.gender==='female'?'عنها':'عنه'),href:'#/companion/'+c.id})),
+...ghazawat().filter(e=>e.name.includes(q)).map(e=>({kind:'غزوة',title:e.name,href:'#/ghazwa/'+e.id})),
+...saraya().filter(e=>e.name.includes(q)).map(e=>({kind:'سرية',title:e.name,href:'#/sariyya/'+e.id})),
+...locations().filter(l=>l.name.includes(q)).map(l=>({kind:'مكان',title:l.name,href:'#/locations?l='+l.id})),
+...SURAHS.filter(s=>s.name.includes(q)||('سورة '+s.name).includes(q)).map(s=>({kind:'سورة',title:'سورة '+s.name,href:'#/quran/'+s.n})),
+...sourcesLib().filter(x=>(x.title+x.author).includes(q)).map(x=>({kind:'مصدر',title:x.title,href:'#/sources?s='+x.id}))].slice(0,8):[];
+r.querySelector('#gs-results').innerHTML=res.map(i=>`<p><span class="badge">${esc(i.kind)}</span> <a href="${i.href}">${esc(i.title)}</a></p>`).join('')||(q?'<p class="text-muted">لم نعثر على نتائج مطابقة. جرّب كلمات أخرى أو تصفح التصنيفات القريبة.</p>':'');
 r.querySelectorAll('#gs-results a').forEach(a=>a.onclick=()=>r.closeModal())});
 r.querySelector('#global-search').addEventListener('submit',e=>{e.preventDefault();r.closeModal();location.hash='#/library?q='+encodeURIComponent(input.value.trim())})};
 const ub=document.getElementById('user-btn');if(ub){ub.onclick=e=>{e.stopPropagation();const open=ub.parentElement.classList.toggle('open');ub.setAttribute('aria-expanded',String(open))};document.onclick=e=>{if(ub.isConnected&&!ub.parentElement.contains(e.target)){ub.parentElement.classList.remove('open');ub.setAttribute('aria-expanded','false')}}}
@@ -116,4 +117,4 @@ const skip=document.querySelector('.skip-link');if(skip&&!skip.dataset.bound){sk
 document.getElementById('logout-btn')?.addEventListener('click',()=>{logout();toast('تم تسجيل الخروج');location.hash='#/';render()})}
 window.addEventListener('hashchange',render);
 render();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')){let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing||sessionStorage.getItem('siraj-sw-v16'))return;refreshing=true;sessionStorage.setItem('siraj-sw-v16','1');location.reload()});navigator.serviceWorker.register('sw.js?v=16',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing||sessionStorage.getItem('siraj-sw-v17'))return;refreshing=true;sessionStorage.setItem('siraj-sw-v17','1');location.reload()});navigator.serviceWorker.register('sw.js?v=17',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
