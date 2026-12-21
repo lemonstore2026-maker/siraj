@@ -18,15 +18,15 @@ function lum(h){ h=h.replace('#',''); const rgb=[0,2,4].map(i=>parseInt(h.slice(
 const cr=(a,b)=>{const[l1,l2]=[lum(a),lum(b)];return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05)};
 
 test('1 dark contrast: AA pairs, dark text on gold, light logo filter', () => {
-  for (const [fg,bg] of [['#261D21','#C5A46D'],['#261D21','#E4D2AE'],['#FAF7F3','#261D21'],
-    ['#E8CBD4','#261D21'],['#E8CBD4','#38101F'],['#C5A46D','#261D21'],['#FFFFFF','#913B5C'],
-    ['#481329','#E4D2AE'],['#F0A49C','#261D21']])
+  for (const [fg,bg] of [['#202522','#C6A15B'],['#202522','#E6D3A8'],['#F7F3E9','#202522'],
+    ['#DDE9DC','#202522'],['#DDE9DC','#10362B'],['#C6A15B','#202522'],['#FFFFFF','#176B50'],
+    ['#0B2F26','#E6D3A8'],['#F0A49C','#202522']])
     assert.ok(cr(fg,bg) >= 4.5, `${fg} on ${bg} = ${cr(fg,bg).toFixed(2)}`);
-  assert.ok(cr('#FFFFFF','#C5A46D') < 4.5, 'white-on-gold was the bug');
-  assert.match(css, /\[data-theme="dark"\] \.btn-gold\{[^}]*color:#261D21/);
+  assert.ok(cr('#FFFFFF','#C6A15B') < 4.5, 'white-on-gold was the bug');
+  assert.match(css, /\[data-theme="dark"\] \.btn-gold\{[^}]*color:#202522/);
   assert.match(css, /\[data-theme="dark"\] \.brand img[^{]*\{filter:brightness\(0\) invert\(1\)\}/);
-  assert.match(tokens, /--color-on-gold: #261D21/);
-  assert.match(tokens, /--color-brand-text: #E8CBD4/);
+  assert.match(tokens, /--color-on-gold: #202522/);
+  assert.match(tokens, /--color-brand-text: #DDE9DC/);
 });
 
 test('2 no empty-src images anywhere; fallback handler present', () => {
@@ -53,7 +53,7 @@ test('4 perf: route code-splitting, lazy search, meta split, preload', () => {
   assert.match(read('src/components/ui.js'), /data\/meta\.js/);
   assert.match(read('src/data/content.js'), /export\{CATEGORIES,CONTENT_TYPES,AGE_GROUPS,LEVELS\}from'\.\/meta\.js'/);
   const idx = read('index.html');
-  assert.match(idx, /rel="modulepreload" href="src\/main\.js\?v=17"/);
+  assert.match(idx, /rel="modulepreload" href="src\/main\.js\?v=18"/);
   assert.match(idx, /rel="preload" href="assets\/identity\/siraj-symbol\.svg" as="image"/);
   assert.match(allSrc, /loading="lazy"/);
 });
@@ -102,7 +102,7 @@ test('9 alt on every img, decorative aria-hidden, type=search', () => {
 });
 
 test('cache v16 everywhere', () => {
-  assert.match(read('sw.js'), /siraj-v17/);
-  assert.match(read('index.html'), /\?v=17/);
-  assert.match(main, /sw\.js\?v=17/);
+  assert.match(read('sw.js'), /siraj-v18/);
+  assert.match(read('index.html'), /\?v=18/);
+  assert.match(main, /sw\.js\?v=18/);
 });

@@ -48,12 +48,12 @@ test('reading page: progress scaleX rAF, tools, pager, related, position, diacri
 test('motion tokens, stagger cap, page fade, reduced-motion audit, transform-only progress',()=>{
  const tk=read('src/design-system/tokens.css');
  for(const t of['--motion-fast: 200ms','--motion-med: 280ms','--motion-slow: 600ms',
-  '--motion-page: 250ms','--ease-motion: cubic-bezier(.2,.7,.2,1)'])
+  '--motion-page: 320ms','--ease-motion: cubic-bezier(.2,.7,.2,1)'])
   assert.ok(tk.includes(t),t);
  const motion=read('src/components/motion.js');
  assert.match(motion,/Math\.min\(i, 4\) \* 50/);
  const css=read('src/design-system/app.css');
- assert.match(css,/pageEnter var\(--motion-page\)/);
+ assert.match(css,/manuscriptIn var\(--motion-page\)/);
  assert.match(css,/translateY\(8px\)/);
  assert.match(css,/prefers-reduced-motion:reduce\)\{\s*\n \*,\*::before/);
  assert.match(css,/\.float-soft,\.page-enter,\.map-pulse,\.skeleton\{animation:none/);
@@ -61,22 +61,22 @@ test('motion tokens, stagger cap, page fade, reduced-motion audit, transform-onl
   'no width transitions');
  assert.match(read('src/design-system/styles.css'),/\.progress-bar \{[^}]*transform: scaleX\(0\)/s)});
 
-test('burgundy kept, surfaces/cards/footer/map/quran column, error distinct',()=>{
+test('emerald kept, surfaces/cards/footer/map/quran column, error distinct',()=>{
  const css=read('src/design-system/app.css');
- assert.match(css,/\.flat-sand,\.flat-rose\{--flat-bg:var\(--surface-rose\)\}/);
+ assert.match(css,/\.flat-sand,\.flat-parchment\{--flat-bg:var\(--surface-parchment\)\}/);
  assert.match(css,/\.card\{border-radius:var\(--radius-card\);border-color:var\(--card-border\)\}/);
  assert.match(css,/main \.card:hover\{transform:translateY\(-2px\)/);
- assert.match(css,/\.page-hero::before\{background:var\(--burgundy-deep\)\}/);
- assert.match(css,/\.page-hero::after,\.flat-burgundy::after\{opacity:\.05\}/);
- assert.match(css,/\.site-footer\{background:var\(--burgundy-deep\)\}/);
- assert.match(css,/\.map-sea-bg\{fill:#EFE9E4\}/);
+ assert.match(css,/\.page-hero::before\{background:var\(--emerald-deep\)\}/);
+ assert.match(css,/\.page-hero::after,\.flat-emerald::after\{opacity:\.05\}/);
+ assert.match(css,/\.site-footer\{background:var\(--emerald-deep\)\}/);
+ assert.match(css,/\.map-sea-bg\{fill:#E9EFE4\}/);
  assert.match(css,/\.quran-body,\.quran-basmala\{max-width:72ch/);
  assert.match(css,/\.quran-body \.ayah-end\{/);
  assert.match(css,/\.error-state\{background:#FBEDEC;border:1px solid #B3372F/);
  assert.match(css,/\.timeline-progress\{[^}]*scaleY\(0\)/s);
  const tk=read('src/design-system/tokens.css');
- assert.match(tk,/--surface-rose: #F6E9EE/);
- assert.match(tk,/--family-1: #701F3D/);
+ assert.match(tk,/--surface-parchment: #EFF3E8/);
+ assert.match(tk,/--family-1: #124C3D/);
  // report green/petrol palette not adopted
  for(const hex of['#1B4D3E','#163A4A','#4EA88B','#63A4C7','#0F1419'])
   assert.ok(!(css+tk).includes(hex),hex)});
@@ -87,8 +87,8 @@ test('lazy media, audio preload none, font swap, self-hosted Amiri Quran OFL, ca
  assert.ok(!read('src/pages/learn.js').includes('preload="metadata"'));
  const idx=read('index.html');
  assert.match(idx,/display=swap/);assert.match(idx,/Noto\+Naskh\+Arabic/);
- assert.match(idx,/\?v=17/);
- assert.match(read('sw.js'),/siraj-v17/);
+ assert.match(idx,/\?v=18/);
+ assert.match(read('sw.js'),/siraj-v18/);
  assert.match(read('sw.js'),/amiri-quran-arabic\.woff2/);
  const font=fs.readFileSync(new URL('../assets/fonts/amiri-quran-arabic.woff2',import.meta.url));
  assert.equal(font.subarray(0,4).toString(),'wOF2');

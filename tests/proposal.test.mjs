@@ -1,5 +1,5 @@
 // Proposal quick wins (2026-12-21) — non-conflicting items only.
-// Burgundy identity and informational (non-LMS) positioning are preserved.
+// Emerald identity and informational (non-LMS) positioning are preserved.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -53,25 +53,26 @@ test('about page: methodology + trust message, no invented review team', () => {
   assert.ok(!pub.includes('فريق المراجعة'));
 });
 
-test('footer tagline present; burgundy kept, proposal green rejected', () => {
+test('footer tagline present; emerald adopted 2026-12-21, burgundy gone', () => {
   assert.ok(main.includes('معرفة موثوقة، وسرد يقرّب المعنى'));
   const tokens = read('src/design-system/tokens.css');
-  assert.ok(tokens.includes('#701F3D'));
-  assert.ok(!tokens.includes('#0B2F26'));
-  assert.ok(!tokens.includes('#176B50'));
+  assert.ok(tokens.includes('#124C3D'));
+  assert.ok(tokens.includes('#0B2F26') && tokens.includes('#176B50'));
+  assert.ok(!/#(701F3D|481329|913B5C)/i.test(tokens));
 });
 
-test('SW cache bumped to v17 everywhere', () => {
-  assert.match(read('sw.js'), /siraj-v17/);
-  assert.match(read('index.html'), /\?v=17/);
-  assert.match(main, /sw\.js\?v=17/);
+test('SW cache bumped to v18 everywhere', () => {
+  assert.match(read('sw.js'), /siraj-v18/);
+  assert.match(read('index.html'), /\?v=18/);
+  assert.match(main, /sw\.js\?v=18/);
 });
 
-test('visual refs: flat mosque motif in burgundy/gold, no figures, no green', () => {
+test('visual refs: flat mosque motif in emerald/gold, no figures, no burgundy', () => {
   assert.ok(pub.includes('mosqueMotif'));
   assert.ok(pub.includes('trust-motif'));
-  assert.ok(pub.includes('#701F3D') && pub.includes('#C5A46D'));
+  assert.ok(pub.includes('#124C3D') && pub.includes('#C6A15B'));
   const css = read('src/design-system/app.css');
   assert.ok(css.includes('.trust-card'));
-  assert.ok(!css.includes('#0B2F26') && !css.includes('#176B50'));
+  assert.ok(css.includes('#0B2F26') || css.includes('var(--emerald-deep)'));
+  assert.ok(!/#(701F3D|481329|913B5C)/i.test(css));
 });
