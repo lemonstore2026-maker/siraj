@@ -30,7 +30,7 @@ test('reading page: progress scaleX rAF, tools, pager, related, position, diacri
  for(const s of['reading-progress-bar','scaleX(${p})','requestAnimationFrame(update)',
   'reading-tools','font-plus','font-minus','siraj.readingFont','reading-theme','siraj.theme',
   'diacritics-toggle','aria-pressed="false"','copy-link','copy-quote','navigator.clipboard',
-  'reading-pager','الحكاية السابقة','القصة التالية','حكايات ذات صلة',
+  'reading-pager','الحكاية السابقة','القصة التالية','قد يهمك أيضاً',
   'siraj.readingPos.','resume-banner','أكمل من حيث توقفت','siraj.favorites','siraj.lastReading',
   '__sirajCleanup'])
   assert.ok(learn.includes(s),s);
@@ -87,8 +87,8 @@ test('lazy media, audio preload none, font swap, self-hosted Amiri Quran OFL, ca
  assert.ok(!read('src/pages/learn.js').includes('preload="metadata"'));
  const idx=read('index.html');
  assert.match(idx,/display=swap/);assert.match(idx,/Noto\+Naskh\+Arabic/);
- assert.match(idx,/\?v=16/);
- assert.match(read('sw.js'),/siraj-v16/);
+ assert.match(idx,/\?v=17/);
+ assert.match(read('sw.js'),/siraj-v17/);
  assert.match(read('sw.js'),/amiri-quran-arabic\.woff2/);
  const font=fs.readFileSync(new URL('../assets/fonts/amiri-quran-arabic.woff2',import.meta.url));
  assert.equal(font.subarray(0,4).toString(),'wOF2');
