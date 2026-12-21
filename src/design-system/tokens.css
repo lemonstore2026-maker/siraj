@@ -3,54 +3,64 @@
 @font-face{font-family:"Amiri Quran";font-style:normal;font-weight:400;
  font-display:swap;src:url("../../assets/fonts/amiri-quran-arabic.woff2") format("woff2");
  unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
-/* SIRAJ design tokens — exact burgundy palette (Mahmoud, 2026-12-17).
-   Central source of truth for colour. NO green anywhere visible; the only
-   green left is inside the supplied identity/ logo files (untouched,
-   pending Mahmoud's burgundy-logo decision — docs/AUDIT-2026-12-17.md §4).
-   Legacy token names (--siraj-emerald-*, --primary-*, --secondary-*) are
-   preserved for compatibility but remapped to burgundy values.
-   Derived tints (surfaces only): rose #F6E9EE/#EFDCE3, gold-light #E4D2AE,
-   gold-text #7A5F2E (AA small text), dark surface #38101F, mid #5C1A33.
-   Rules: muted #B9788D (3.21:1 on ivory) and gold #C5A46D (2.21:1) are
-   decorative/large only, never small text; use --color-accent-text. */
+/* SIRAJ design tokens — deep emerald + antique gold (Mahmoud, 2026-12-21:
+   «نرجع للأخضر الزمردي والدهبي», superseding the 2026-12-17 burgundy).
+   Central source of truth for colour. Palette: Deep Emerald #0B2F26,
+   Primary Emerald #124C3D, Emerald Active #176B50, Antique Gold #C6A15B,
+   Parchment #F4F0E6, Ivory #F7F3E9, Sand #E8DDC7, Charcoal #202522.
+   Supplied identity/ logo files untouched — the green logo now matches.
+   Legacy token names (--siraj-emerald-*, --primary-*, --secondary-*)
+   preserved for compatibility, values are the emerald scale.
+   Derived tints (surfaces only): parchment tint #EFF3E8, emerald-light
+   #DDE9DC, champagne #E6D3A8, gold-text #7A5F2E (AA small text on ivory
+   5.41:1), dark surface #10362B, mid #0E3A2E, muted turquoise #78AFA0.
+   Contrast (computed): white/deep 14.49, white/primary 9.87,
+   white/active 6.45, charcoal/ivory 14.05, charcoal/gold 6.41,
+   deep/gold 5.97, gray/ivory 5.84, primary/ivory 8.91, active/ivory 5.82,
+   ivory/dark-bg 14.46, emerald-light/dark-bg 12.79, gold/dark-bg 6.60,
+   turquoise/dark-bg 6.44. Rules: gold #C6A15B (2.19:1 on ivory) and
+   turquoise #78AFA0 (2.25:1) are decorative/large only on light, never
+   small text; use --color-accent-text / --color-brand-text. Gold
+   surfaces always carry dark text. */
 :root {
   color-scheme: light;
-  --burgundy-primary: #701F3D; --burgundy-deep: #481329;
-  --burgundy-medium: #913B5C; --burgundy-muted: #B9788D;
-  --burgundy-light: #E8CBD4; --ivory: #FAF7F3; --white: #FFFFFF;
-  --gold: #C5A46D; --text-gray: #625B5E; --charcoal: #261D21;
-  --gradient-brand: linear-gradient(135deg, #481329 0%, #701F3D 55%, #913B5C 100%);
-  --gradient-brand-soft: linear-gradient(160deg, #701F3D, #481329);
-  --siraj-emerald-50: #F6E9EE; --siraj-emerald-100: #E8CBD4;
-  --siraj-emerald-200: #E8CBD4; --siraj-emerald-300: #B9788D;
-  --siraj-emerald-400: #913B5C; --siraj-emerald-500: #913B5C;
-  --siraj-emerald-600: #701F3D; --siraj-emerald-700: #5C1A33;
-  --siraj-emerald-800: #481329; --siraj-emerald-900: #481329;
-  --siraj-ivory: #FAF7F3; --siraj-sand: #EFDCE3;
-  --siraj-charcoal: #261D21; --siraj-gold: #C5A46D;
-  --siraj-gold-light: #E4D2AE; --siraj-gold-text: #7A5F2E;
+  --emerald-deep: #0B2F26; --emerald-primary: #124C3D;
+  --emerald-active: #176B50; --emerald-medium: #176B50;
+  --emerald-muted: #78AFA0; --emerald-light: #DDE9DC;
+  --parchment: #F4F0E6; --ivory: #F7F3E9; --white: #FFFFFF;
+  --gold: #C6A15B; --text-gray: #55615A; --charcoal: #202522;
+  --gradient-brand: linear-gradient(135deg, #0B2F26 0%, #124C3D 55%, #176B50 100%);
+  --gradient-brand-soft: linear-gradient(160deg, #124C3D, #0B2F26);
+  --siraj-emerald-50: #EFF3E8; --siraj-emerald-100: #DDE9DC;
+  --siraj-emerald-200: #DDE9DC; --siraj-emerald-300: #78AFA0;
+  --siraj-emerald-400: #176B50; --siraj-emerald-500: #176B50;
+  --siraj-emerald-600: #124C3D; --siraj-emerald-700: #0E3A2E;
+  --siraj-emerald-800: #0B2F26; --siraj-emerald-900: #0B2F26;
+  --siraj-ivory: #F7F3E9; --siraj-sand: #E8DDC7;
+  --siraj-charcoal: #202522; --siraj-gold: #C6A15B;
+  --siraj-gold-light: #E6D3A8; --siraj-gold-text: #7A5F2E;
 
-  --primary-50: #F6E9EE; --primary-100: #E8CBD4; --primary-200: #E8CBD4;
-  --primary-300: #B9788D; --primary-400: #913B5C; --primary-500: #913B5C;
-  --primary-600: #701F3D; --primary-700: #5C1A33;
-  --primary-800: #481329; --primary-900: #481329;
+  --primary-50: #EFF3E8; --primary-100: #DDE9DC; --primary-200: #DDE9DC;
+  --primary-300: #78AFA0; --primary-400: #176B50; --primary-500: #176B50;
+  --primary-600: #124C3D; --primary-700: #0E3A2E;
+  --primary-800: #0B2F26; --primary-900: #0B2F26;
 
-  --secondary-sage: #913B5C; --secondary-sage-text: #913B5C;
-  --secondary-teal: #913B5C; --secondary-teal-text: #913B5C;
-  --secondary-turquoise: #B9788D;
+  --secondary-sage: #176B50; --secondary-sage-text: #176B50;
+  --secondary-teal: #176B50; --secondary-teal-text: #176B50;
+  --secondary-turquoise: #78AFA0;
 
-  --neutral-ivory: #FAF7F3; --neutral-warm-white: #FFFFFF;
-  --neutral-parchment: #EFDCE3; --neutral-sand: #EFDCE3;
-  --neutral-charcoal: #261D21; --neutral-slate: #625B5E;
-  --neutral-slate-text: #625B5E;
+  --neutral-ivory: #F7F3E9; --neutral-warm-white: #FFFFFF;
+  --neutral-parchment: #E8DDC7; --neutral-sand: #E8DDC7;
+  --neutral-charcoal: #202522; --neutral-slate: #55615A;
+  --neutral-slate-text: #55615A;
 
-  --accent-gold: #C5A46D; --accent-champagne: #E4D2AE;
+  --accent-gold: #C6A15B; --accent-champagne: #E6D3A8;
   --accent-gold-text: #7A5F2E; --accent-gold-dark: #7A5F2E;
 
-  --semantic-success: #701F3D; --semantic-success-bg: #E8CBD4;
-  --semantic-warning: #7A5F2E; --semantic-warning-bg: #F6E9EE;
-  --semantic-error: #B3372F; --semantic-error-bg: #F6E9EE;
-  --semantic-info: #625B5E; --semantic-info-bg: #F6E9EE;
+  --semantic-success: #124C3D; --semantic-success-bg: #DDE9DC;
+  --semantic-warning: #7A5F2E; --semantic-warning-bg: #EFF3E8;
+  --semantic-error: #B3372F; --semantic-error-bg: #EFF3E8;
+  --semantic-info: #55615A; --semantic-info-bg: #EFF3E8;
 
   --color-bg: var(--neutral-ivory);
   --color-bg-subtle: var(--neutral-parchment);
@@ -65,15 +75,15 @@
   --color-brand-active: var(--primary-900);
   --color-accent: var(--accent-gold);
   --color-accent-text: var(--accent-gold-text);
-  --color-border: #E8CBD4;
-  --color-border-strong: #B9788D;
+  --color-border: #DDE9DC;
+  --color-border-strong: #78AFA0;
   --color-focus: var(--primary-600);
   --color-success: var(--semantic-success); --color-success-bg: var(--semantic-success-bg);
   --color-warning: var(--semantic-warning); --color-warning-bg: var(--semantic-warning-bg);
   --color-danger: var(--semantic-error); --color-danger-bg: var(--semantic-error-bg);
   --color-info: var(--semantic-info); --color-info-bg: var(--semantic-info-bg);
-  --color-on-gold: #481329; --color-brand-text: #701F3D;
-  --color-header-bg: #FAF7F3; --color-logo-filter: none;
+  --color-on-gold: #0B2F26; --color-brand-text: #124C3D;
+  --color-header-bg: #F7F3E9; --color-logo-filter: none;
 
   --font-display: "Cairo", "Tajawal", system-ui, sans-serif;
   --font-body: "Tajawal", "Cairo", system-ui, sans-serif;
@@ -91,36 +101,37 @@
   --space-16: 64px; --space-24: 96px;
   --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px;
   --radius-xl: 16px; --radius-pill: 999px;
-  --surface-rose: #F6E9EE; --surface-ivory: #FAF7F3;
-  --card-border: #E8CBD4; --radius-card: 12px;
+  --surface-parchment: #EFF3E8; --surface-ivory: #F7F3E9;
+  --card-border: #DDE9DC; --radius-card: 12px;
   --motion-fast: 200ms; --motion-med: 280ms; --motion-slow: 600ms;
-  --motion-page: 250ms; --ease-motion: cubic-bezier(.2,.7,.2,1);
+  --motion-page: 320ms; --motion-cinematic: 900ms; --ease-motion: cubic-bezier(.2,.7,.2,1);
   --font-reading: "Amiri", "Noto Naskh Arabic", serif;
   --reading-fs: clamp(19px, 18px + .35vw, 20px);
-  --family-1: #701F3D; --family-2: #913B5C;
-  --family-3: #7A5F2E; --family-4: #625B5E;
-  --shadow-sm: 0 1px 2px rgba(72, 19, 41, 0.08);
-  --shadow-md: 0 4px 12px rgba(72, 19, 41, 0.10);
-  --shadow-lg: 0 12px 32px rgba(72, 19, 41, 0.14);
+  --family-1: #124C3D; --family-2: #176B50;
+  --family-3: #7A5F2E; --family-4: #55615A;
+  --shadow-sm: 0 1px 2px rgba(11, 47, 38, 0.08);
+  --shadow-md: 0 4px 12px rgba(11, 47, 38, 0.10);
+  --shadow-lg: 0 12px 32px rgba(11, 47, 38, 0.14);
 }
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #261D21; --color-bg-subtle: #38101F;
-  --color-surface: #38101F; --color-surface-2: #38101F;
-  --color-text: #FAF7F3; --color-text-secondary: #E8CBD4;
-  --color-muted: #E8CBD4; --color-text-on-brand: #261D21;
-  --color-brand: #B9788D; --color-brand-hover: #E8CBD4;
-  --color-brand-active: #B9788D;
-  --color-accent: #C5A46D; --color-accent-text: #C5A46D;
-  --color-border: #481329; --color-border-strong: #913B5C;
-  --color-focus: #C5A46D;
-  --color-success: #B9788D; --color-success-bg: rgba(112, 31, 61, 0.35);
-  --color-warning: #E4D2AE; --color-warning-bg: rgba(197, 164, 109, 0.20);
+  --color-bg: #0A2620; --color-bg-subtle: #10362B;
+  --color-surface: #10362B; --color-surface-2: #10362B;
+  --color-text: #F7F3E9; --color-text-secondary: #DDE9DC;
+  --color-muted: #DDE9DC; --color-text-on-brand: #202522;
+  --color-brand: #78AFA0; --color-brand-hover: #DDE9DC;
+  --color-brand-active: #78AFA0;
+  --color-accent: #C6A15B; --color-accent-text: #C6A15B;
+  --color-border: #0B2F26; --color-border-strong: #176B50;
+  --color-focus: #C6A15B;
+  --color-success: #78AFA0; --color-success-bg: rgba(18, 76, 61, 0.35);
+  --color-warning: #E6D3A8; --color-warning-bg: rgba(198, 161, 91, 0.20);
   --color-danger: #F0A49C; --color-danger-bg: rgba(179, 55, 47, 0.28);
-  --color-info: #E8CBD4; --color-info-bg: rgba(98, 91, 94, 0.32);
-  /* v16 dark-mode contrast: gold surfaces always carry dark text;
-     brand-as-text lightened to AA on dark surfaces. */
-  --color-on-gold: #261D21; --color-on-gold-hover: #261D21;
-  --color-brand-text: #E8CBD4; --color-header-bg: #1D1216;
-  --color-logo-filter: brightness(0) invert(1);
+  --color-info: #DDE9DC; --color-info-bg: rgba(85, 97, 90, 0.32);
+  /* Dark = deep emerald-charcoal; gold surfaces always carry dark text;
+     brand-as-text lightened to AA on dark surfaces; supplied green logo
+     sits on a parchment plate (app.css), no invert filter. */
+  --color-on-gold: #202522; --color-on-gold-hover: #202522;
+  --color-brand-text: #DDE9DC; --color-header-bg: #081F19;
+  --color-logo-filter: none;
 }
