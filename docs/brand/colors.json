@@ -1,40 +1,87 @@
 {
-  "name": "SIRAJ color system — exact burgundy palette",
-  "version": "1.0.0",
-  "status": "exact palette adopted 2026-12-17 (Mahmoud); identity/ logo files untouched and still contain supplied green pending burgundy-logo decision; no green visible in UI",
+  "name": "SIRAJ color system — deep emerald + antique gold",
+  "version": "2.0.0",
+  "status": "adopted 2026-12-21 (Mahmoud: «نرجع للأخضر الزمردي والدهبي»), superseding 2026-12-17 burgundy; identity/ logo files untouched, supplied green logo now matches",
   "palette": {
-    "primary": "#701F3D",
-    "deep": "#481329",
-    "medium": "#913B5C",
-    "muted": "#B9788D",
-    "light": "#E8CBD4",
-    "ivory": "#FAF7F3",
+    "deep": "#0B2F26",
+    "primary": "#124C3D",
+    "active": "#176B50",
+    "mutedTurquoise": "#78AFA0",
+    "light": "#DDE9DC",
+    "parchment": "#F4F0E6",
+    "ivory": "#F7F3E9",
+    "sand": "#E8DDC7",
     "white": "#FFFFFF",
-    "mutedGold": "#C5A46D",
-    "textGray": "#625B5E",
-    "darkCharcoal": "#261D21"
+    "antiqueGold": "#C6A15B",
+    "textGray": "#55615A",
+    "charcoal": "#202522"
   },
   "derivedTints": {
-    "roseTint": "#F6E9EE",
-    "roseSurface": "#EFDCE3",
-    "goldLight": "#E4D2AE",
+    "parchmentTint": "#EFF3E8",
+    "champagne": "#E6D3A8",
     "goldText": "#7A5F2E",
-    "darkSurface": "#38101F",
-    "midBurgundy": "#5C1A33"
+    "darkBackground": "#0A2620",
+    "darkSurface": "#10362B",
+    "midEmerald": "#0E3A2E"
   },
   "primary": {
-    "50": "#F6E9EE", "100": "#E8CBD4", "200": "#E8CBD4", "300": "#B9788D",
-    "400": "#913B5C", "500": "#913B5C", "600": "#701F3D", "700": "#5C1A33",
-    "800": "#481329", "900": "#481329"
+    "50": "#EFF3E8",
+    "100": "#DDE9DC",
+    "200": "#DDE9DC",
+    "300": "#78AFA0",
+    "400": "#176B50",
+    "500": "#176B50",
+    "600": "#124C3D",
+    "700": "#0E3A2E",
+    "800": "#0B2F26",
+    "900": "#0B2F26"
   },
   "themes": {
-    "light": {"background": "#FAF7F3", "surface": "#FFFFFF", "surface2": "#EFDCE3", "text": "#261D21", "textSecondary": "#625B5E", "brand": "#701F3D", "accent": "#C5A46D", "accentText": "#7A5F2E", "border": "#E8CBD4"},
-    "dark": {"background": "#261D21", "surface": "#38101F", "surface2": "#38101F", "text": "#FAF7F3", "textSecondary": "#E8CBD4", "accent": "#C5A46D", "gold": "#C5A46D", "border": "#481329", "borderStrong": "#913B5C"}
+    "light": {
+      "background": "#F7F3E9",
+      "surface": "#FFFFFF",
+      "surface2": "#E8DDC7",
+      "text": "#202522",
+      "textSecondary": "#55615A",
+      "brand": "#124C3D",
+      "accent": "#C6A15B",
+      "accentText": "#7A5F2E",
+      "border": "#DDE9DC"
+    },
+    "dark": {
+      "background": "#0A2620",
+      "surface": "#10362B",
+      "surface2": "#10362B",
+      "text": "#F7F3E9",
+      "textSecondary": "#DDE9DC",
+      "brand": "#78AFA0",
+      "accent": "#C6A15B",
+      "gold": "#C6A15B",
+      "border": "#0B2F26",
+      "borderStrong": "#176B50"
+    }
+  },
+  "contrast": {
+    "white/deep": 14.49,
+    "white/primary": 9.87,
+    "white/active": 6.45,
+    "charcoal/ivory": 14.05,
+    "charcoal/gold": 6.41,
+    "deep/gold": 5.97,
+    "gray/ivory": 5.84,
+    "primary/ivory": 8.91,
+    "active/ivory": 5.82,
+    "goldText/ivory": 5.41,
+    "ivory/darkBackground": 14.46,
+    "light/darkBackground": 12.79,
+    "gold/darkBackground": 6.6,
+    "turquoise/darkBackground": 6.44
   },
   "rules": [
-    "Muted #B9788D and gold #C5A46D are decorative/large only, never small text on ivory",
-    "Gradient within palette: #481329 -> #701F3D -> #913B5C, white text",
-    "No green anywhere visible; supplied logo files are the sole exception pending Mahmoud's decision"
+    "Gold #C6A15B (2.19:1) and turquoise #78AFA0 (2.25:1) decorative/large only on light, never small text",
+    "Gold surfaces always carry dark text",
+    "Gradient: #0B2F26 -> #124C3D -> #176B50, white text",
+    "Reading surfaces parchment/ivory; generated/illustrative imagery labelled illustrative, never archival"
   ],
-  "contrastReport": "docs/AUDIT-2026-12-17.md section 3"
+  "contrastReport": "src/design-system/tokens.css header (computed 2026-12-21)"
 }
