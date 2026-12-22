@@ -35,12 +35,12 @@ export function Companions(ctx){const q=(ctx.query.get('q')||'').trim(),cat=ctx.
  <p class="hero-lead">${total} سيرة موثقة بالمصادر حتى الآن — الموسوعة تنمو بالمراجعة العلمية، ولا ندّعي اكتمالها. أغلفة مصورة توضيحية للعمارة والطبيعة مع الاسم بخط عربي، بلا بورتريهات مختلقة.</p>
  <p class="hero-actions"><a class="btn btn-primary" href="#/path/path-companions">${icon('route',18)} رحلة قصصية: في صحبة الصحابة</a>
  <a class="btn btn-outline" href="#/ghazawat">${icon('shield',18)} موسوعة الغزوات</a>
- <a class="btn btn-outline" href="#/sources">${icon('scroll',18)} مكتبة المصادر</a></p>
+ <a class="btn btn-outline" href="#/references">${icon('scroll',18)} المراجع</a></p>
  <section class="card benefit mt-6"><h2>${icon('heart')} قسم الصحابيات وأمهات المؤمنين</h2>
  <p>قسم متكامل لا صفحات مختصرة: ${R.publishedCompanions().filter(c=>c.gender==='female').length} صحابية حتى الآن، من خديجة وعائشة وحفصة وأم سلمة وفاطمة وأسماء ونسيبة أم عمارة وسمية والشفاء وأم سليم وصفية بنت عبد المطلب، بملفات موثقة من الطبقات الكبرى والإصابة والاستيعاب وأسد الغابة وسير أعلام النبلاء وتاريخ دمشق.</p>
  <p>${R.publishedCompanions().filter(c=>c.gender==='female').map(c=>`<a class="chip" href="#/companion/${c.id}">${esc(c.name)}</a>`).join(' ')}</p>
  <p><a class="btn btn-gold btn-sm" href="#/companions?gender=female">تصفح قسم الصحابيات</a>
- <a class="btn btn-outline btn-sm" href="#/sources?cat=companions-backbone">مصادر تراجم الصحابة</a></p></section>
+ <a class="btn btn-outline btn-sm" href="#/references?cat=companions-backbone">مراجع تراجم الصحابة</a></p></section>
  <form id="comp-form" class="card filters" role="search">
  <div class="field grow"><label class="label" for="cq">بحث بالاسم أو الكنية أو اللقب</label><input type="search" class="input" id="cq" name="q" value="${esc(q)}" placeholder="مثال: أبو بكر، ذات النطاقين…"></div>
  <div class="field"><label class="label">التصنيف</label><select class="select" name="cat"><option value="">الكل</option>${opt(COMPANION_CATEGORIES,cat)}</select></div>
@@ -154,7 +154,7 @@ export function Ghazawat(ctx){const q=(ctx.query.get('q')||'').trim(),st=ctx.que
  <p class="text-muted">${esc(GHAZAWAT_COUNT_NOTE)}</p>
  <p class="hero-actions"><a class="btn btn-outline" href="#/saraya">${icon('route',18)} السرايا والبعوث</a>
  <a class="btn btn-outline" href="#/companions">${icon('users',18)} الصحابة والصحابيات</a>
- <a class="btn btn-outline" href="#/sources">${icon('scroll',18)} المصادر</a>
+ <a class="btn btn-outline" href="#/references">${icon('scroll',18)} المراجع</a>
  <a class="btn btn-outline" href="#/timeline">${icon('calendar',18)} الخط الزمني</a></p>
  <form id="gh-form" class="card filters" role="search"><div class="field grow"><label class="label">بحث</label>
  <input type="search" class="input" name="q" value="${esc(q)}" placeholder="مثال: بدر، الخندق…"></div>
@@ -179,7 +179,7 @@ export function Saraya(ctx){const q=(ctx.query.get('q')||'').trim(),type=ctx.que
  <p class="hero-lead">${esc(COUNT_HEADLINE)}</p>
  <p class="text-muted">${esc(SARAYA_COUNT_NOTE)}</p>
  <p class="hero-actions"><a class="btn btn-outline" href="#/ghazawat">${icon('shield',18)} الغزوات</a>
- <a class="btn btn-outline" href="#/sources">${icon('scroll',18)} المصادر</a></p>
+ <a class="btn btn-outline" href="#/references">${icon('scroll',18)} المراجع</a></p>
  <form id="sa-form" class="card filters" role="search"><div class="field grow"><label class="label">بحث بالاسم أو القائد</label>
  <input type="search" class="input" name="q" value="${esc(q)}"></div>
  <div class="field"><label class="label">النوع</label><select class="select" name="type"><option value="">الكل</option>
@@ -240,7 +240,7 @@ export function EventPage(kind){return function(ctx){const e=R.eventById(ctx.par
  <p>${comps.map(c=>`<a class="chip" href="#/companion/${c.id}">${esc(c.name)}</a>`).join(' ')}</p></section>`:''}
  ${list('دروس وعبر',e.lessons||d.lessons)}
  <section class="card benefit mt-6"><h2>${icon('scroll')} المصادر والمراجع</h2>
- ${srcs.length?`<ul>${srcs.map(s=>`<li><a href="#/sources?s=${s.id}">${esc(s.title)}</a> — ${esc(s.author)} <span class="badge tier-badge">${esc(tierAr(s.tier))}</span></li>`).join('')}</ul>`
+ ${srcs.length?`<ul>${srcs.map(s=>`<li><a href="#/references/${s.id}">${esc(s.title)}</a> — ${esc(s.author)} <span class="badge tier-badge">${esc(tierAr(s.tier))}</span></li>`).join('')}</ul>`
  :'<p class="text-muted">لا مصادر مدققة مرتبطة بعد — لذلك لا يُعدّ المقال مكتملًا.</p>'}
  <p class="meta">حالة الاكتمال محسوبة آليًا من معايير معلنة؛ المقال القصير لا يُسمّى مكتملًا أبدًا.</p></section>
  </article>`}}

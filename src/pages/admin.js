@@ -88,7 +88,7 @@ if(['companions','ghazawat','saraya','sources','locations'].includes(tab)){
  const REG={companions:{title:'موسوعة الصحابة والصحابيات',list:()=>R.companions(),kind:'companion',href:i=>'#/companion/'+i.id},
   ghazawat:{title:'سجل الغزوات',list:()=>R.ghazawat(),kind:'ghazwa',href:i=>'#/ghazwa/'+i.id},
   saraya:{title:'سجل السرايا والبعوث',list:()=>R.saraya(),kind:'sariyya',href:i=>'#/sariyya/'+i.id},
-  sources:{title:'مكتبة المصادر',list:()=>R.sourcesLib(),kind:null,href:i=>'#/sources?s='+i.id},
+  sources:{title:'المراجع',list:()=>R.sourcesLib(),kind:null,href:i=>'#/references/'+i.id},
   locations:{title:'أماكن السيرة',list:()=>R.locations(),kind:null,href:i=>'#/locations?l='+i.id}}[tab];
  const edit=ctx.query.get('edit');
  if(edit){const item=edit==='new'?{id:'new',name:'',title:'',status:'draft',overview:'',biography:'',dateAH:'',sources:[],references:[],verification:'partial',revisions:[]}
