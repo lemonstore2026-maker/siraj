@@ -595,3 +595,32 @@ main .card:hover .photo-cover .cover-photo{transform:scale(1.06)}
 @media(prefers-reduced-motion:reduce){
  main .card:hover .photo-cover .cover-photo{transform:none}
  .photo-cover .cover-photo{transition:none}}
+
+/* Cinematic intro (v22): first-visit splash + About embed + footer replay.
+   Deep emerald backdrop, gold controls, content renders behind the splash. */
+.intro-splash{position:fixed;inset:0;z-index:200;background:#0B2F26;opacity:1;
+ transition:opacity .45s ease;animation:intro-in .45s ease}
+@keyframes intro-in{from{opacity:0}to{opacity:1}}
+.intro-splash.closing{opacity:0;pointer-events:none}
+.intro-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0B2F26}
+.intro-controls{position:absolute;inset-inline:0;bottom:calc(18px + env(safe-area-inset-bottom));
+ display:flex;justify-content:space-between;align-items:center;padding-inline:18px;gap:12px}
+.intro-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 20px;
+ border-radius:999px;border:1px solid rgba(198,161,91,.85);cursor:pointer;
+ background:rgba(11,47,38,.78);color:#F7F3E9;font:inherit;font-weight:700;
+ backdrop-filter:blur(6px);transition:background .25s ease,transform .25s ease}
+.intro-btn:hover{background:rgba(18,76,61,.92)}
+.intro-btn:focus-visible{outline:3px solid #C6A15B;outline-offset:3px}
+.intro-skip{background:#C6A15B;color:#0B2F26}
+.intro-skip:hover{background:#E6D3A8}
+.intro-embed{margin:1.6rem 0 0;border-radius:22px;overflow:hidden;background:#0B2F26;
+ border:1px solid rgba(198,161,91,.55);box-shadow:0 14px 34px rgba(11,47,38,.22)}
+.intro-embed video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#0B2F26}
+.intro-embed figcaption{padding:12px 18px;color:#EFF3E8;text-align:center;
+ font-family:var(--font-quote);font-size:1.05rem}
+.footer-link-btn{display:block;background:none;border:0;padding:0;margin:0;cursor:pointer;
+ font:inherit;color:#DDE9DC;text-align:start}
+.footer-link-btn:hover{color:#E6D3A8}
+@media(prefers-reduced-motion:reduce){
+ .intro-splash{animation:none;transition:none}
+ .intro-btn{transition:none}}
