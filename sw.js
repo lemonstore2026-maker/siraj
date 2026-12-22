@@ -1,5 +1,5 @@
-const CACHE='siraj-v23';const AUDIO_CACHE='siraj-audio-v1';const MEDIA_CACHE='siraj-media-v1';
-const CORE=['./','index.html','manifest.webmanifest','src/main.js?v=23','src/design-system/tokens.css?v=23','src/design-system/styles.css?v=23','src/design-system/app.css?v=23','assets/identity/siraj-symbol.svg','assets/identity/siraj-app-icon.svg','assets/fonts/amiri-quran-arabic.woff2','assets/images/hero.webp','assets/images/intro-poster.webp'];
+const CACHE='siraj-v24';const AUDIO_CACHE='siraj-audio-v1';const MEDIA_CACHE='siraj-media-v1';
+const CORE=['./','index.html','manifest.webmanifest','src/main.js?v=24','src/design-system/tokens.css?v=24','src/design-system/styles.css?v=24','src/design-system/app.css?v=24','assets/identity/siraj-symbol.svg','assets/identity/siraj-app-icon.svg','assets/fonts/amiri-quran-arabic.woff2','assets/images/hero.webp','assets/images/intro-poster.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x!==AUDIO_CACHE&&x!==MEDIA_CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);
