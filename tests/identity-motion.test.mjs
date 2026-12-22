@@ -12,7 +12,7 @@ test('v19 identity: emerald/gold/parchment tokens, burgundy swept from UI',()=>{
  for(const f of[...walk('src/'),'index.html','manifest.webmanifest','assets/favicon.svg'])
   assert.ok(!burgundy.test(read(f)),'burgundy in '+f);
  assert.match(read('index.html'),/theme-color" content="#124C3D"/);
- assert.match(read('sw.js'),/siraj-v24/);assert.match(read('index.html'),/\?v=24/)});
+ assert.match(read('sw.js'),/siraj-v25/);assert.match(read('index.html'),/\?v=25/)});
 test('v19 contrast AA: white on emerald stops, dark on gold, dark theme pairs',()=>{
  const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
  const cr=(a,b)=>{const[x,y]=[lum(a),lum(b)];return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};

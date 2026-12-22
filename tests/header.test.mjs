@@ -18,7 +18,7 @@ test('v24 header: slim rows, all 11 nav items, actions preserved', () => {
   assert.match(css, /\.main-nav \.nav-link\.active\{background:linear-gradient\(135deg,var\(--gold-light\),var\(--gold\)\)/);
   assert.match(css, /\.icon-btn\[data-count\]::after\{inset-block-start:-5px/);
   assert.match(css, /@media\(max-width:560px\)\{[\s\S]*?#theme-btn/);
-  assert.match(read('sw.js'), /siraj-v24/); assert.match(read('index.html'), /\?v=24/);
+  assert.match(read('sw.js'), /siraj-v25/); assert.match(read('index.html'), /\?v=25/);
 });
 
 test('v24 buttons: one pill shape, sm/md/lg scale, emerald/gold tokens', () => {
@@ -35,11 +35,13 @@ test('v24 buttons: one pill shape, sm/md/lg scale, emerald/gold tokens', () => {
 });
 
 test('v24 footer: balanced columns + BY MAZ studio credit, FAB clearance', () => {
-  assert.ok(main.includes('BY <b>MAZ</b> studio'));
+  assert.ok(main.includes('assets/brand/maz-studio-logo.svg'), 'official MAZ logo referenced');
+  assert.ok(fs.existsSync(root + 'assets/brand/maz-studio-logo.svg'), 'logo file installed');
+  assert.ok(main.includes('<span>BY</span>') && main.includes('<b>MAZ</b><span>studio</span>'));
   assert.ok(main.includes('href="https://maz-studio-nine.vercel.app/" target="_blank" rel="noopener"'));
   for (const s of ['الأقسام','روابط سريعة','المنهجية والتواصل','المراجع','شاهد الانترو'])
     assert.ok(main.includes(s), s);
   assert.match(css, /\.footer-bottom\{[^}]*padding-block:16px 92px/);
-  assert.match(css, /\.maz-credit\{[^}]*background:#fff;color:#000/);
+  assert.match(css, /\.footer-bottom a\.maz-credit\{[^}]*background:#fff;color:#000/);
   assert.match(css, /\.site-footer nav\{display:grid;gap:7px/);
 });
