@@ -49,3 +49,16 @@ update docs. Completed = implemented + tested only.
 | Proposal quick wins v17 | Completed (local, unpublished) | 2026-12-21 Mahmoud proposal docx + 2 visual refs, non-conflicting items only (green palette REJECTED, burgundy #124C3D kept; informational not LMS): docs/PROPOSAL-GAP-2026-12-21.md gap map (exists/implemented/deferred); homepage «من ذاكرة التاريخ» deterministic daily real registry item (companion/ghazwa/sariyya/timeline, labelled, linked) + «مصادر موثوقة — منهجيتنا في التوثيق» trust section with flat SVG mosque/crescent/arch motif (burgundy/ivory/gold, architecture/nature only, no figures) linking #/sources + #/about; article correction link «لاحظت معلومة تحتاج مراجعة؟» → contact prefilled topic/msg (Contact reads query), related heading «قد يهمك أيضاً»; global search visible type badges (قصة/حكاية/صحابي/صحابية/غزوة/سرية/مكان/سورة/مصدر, locations added) + proposal empty-state text; About methodology + trust-message sections (honest, no invented review team); footer tagline «معرفة موثوقة، وسرد يقرّب المعنى»; deferred: اسأل سراج AI (backend/cost/retrieval), Supabase link, clean-URL SEO/prerender, analytics/KPIs/most-read (need real data), newsletter (no fake subscribe), review dates/reviewer names (no real data); sw siraj-v18; tests 79/79 |
 
 - 2026-12-21 v18 (local, not published): Mahmoud decided return to deep emerald + antique gold («نرجع للأخضر الزمردي والدهبي») superseding burgundy, cinematic motion priority («الحركات السينمائية برضو ناخدها»). Emerald/gold/parchment tokens centralized, burgundy/rose swept from UI (kids scenes, map, covers, FAB, prayer section, dark theme deep emerald-charcoal, supplied green logo as-is on parchment plate on dark). Cinematic hero (layered SVG mosque/minarets/palms/crescent/stars/dunes, illuminated Makkah-Madinah route draw, parallax), golden-light logo reveal, 5 category tiles with architectural SVG covers, home events + journey map + quiz/library/media actions (real routes/media only, no AI robot section), animated map route, manuscript page transitions, unified reveals/card gold glow. SW siraj-v18. Standalone prayer app + MADAR /siraj remain burgundy pending his decision.
+
+## 2026-12-22 — Cinematic illustrative images (v19, local, not published)
+Mahmoud: «انا عايز صور في الموقع زي الصور المرفقة». 11 original generated
+images in assets/images/ (hero 1920w, cards 800w, map parchment 1200w; total
+673KB webp): hero mosque dusk + illuminated route, 5 category covers
+(quran/seerah/history/sunnah/stories), parchment Arabian-peninsula map (no
+labels), quiz, library, media, Kaaba (timeline thumb). Architecture/objects/
+landscape only — no people/figures/riders, no robot, no readable fake text;
+labelled «صور توضيحية». Integrated: hero photo background + emerald overlay +
+parallax layer, category image tiles with gold border/hover zoom, أحداث بارزة
+circular thumbnails, parchment background behind journey SVG map (route
+animation kept), quiz/library/media card images. Lazy below fold, hero
+preloaded, aspect-ratio/width-height set. Tests 86/86, SW siraj-v19.
