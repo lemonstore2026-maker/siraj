@@ -1,5 +1,5 @@
-const CACHE='siraj-v19';const AUDIO_CACHE='siraj-audio-v1';
-const CORE=['./','index.html','manifest.webmanifest','src/main.js?v=19','src/design-system/tokens.css?v=19','src/design-system/styles.css?v=19','src/design-system/app.css?v=19','assets/identity/siraj-symbol.svg','assets/identity/siraj-app-icon.svg','assets/fonts/amiri-quran-arabic.woff2','assets/images/hero.webp'];
+const CACHE='siraj-v20';const AUDIO_CACHE='siraj-audio-v1';
+const CORE=['./','index.html','manifest.webmanifest','src/main.js?v=20','src/design-system/tokens.css?v=20','src/design-system/styles.css?v=20','src/design-system/app.css?v=20','assets/identity/siraj-symbol.svg','assets/identity/siraj-app-icon.svg','assets/fonts/amiri-quran-arabic.woff2','assets/images/hero.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x!==AUDIO_CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);
