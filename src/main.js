@@ -47,15 +47,17 @@ ${user?`<a class="icon-btn" href="#/dashboard?tab=notifications" aria-label="${t
 <img loading="lazy" decoding="async" src="assets/identity/siraj-horizontal.svg" alt="سِراج SIRAJ" class="drawer-logo">
 <nav>${drawerNav.map(n=>`<a class="side-link ${section===n[0]?'active':''}" ${section===n[0]?'aria-current="page"':''} href="#/${n[0]}">${n[1]}</a>`).join('')}
 ${user?`<a class="side-link" href="#/dashboard">${t('dashboard')}</a>${user.role==='admin'?`<a class="side-link" href="#/admin">${t('admin')}</a>`:''}`:`<a class="side-link" href="#/login">${t('login')}</a><a class="side-link" href="#/register">${t('register')}</a>`}
-<a class="side-link" href="#/design-system">${t('design')}</a></nav></aside>
+<a class="side-link" href="#/design-system">${t('design')}</a>
+${user?`<a class="side-link" href="#/dashboard?tab=notifications">${t('notifications')}${unread?` (${unread})`:''}</a>`:''}
+<button class="side-link drawer-theme" id="drawer-theme-btn" type="button">${theme==='dark'?'الوضع النهاري':'الوضع الليلي'}</button></nav></aside>
 <main id="main" tabindex="-1">${content}</main>
 <a class="quran-fab" id="quran-fab" href="#/quran" aria-label="القرآن الكريم" title="القرآن الكريم — اسحب لتحريك الزر">${icon('book-open',22)}<span>القرآن</span></a>
 <footer class="site-footer"><div class="container footer-grid">
-<div><img loading="lazy" decoding="async" src="assets/identity/siraj-horizontal.svg" alt="سِراج SIRAJ" class="footer-logo"><p>منصة معلوماتية عربية تشرح السنة وسيرة النبي محمد ﷺ بأسلوب قصصي مناسب للجميع، بمصادر موثقة.</p><p class="footer-tagline">معرفة موثوقة، وسرد يقرّب المعنى</p></div>
-<nav aria-label="روابط المنصة"><h3>المنصة</h3><a href="#/quran">القرآن الكريم</a><a href="#/about">عن سِراج</a><a href="#/library">المكتبة</a><a href="#/timeline">الخط الزمني</a><a href="#/stories">القصص</a><a href="#/kids">حكايات للأطفال</a><a href="#/prayer">مواقيت الصلاة</a><a href="#/companions">موسوعة الصحابة</a><a href="#/ghazawat">الغزوات</a><a href="#/saraya">السرايا</a><a href="#/references">المراجع</a><a href="#/locations">الأماكن</a></nav>
-<nav aria-label="روابط القراءة"><h3>القراءة</h3><a href="#/register">إنشاء حساب</a><a href="#/dashboard">مكتبتي</a><a href="#/design-system">نظام التصميم</a><a href="#/contact">تواصل</a><button type="button" class="footer-link-btn" id="intro-replay">شاهد الانترو</button></nav>
-<nav aria-label="روابط قانونية"><h3>قانوني</h3><a href="#/privacy">الخصوصية</a><a href="#/terms">الشروط</a><a href="#/disclaimer">إخلاء المسؤولية</a></nav>
-</div><div class="container footer-bottom">© 2026 سِراج SIRAJ — محتوى موثق بالمصادر، وأغلفة هندسية لا تصوّر النبي ﷺ.</div></footer>`}
+<div class="footer-brand"><img loading="lazy" decoding="async" src="assets/identity/siraj-horizontal.svg" alt="سِراج SIRAJ" class="footer-logo"><p>منصة معلوماتية عربية تشرح السنة وسيرة النبي محمد ﷺ بأسلوب قصصي مناسب للجميع، بمصادر موثقة.</p><p class="footer-tagline">معرفة موثوقة، وسرد يقرّب المعنى</p></div>
+<nav aria-label="أقسام المنصة"><h3>الأقسام</h3><a href="#/quran">القرآن الكريم</a><a href="#/library">المكتبة</a><a href="#/stories">القصص</a><a href="#/companions">موسوعة الصحابة</a><a href="#/ghazawat">الغزوات</a><a href="#/saraya">السرايا</a><a href="#/timeline">الخط الزمني</a><a href="#/kids">حكايات للأطفال</a><a href="#/prayer">مواقيت الصلاة</a><a href="#/locations">الأماكن</a></nav>
+<nav aria-label="روابط سريعة"><h3>روابط سريعة</h3><a href="#/">الرئيسية</a><a href="#/references">المراجع</a><a href="#/dashboard">مكتبتي</a><a href="#/register">إنشاء حساب</a><button type="button" class="footer-link-btn" id="intro-replay">شاهد الانترو</button><a href="#/design-system">نظام التصميم</a></nav>
+<nav aria-label="المنهجية والتواصل"><h3>المنهجية والتواصل</h3><a href="#/about">عن سِراج ومنهجيتنا</a><a href="#/references">مصادرنا ومراجعنا</a><a href="#/contact">تواصل معنا</a><a href="#/privacy">الخصوصية</a><a href="#/terms">الشروط</a><a href="#/disclaimer">إخلاء المسؤولية</a></nav>
+</div><div class="container footer-bottom"><span>© 2026 سِراج SIRAJ — محتوى موثق بالمصادر، وأغلفة هندسية لا تصوّر النبي ﷺ.</span><a class="maz-credit" href="https://maz-studio-nine.vercel.app/" target="_blank" rel="noopener" aria-label="MAZ studio">BY <b>MAZ</b> studio</a></div></footer>`}
 const moduleCache=new Map();
 function loadRoute(loader){if(!moduleCache.has(loader))moduleCache.set(loader,loader());return moduleCache.get(loader)}
 let renderSeq=0;
@@ -95,7 +97,9 @@ document.getElementById('drawer-btn').onclick=()=>toggle(true);
 document.getElementById('drawer-close').onclick=()=>toggle(false);
 scrim.onclick=()=>toggle(false);
 drawer.querySelectorAll('a').forEach(a=>a.onclick=()=>toggle(false));
-document.getElementById('theme-btn').onclick=()=>{theme=theme==='dark'?'light':'dark';localStorage.setItem('siraj.theme',theme);document.documentElement.dataset.theme=theme;render()};
+const flipTheme=()=>{theme=theme==='dark'?'light':'dark';localStorage.setItem('siraj.theme',theme);document.documentElement.dataset.theme=theme;render()};
+document.getElementById('theme-btn').onclick=flipTheme;
+const dtb=document.getElementById('drawer-theme-btn');if(dtb)dtb.onclick=flipTheme;
 document.getElementById('search-btn').onclick=async()=>{
  // Lazy-load search data only when search is first opened (v16 perf).
  const[repo,ency,qdata]=await Promise.all([import('./services/repository.js'),import('./services/repository-ency.js'),import('./data/quran.js')]);
@@ -119,4 +123,4 @@ document.getElementById('intro-replay')?.addEventListener('click',()=>showIntro(
 document.getElementById('logout-btn')?.addEventListener('click',()=>{logout();toast('تم تسجيل الخروج');location.hash='#/';render()})}
 window.addEventListener('hashchange',render);
 render();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')){let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing||sessionStorage.getItem('siraj-sw-v17'))return;refreshing=true;sessionStorage.setItem('siraj-sw-v17','1');location.reload()});navigator.serviceWorker.register('sw.js?v=23',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing||sessionStorage.getItem('siraj-sw-v17'))return;refreshing=true;sessionStorage.setItem('siraj-sw-v17','1');location.reload()});navigator.serviceWorker.register('sw.js?v=24',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
