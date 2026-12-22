@@ -539,3 +539,57 @@ main .card:hover{transform:translateY(-3px);
 .home-action h3,.home-action p{padding-inline:22px}
 .home-action-img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block;margin-bottom:16px;border-bottom:2px solid rgba(198,161,91,.6)}
 @media(prefers-reduced-motion:reduce){.cat-tile:hover .cat-cover{transform:none}.hero-photo{transform:none!important}}
+
+/* Cinematic images on all pages (v20, Mahmoud 2026-12-22): photo covers,
+   image header bands, hero backgrounds. Illustrative artwork only;
+   emerald overlays keep white titles AA-readable in light and dark. */
+.photo-cover{padding:0;background:#0B2F26}
+.photo-cover .cover-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease-motion)}
+.photo-cover::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(11,47,38,.08),rgba(11,47,38,.18) 55%,rgba(11,47,38,.55))}
+.photo-cover .cover-title{position:relative;z-index:2;padding:16px;font-family:var(--font-quote);font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.7;color:#FFFDF8;text-shadow:0 2px 12px rgba(11,47,38,.75)}
+main .card:hover .photo-cover .cover-photo{transform:scale(1.06)}
+.reading-page .photo-cover,.narrow .photo-cover{border-radius:18px;border:1px solid rgba(198,161,91,.55);box-shadow:0 14px 34px rgba(11,47,38,.22)}
+/* Page header image band (motion.js wraps breadcrumb+h1+lead) */
+.page-hero-photo .page-hero-img{position:absolute;top:calc(-1 * clamp(2.5rem,7vw,4.5rem));bottom:0;
+ inset-inline:calc(50% - 50vw);width:100vw;height:calc(100% + clamp(2.5rem,7vw,4.5rem));
+ object-fit:cover;object-position:center 42%;z-index:-2;
+ border-bottom-left-radius:50% 26px;border-bottom-right-radius:50% 26px}
+.page-hero-photo::before{background:linear-gradient(180deg,rgba(11,47,38,.78),rgba(11,47,38,.62) 55%,rgba(11,47,38,.86));z-index:-1}
+.page-hero-photo::after{z-index:0}
+.page-hero-photo h1,.page-hero-photo .hero-lead,.page-hero-photo p,.page-hero-photo .breadcrumb{position:relative;z-index:1;text-shadow:0 2px 10px rgba(11,47,38,.65)}
+.page-hero .hero-actions .btn-outline{background:rgba(247,243,233,.92)}
+@media(max-width:760px){.page-hero-photo .page-hero-img{border-bottom-left-radius:50% 16px;border-bottom-right-radius:50% 16px}}
+/* Detail-page header image (path/quiz/dashboard/auth/about) */
+.detail-hero{position:relative;overflow:hidden;border-radius:22px;border:1px solid rgba(198,161,91,.55);
+ margin-bottom:1.4rem;box-shadow:0 14px 34px rgba(11,47,38,.2);background:#0B2F26}
+.detail-hero img{display:block;width:100%;aspect-ratio:16/6;object-fit:cover}
+.detail-hero figcaption{position:absolute;inset-inline:0;bottom:0;padding:10px 16px;color:#EFF3E8;
+ font-size:.82rem;background:linear-gradient(180deg,transparent,rgba(11,47,38,.82))}
+.auth-hero-img{display:block;width:calc(100% + 56px);max-width:none;margin:-28px -28px 18px;aspect-ratio:16/7;object-fit:cover;border-radius:18px 18px 0 0}
+.form-card{overflow:hidden}
+.dash-hero{margin-bottom:1.2rem}
+.dash-hero img{aspect-ratio:16/5}
+/* Qur'an + prayer hero backgrounds */
+.quran-hero .hero-bg-img,.prayer-hero .hero-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.quran-hero::before,.prayer-hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(11,47,38,.8),rgba(11,47,38,.66) 55%,rgba(11,47,38,.88))}
+.quran-hero>*:not(.hero-bg-img),.prayer-hero>*:not(.hero-bg-img){position:relative;z-index:2}
+.prayer-hero{position:relative;overflow:hidden}
+.prayer-hero .sun-arc{position:relative;z-index:2}
+/* Kids + home art photos */
+.kids-hero-art img{display:block;width:100%;height:100%;min-height:220px;object-fit:cover}
+.kids-reader-thumb{width:84px;height:56px;object-fit:cover;border-radius:12px;border:2px solid var(--gold);flex:none}
+.kids-reader-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.prayer-home-art img{display:block;width:100%;height:100%;min-height:180px;object-fit:cover;border-radius:18px}
+.prayer-home-art{flex:1 1 260px;max-width:420px}
+.about-hero-img{display:block;width:100%;height:100%;min-height:240px;object-fit:cover;border-radius:14px}
+/* Card thumbnails: sources, locations, quizzes, categories */
+.card-thumb{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:12px;
+ margin-bottom:14px;border:1px solid rgba(198,161,91,.5)}
+.cat-card .card-thumb{aspect-ratio:16/7}
+.source-card .card-thumb,.location-card .card-thumb{aspect-ratio:16/7}
+.timeline-detail .card-thumb{aspect-ratio:16/7}
+@media(prefers-reduced-motion:reduce){
+ main .card:hover .photo-cover .cover-photo{transform:none}
+ .photo-cover .cover-photo{transition:none}}
