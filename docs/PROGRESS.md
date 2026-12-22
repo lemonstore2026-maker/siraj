@@ -81,3 +81,5 @@ Architecture/nature/objects/animals-without-riders only — no people, no
 robot, no fake readable text (kiswa band kept plain after 3 regenerations).
 Lazy below fold, aspect-ratio/width-height anti-CLS, emerald overlays for
 AA title contrast light+dark, reduced-motion safe. Tests 89/89, SW siraj-v20.
+
+- v21 (2026-12-22): fixed tiny card-cover photos — legacy `.content-card .cover img{72px}` outranked photo-cover rule; scoped to `:not(.cover-photo)`, cover-photo rule strengthened, SW siraj-v21.
