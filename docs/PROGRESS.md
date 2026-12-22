@@ -62,3 +62,22 @@ parallax layer, category image tiles with gold border/hover zoom, أحداث ب�
 circular thumbnails, parchment background behind journey SVG map (route
 animation kept), quiz/library/media card images. Lazy below fold, hero
 preloaded, aspect-ratio/width-height set. Tests 86/86, SW siraj-v19.
+
+## 2026-12-22 — Cinematic images on ALL pages (v20, local, not published)
+Mahmoud: «عايز صور حية لكامل الصفحات داخل الموقع». 20 new original generated
+images (9 story covers, cat-cave, 4 companion themes, 4 event settings,
+prayer-dawn, kids-header; covers 800w, headers 1600w; added 1,340KB webp,
+31 images / ~2.0MB total) + reuse of v19 set. Central registry
+src/components/images.js maps every story/lesson/category/path/quiz/
+companion (by category)/ghazwa/sariyya (by setting)/timeline station (19)/
+source/location/page to a thematic image with Arabic alt labelled
+«صورة توضيحية». Page header image bands (library, stories, timeline,
+companions, ghazawat, saraya, sources, locations, contact/FAQ, legal,
+design-system) via motion.js; photo covers with calligraphy name on
+companion/event cards+details; story/article covers; Qur'an + prayer hero
+backgrounds; kids header + reader thumb; auth/dashboard/admin header images;
+path/quiz detail headers; source/location/category/quiz card thumbs.
+Architecture/nature/objects/animals-without-riders only — no people, no
+robot, no fake readable text (kiswa band kept plain after 3 regenerations).
+Lazy below fold, aspect-ratio/width-height anti-CLS, emerald overlays for
+AA title contrast light+dark, reduced-motion safe. Tests 89/89, SW siraj-v20.
