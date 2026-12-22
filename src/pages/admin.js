@@ -1,4 +1,5 @@
 import{esc,empty,statCard,toast,modal,catName,typeName}from'../components/ui.js';
+import{imgTag,imgAlt}from'../components/images.js';
 import{icon}from'../components/icons.js';
 import*as RContent from'../services/repository.js';
 import*as REncy from'../services/repository-ency.js';
@@ -23,7 +24,7 @@ function renderAdmin(ctx,tab,isAdmin){const u=ctx.user,q=(ctx.query.get('q')||''
 const searchForm=`<form class="filters" method="get" onsubmit="event.preventDefault();location.hash='#/admin?tab=${tab}&q='+encodeURIComponent(this.q.value)"><div class="field grow"><label class="label">بحث</label><input type="search" class="input" name="q" value="${esc(q)}"></div><button class="btn btn-outline">بحث</button></form>`;
 if(tab==='overview'){const all=users();const content=R.allContent();const act=load('activity',[]);const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5).toISOString().slice(0,10);return{d,n:act.filter(a=>a.day===d).length}});const max=Math.max(1,...days.map(x=>x.n));
 const recent=[...all].sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).slice(0,5);
-return`<h1>نظرة عامة</h1><div class="stat-grid">${statCard('القرّاء',all.filter(x=>x.role!=='admin').length,'users')}${statCard('مدير المحتوى',all.filter(x=>x.role==='admin').length,'shield')}${statCard('حكايات ومقالات منشورة',content.filter(c=>c.status==='published').length,'book')}${statCard('بانتظار المراجعة',content.filter(c=>c.status==='review').length,'eye')}${statCard('رسائل جديدة',load('messages',[]).filter(m=>m.status==='new').length,'mail')}</div>
+return`<figure class="detail-hero dash-hero">${imgTag('media','',{w:1600,h:500})}<figcaption>${imgAlt('media')}</figcaption></figure><h1>نظرة عامة</h1><div class="stat-grid">${statCard('القرّاء',all.filter(x=>x.role!=='admin').length,'users')}${statCard('مدير المحتوى',all.filter(x=>x.role==='admin').length,'shield')}${statCard('حكايات ومقالات منشورة',content.filter(c=>c.status==='published').length,'book')}${statCard('بانتظار المراجعة',content.filter(c=>c.status==='review').length,'eye')}${statCard('رسائل جديدة',load('messages',[]).filter(m=>m.status==='new').length,'mail')}</div>
 <div class="card benefit mt-6"><h2>نشاط القراءة — آخر 7 أيام</h2>${act.length?`<div class="chart">${days.map(x=>`<div class="chart-bar" style="--h:${Math.round(x.n/max*100)}%" data-value="${x.n}" data-label="${x.d.slice(5)}"></div>`).join('')}</div>`:'<p class="text-muted">لا نشاط مسجل بعد — الرسم يظهر من سجلات حقيقية فقط.</p>'}</div>
 <div class="card benefit mt-6"><h2>أحدث التسجيلات</h2>${recent.length?`<ul>${recent.map(x=>`<li>${esc(x.name)} — ${roleAr(x.role)} — ${esc(String(x.createdAt).slice(0,10))}</li>`).join('')}</ul>`:'<p class="text-muted">لا قرّاء بعد.</p>'}</div>`}
 if(tab==='content'){const edit=ctx.query.get('edit');if(edit)return contentForm(ctx,edit);

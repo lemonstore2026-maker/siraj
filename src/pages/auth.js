@@ -1,6 +1,7 @@
 import{register,login,logout,resendVerify,verifyEmail,requestRecovery,resetPassword,updateProfile}from'../services/auth.js';
 import{esc,toast,breadcrumb}from'../components/ui.js';
-const shell=(title,body)=>`<section class="section container narrow">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:title}])}<div class="card form-card"><img loading="lazy" decoding="async" src="assets/identity/siraj-symbol.svg" alt="" aria-hidden="true" width="64"><h1>${title}</h1>${body}</div></section>`;
+import{imgTag}from'../components/images.js';
+const shell=(title,body)=>`<section class="section container narrow">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:title}])}<div class="card form-card">${imgTag('library','auth-hero-img',{w:1200,h:525})}<img loading="lazy" decoding="async" src="assets/identity/siraj-symbol.svg" alt="" aria-hidden="true" width="64"><h1>${title}</h1>${body}</div></section>`;
 export function Login(ctx){if(ctx.user)return shell('أنت مسجل بالفعل',`<p>مرحبًا ${esc(ctx.user.name)}</p><p><a class="btn btn-primary" href="#/dashboard">مكتبتي</a> <button class="btn btn-ghost" id="logout-btn">تسجيل الخروج</button></p>`);
 return shell('تسجيل الدخول',`<form id="login-form" class="form" novalidate><div class="field"><label class="label" for="email">البريد الإلكتروني</label><input class="input" id="email" name="email" type="email" required autocomplete="email"></div>
 <div class="field"><label class="label" for="password">كلمة المرور</label><input class="input" id="password" name="password" type="password" required autocomplete="current-password"></div>

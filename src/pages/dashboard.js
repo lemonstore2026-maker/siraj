@@ -8,11 +8,12 @@ import{paths,contentById,quizzes}from'../services/repository.js';
 import*as L from'../services/learning.js';
 import{updateProfile}from'../services/auth.js';
 import{surahByNumber}from'../data/quran.js';
+import{imgTag,imgAlt}from'../components/images.js';
 const qget=(k,d)=>{try{const v=localStorage.getItem('siraj.quran.'+k);return v?JSON.parse(v):d}catch{return d}};
 const TABS=[['overview','مكتبتي','home'],['saved','محفوظاتي','bookmark'],['journeys','رحلاتي القصصية','route'],['collections','مجموعاتي','folder'],['notifications','إشعارات الجديد','bell'],['profile','حسابي','settings']];
 const LEGACY={paths:'journeys',achievements:'overview',certificates:'overview',classes:'overview',children:'overview',teaching:'overview',quizzes:'overview'};
 export function Dashboard(ctx){const u=ctx.user;
-if(!u)return`<section class="section container narrow">${empty('مكتبتي تحتاج حساب قارئ اختياري','كل حكايات سِراج وقصصه وموسوعاته مفتوحة للقراءة والاستماع دون حساب. الحساب فقط لحفظ محفوظاتك وموضع قراءتك وختمتك.','#/register','حساب قارئ اختياري')}</section>`;
+if(!u)return`<section class="section container narrow"><figure class="detail-hero dash-hero">${imgTag('library','',{w:1600,h:500})}<figcaption>${imgAlt('library')}</figcaption></figure>${empty('مكتبتي تحتاج حساب قارئ اختياري','كل حكايات سِراج وقصصه وموسوعاته مفتوحة للقراءة والاستماع دون حساب. الحساب فقط لحفظ محفوظاتك وموضع قراءتك وختمتك.','#/register','حساب قارئ اختياري')}</section>`;
 let tab=LEGACY[ctx.query.get('tab')]||ctx.query.get('tab')||'overview';
 if(!TABS.some(x=>x[0]===tab))tab='overview';
 const unread=L.notificationsOf(u.id).filter(n=>!n.read).length;
@@ -28,12 +29,12 @@ const kDone=new Set([...(khatmah.read||[]),...(khatmah.listened||[])]).size;
 if(tab==='overview'){const last=L.lastPosition(u.id);const lastItem=last&&contentById(last.lessonId);
 const qLast=qget('last',null);const qSurah=qLast&&surahByNumber(qLast.surah);
 const attempts=L.attemptsOf(u.id);
-return`<h1>أهلًا بك في مكتبتك يا ${esc(u.name)}</h1>
+return`<figure class="detail-hero dash-hero">${imgTag('library','',{w:1600,h:500})}<figcaption>${imgAlt('library')}</figcaption></figure><h1>أهلًا بك في مكتبتك يا ${esc(u.name)}</h1>
 <div class="stat-grid">${statCard('حكايات قرأتها',read.length,'book')}${statCard('محفوظاتي',L.bookmarksOf(u.id).length,'bookmark')}${statCard('من ختمتي',kDone+'/114','moon')}${statCard('مجموعاتي',L.collectionsOf(u.id).length,'folder')}</div>
 ${lastItem?`<div class="card benefit mt-6"><h2>أكمل القراءة من حيث توقفت</h2><p><strong>${esc(lastItem.title)}</strong></p><a class="btn btn-primary" href="#/${lastItem.type==='story'?'story':'lesson'}/${lastItem.id}">أكمل القراءة</a></div>`
 :`<div class="card benefit mt-6"><h2>ابدأ أول حكاية</h2><p>تصفح المكتبة واختر حكاية أو قصة صوتية تعجبك.</p><a class="btn btn-primary" href="#/library">المكتبة</a></div>`}
 <div class="card benefit mt-6"><h2>${icon('book-open',22)} ختمتي</h2>
-<div class="progress" role="progressbar" aria-valuenow="${Math.round(kDone/114*100)}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:${kDone/114*100}%"></div></div>
+<div class="progress" role="progressbar" aria-valuenow="${Math.round(kDone/114*100)}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="transform:scaleX(${kDone/114})"></div></div>
 <p class="meta">أتممت ${kDone} من 114 سورة — قراءةً: ${(khatmah.read||[]).length}، استماعًا: ${(khatmah.listened||[]).length}</p>
 <p>${qSurah?`<a class="btn btn-primary" href="#/quran/${qSurah.n}?ayah=${qLast.ayah||1}">أكمل من سورة ${esc(qSurah.name)}</a>`:'<a class="btn btn-primary" href="#/quran">افتح المصحف</a>'}</p></div>
 ${attempts.length?`<h2 class="mt-8">آخر «اختبر معلوماتك»</h2><ul>${attempts.slice(0,5).map(a=>`<li>${esc(quizzes().find(q=>q.id===a.quizId)?.title||a.quizId)} — أجبت عن ${a.score} من ${a.total} <span class="meta">${esc(a.at.slice(0,10))}</span></li>`).join('')}</ul>`:''}

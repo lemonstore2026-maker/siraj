@@ -1,6 +1,7 @@
 import{CITIES,METHODS,PRAYERS,prayerTimes,timesAsDates,fmtTime,qiblaBearing,nextPrayer}from'../services/prayer.js';
 import{esc,toast}from'../components/ui.js';
 import{icon}from'../components/icons.js';
+import{imgTag}from'../components/images.js';
 const KEY='siraj.prayer';
 export function prayerSettings(){try{return{city:'الزقازيق',lat:30.5877,lng:31.5020,method:'egyptian',asrFactor:1,notify:false,remind:10,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return{city:'الزقازيق',lat:30.5877,lng:31.5020,method:'egyptian',asrFactor:1,notify:false,remind:10}}}
 const save=s=>localStorage.setItem(KEY,JSON.stringify(s));
@@ -22,7 +23,7 @@ export function Prayer(){const s=prayerSettings();const now=new Date();
  for(let d=1;d<=new Date(y,mo+1,0).getDate();d++){const dt=new Date(y,mo,d),t=prayerTimes(dt,s);
   monthRows.push(`<tr class="${d===now.getDate()?'today-row':''}"><td>${d}</td>${PRAYERS.map(([k])=>`<td>${fmtTime(t[k])}</td>`).join('')}</tr>`)}
  return`<section class="section container prayer-page">
- <div class="prayer-hero">
+ <div class="prayer-hero">${imgTag('prayer-dawn','hero-bg-img',{w:1600,h:900,decorative:true})}
   <p class="eyebrow" style="color:#E6D3A8">${icon('sun',16)} سِراج لمواقيت الصلاة</p>
   <h1>مواقيت الصلاة — ${esc(s.city)}</h1>
   <p class="prayer-dates">${greg(now)}<br><span>${hijri(now)}</span></p>
