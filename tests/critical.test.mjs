@@ -53,7 +53,7 @@ test('4 perf: route code-splitting, lazy search, meta split, preload', () => {
   assert.match(read('src/components/ui.js'), /data\/meta\.js/);
   assert.match(read('src/data/content.js'), /export\{CATEGORIES,CONTENT_TYPES,AGE_GROUPS,LEVELS\}from'\.\/meta\.js'/);
   const idx = read('index.html');
-  assert.match(idx, /rel="modulepreload" href="src\/main\.js\?v=21"/);
+  assert.match(idx, /rel="modulepreload" href="src\/main\.js\?v=22"/);
   assert.match(idx, /rel="preload" href="assets\/identity\/siraj-symbol\.svg" as="image"/);
   assert.match(allSrc, /loading="lazy"/);
 });
@@ -102,7 +102,7 @@ test('9 alt on every img, decorative aria-hidden, type=search', () => {
 });
 
 test('cache v16 everywhere', () => {
-  assert.match(read('sw.js'), /siraj-v21/);
-  assert.match(read('index.html'), /\?v=21/);
-  assert.match(main, /sw\.js\?v=21/);
+  assert.match(read('sw.js'), /siraj-v22/);
+  assert.match(read('index.html'), /\?v=22/);
+  assert.match(main, /sw\.js\?v=22/);
 });
