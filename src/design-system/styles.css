@@ -232,7 +232,7 @@ small { font-size: var(--fs-body-sm, 14px); }
 .hero {
   position: relative; overflow: clip; isolation: isolate;
   background:
-    radial-gradient(60rem 30rem at 85% -10%, rgba(185, 120, 141, .35), transparent 60%),
+    radial-gradient(60rem 30rem at 85% -10%, rgba(23, 107, 80, .35), transparent 60%),
     radial-gradient(50rem 26rem at 0% 110%, rgba(198, 161, 91, .22), transparent 60%),
     linear-gradient(160deg, var(--siraj-emerald-600, #124C3D), var(--siraj-emerald-800, #0B2F26) 70%);
   color: var(--siraj-ivory, #F7F3E9);

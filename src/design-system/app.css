@@ -634,3 +634,123 @@ main .card:hover .photo-cover .cover-photo{transform:scale(1.06)}
  .ref-card .card-thumb,.ref-cover{display:none!important}
  .refs-page a{color:inherit;text-decoration:none}
 }
+
+/* ===== v24: unified header + button system + sizes/colors (Mahmoud:
+   «اضبط الهيدر ده» + «الازرار والشكل العام والمقاسات واللون كمان») =====
+   One shape language: pill radius everywhere interactive.
+   Scale: sm 36px / md 44px / lg 52px heights; icon 40 (header 38).
+   Colors: emerald #124C3D primary (white text), deep #0B2F26 hover,
+   gold #C6A15B accent (dark #0B2F26 text), parchment/ivory surfaces. */
+:root{--btn-h-sm:36px;--btn-h-md:44px;--btn-h-lg:52px;--icon-h:40px;
+ --emerald:#124C3D;--emerald-deep:#0B2F26;--emerald-active:#176B50;
+ --gold:#C6A15B;--gold-light:#E6D3A8;--ivory:#F7F3E9;--parchment:#F4F0E6}
+/* --- Header: slim two rows --- */
+.site-header{box-shadow:0 6px 24px rgba(11,47,38,.10)}
+.header-inner{padding-block:5px;row-gap:5px;column-gap:12px;min-block-size:0}
+.brand{gap:8px;font-size:1.22rem;line-height:1.15}
+.brand img{width:36px;height:36px}
+.brand small{font-size:.58rem;letter-spacing:.32em;color:var(--color-muted)}
+.header-actions{gap:6px}
+.header-actions .icon-btn{inline-size:38px;block-size:38px}
+.header-actions .icon-btn svg{inline-size:19px;block-size:19px}
+.header-actions .btn{min-block-size:38px;padding-block:0;padding-inline:14px;font-size:.88rem}
+.icon-btn[data-count]::after{inset-block-start:-5px;inset-inline-end:-5px;
+ min-inline-size:17px;block-size:17px;font-size:.62rem;
+ border:2px solid var(--color-surface,#fff)}
+.main-nav{gap:4px;padding-block:0}
+.main-nav .nav-link{display:inline-flex;align-items:center;min-block-size:32px;
+ padding:0 12px;font-size:.86rem;font-weight:700;line-height:1.3;
+ background:var(--emerald);border:1px solid var(--emerald);color:#fff;
+ box-shadow:none;transition:background-color .18s ease,border-color .18s ease,transform .18s ease}
+.main-nav .nav-link:hover{background:var(--emerald-deep);border-color:var(--gold);transform:translateY(-1px)}
+.main-nav .nav-link.active{background:linear-gradient(135deg,var(--gold-light),var(--gold));
+ color:var(--emerald-deep);border-color:var(--gold)}
+[data-theme="dark"] .main-nav .nav-link{background:var(--emerald-active);border-color:var(--emerald-active)}
+[data-theme="dark"] .main-nav .nav-link:hover{background:var(--emerald-deep);border-color:var(--gold)}
+[data-theme="dark"] .main-nav .nav-link.active{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--emerald-deep);border-color:var(--gold)}
+.drawer-theme{inline-size:100%;background:none;border:0;cursor:pointer;font:inherit;text-align:start}
+/* --- Buttons: one scale --- */
+.btn{min-block-size:var(--btn-h-md);padding:.5rem 1.3rem;font-size:.95rem;
+ border-radius:999px;border-width:1.5px;line-height:1.35}
+.btn-sm{min-block-size:var(--btn-h-sm);padding:.32rem .95rem;font-size:.85rem}
+.btn-lg{min-block-size:var(--btn-h-lg);padding:.7rem 1.9rem;font-size:1.02rem}
+.btn-primary{--btn-bg:var(--emerald);--btn-fg:#fff;box-shadow:0 6px 16px rgba(18,76,61,.26)}
+.btn-primary:hover{--btn-bg:var(--emerald-deep)}
+[data-theme="dark"] .btn-primary{--btn-bg:var(--emerald-active);--btn-fg:#fff;
+ border-color:rgba(198,161,91,.55);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+[data-theme="dark"] .btn-primary:hover{--btn-bg:var(--emerald)}
+.btn-gold{--btn-bg:linear-gradient(135deg,var(--gold-light),var(--gold) 60%,#B08D45);
+ --btn-fg:var(--emerald-deep);box-shadow:0 6px 16px rgba(198,161,91,.32)}
+.btn-outline{--btn-bg:transparent;border-color:var(--emerald);color:var(--emerald)}
+.btn-outline:hover{--btn-bg:#EFF3E8}
+[data-theme="dark"] .btn-outline{border-color:var(--gold);color:var(--gold-light)}
+[data-theme="dark"] .btn-outline:hover{--btn-bg:rgba(198,161,91,.14)}
+.btn-ghost{--btn-bg:transparent;color:var(--color-text)}
+.btn-ghost:hover{--btn-bg:#EFF3E8;box-shadow:none}
+[data-theme="dark"] .btn-ghost:hover{--btn-bg:rgba(221,233,220,.12)}
+.btn-danger{--btn-bg:#B3372F;--btn-fg:#fff}
+.icon-btn{inline-size:var(--icon-h);block-size:var(--icon-h);border-radius:999px}
+.chip,.tab{display:inline-flex;align-items:center;min-block-size:34px;
+ padding:.3rem .95rem;border-radius:999px;font-size:.88rem;font-weight:700;line-height:1.35}
+.chip.active,.tab.active{background:var(--emerald);border-color:var(--emerald);color:#fff}
+[data-theme="dark"] .chip.active,[data-theme="dark"] .tab.active{
+ background:var(--gold);border-color:var(--gold);color:var(--emerald-deep)}
+.badge{border-radius:999px;padding:.12rem .65rem;font-size:.78rem;line-height:1.5}
+.card-actions{gap:8px;align-items:center}
+.intro-btn{min-block-size:46px;border-radius:999px}
+.quran-fab{border-radius:50%}
+/* uniform focus + disabled */
+.btn:focus-visible,.icon-btn:focus-visible,.nav-link:focus-visible,
+.chip:focus-visible,.tab:focus-visible,.side-link:focus-visible{
+ outline:3px solid var(--gold);outline-offset:2px}
+.btn:disabled,.btn[disabled],.chip:disabled,.tab:disabled{
+ opacity:.5;pointer-events:none;transform:none;box-shadow:none}
+/* --- General look: spacing + card radius family --- */
+.section{padding-block:clamp(2.2rem,6vw,3.8rem)}
+.section-head{margin-block-end:26px}
+.card,.content-card{border-radius:16px}
+.cat-card,.benefit{padding:20px}
+.card-body{padding:18px}
+/* --- Mobile header: one slim row, no overflow at 360px --- */
+@media(max-width:900px){
+ .header-inner{flex-wrap:nowrap;padding-block:6px}
+ .main-nav{display:none}
+ .brand img{width:32px;height:32px}
+ .brand{font-size:1.1rem}
+}
+@media(max-width:560px){
+ .header-inner{column-gap:6px}
+ .header-actions{gap:5px}
+ .header-actions .icon-btn{inline-size:35px;block-size:35px}
+ .header-actions .btn{min-block-size:35px;padding-inline:10px;font-size:.8rem}
+ #theme-btn,.header-actions a[aria-label="الإشعارات"],.register-btn{display:none}
+ .brand small{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .main-nav .nav-link,.btn,.icon-btn{transition:none}
+ .main-nav .nav-link:hover,.btn:hover,.icon-btn:hover{transform:none}}
+
+/* v24 footer: balanced columns, no empty band, BY MAZ studio credit */
+.site-footer{margin-block-start:44px;padding-block:38px 0;line-height:1.75}
+.footer-grid{gap:28px;align-items:start}
+.footer-brand p{margin:.6rem 0 0;max-inline-size:30ch;color:#DDE9DC}
+.footer-tagline{color:var(--gold-light);font-weight:700}
+.footer-logo{max-width:190px}
+.site-footer nav{display:grid;gap:7px;align-content:start}
+.site-footer nav h3{margin:0 0 6px;font-size:1rem;color:var(--ivory)}
+.site-footer nav a,.footer-link-btn{color:#DDE9DC;font-size:.94rem;line-height:1.5}
+.site-footer nav a:hover,.footer-link-btn:hover{color:var(--gold-light);text-decoration:none}
+.footer-bottom{margin-block-start:30px;padding-block:16px 92px;
+ border-block-start:1px solid rgba(198,161,91,.35);
+ display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;
+ justify-content:space-between;font-size:.88rem;color:#CFE3D8}
+.maz-credit{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#000;
+ border-radius:999px;padding:6px 14px;font-family:Inter,sans-serif;font-size:.8rem;
+ letter-spacing:.14em;text-decoration:none;direction:ltr}
+.maz-credit b{font-weight:900;letter-spacing:.08em}
+.maz-credit:hover{background:#000;color:#fff;text-decoration:none}
+.maz-credit:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(min-width:900px){.footer-grid{grid-template-columns:1.5fr 1.2fr .8fr 1fr}}
+@media(max-width:899px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.footer-grid{grid-template-columns:1fr 1fr;gap:22px}
+ .footer-brand{grid-column:1/-1}.footer-bottom{justify-content:center;text-align:center}}
