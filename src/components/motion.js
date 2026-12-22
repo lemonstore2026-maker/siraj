@@ -1,7 +1,9 @@
 // SIRAJ motion — flat-background polish companion (MADAR-style animation).
 // Scroll-reveal + staggered cards + animated counters + page-hero bands.
 // No libraries; fully disabled under prefers-reduced-motion.
-const BAND_ROUTES = new Set(['companions', 'ghazawat', 'saraya', 'sources', 'locations', 'stories', 'library', 'timeline']);
+import { PAGE_IMG, bandImg } from './images.js';
+// v20: every index/legal page gets a cinematic image header band.
+const BAND_ROUTES = new Set(['companions', 'ghazawat', 'saraya', 'sources', 'locations', 'stories', 'library', 'timeline', 'contact', 'privacy', 'terms', 'disclaimer', 'design-system']);
 const REVEAL_SELECTOR = [
   '.hero-grid > *', '.section-head', '.grid > .card', '.grid > a.card',
   '.cta-band', '.kids-hero', '.quran-hero', '.empty-state', '.timeline-item',
@@ -23,7 +25,8 @@ export function applyPageHeroBand(root, path) {
   const h1 = section.querySelector(':scope > h1');
   if (!h1) return false;
   const band = document.createElement('div');
-  band.className = 'page-hero';
+  band.className = 'page-hero page-hero-photo';
+  if (PAGE_IMG[path]) band.insertAdjacentHTML('afterbegin', bandImg(PAGE_IMG[path]));
   section.insertBefore(band, crumb || h1);
   if (crumb) band.appendChild(crumb);
   band.appendChild(h1);
