@@ -5,6 +5,7 @@ import{progressOf,completeLesson,uncompleteLesson,toggleBookmark,bookmarksOf,enr
 import{download}from'../services/store.js';
 import{audioPlayer,mountAudioPlayer}from'../components/audio-player.js';
 import{logActivity}from'../services/learning.js';
+import{imgTag,pathImg,quizImg,imgAlt}from'../components/images.js';
 const needLogin=(ctx,action)=>{if(ctx.user)return false;modal('حساب قارئ اختياري',`<p>${action} يحتاج حساب قارئ اختياريًا — القراءة نفسها مفتوحة دون حساب.</p><p><a class="btn btn-primary" href="#/register">إنشاء حساب</a> <a class="btn btn-outline" href="#/login">تسجيل الدخول</a></p>`);return true};
 const guestFavs=()=>{try{return JSON.parse(localStorage.getItem('siraj.favorites')||'[]')}catch{return[]}};
 export function LessonPage(ctx){const item=contentById(ctx.params.id);if(!item||item.status!=='published')return`<section class="section container">${empty('المادة غير موجودة أو غير منشورة','ربما حُذفت أو ما زالت قيد المراجعة.','#/library','عودة للمكتبة')}</section>`;
@@ -133,13 +134,15 @@ document.querySelectorAll('#lesson-quiz .quiz-option').forEach(b=>b.onclick=()=>
 export function PathPage(ctx){const p=paths().find(x=>x.id===ctx.params.id);if(!p)return`<section class="section container">${empty('الرحلة غير موجودة','','#/library','المكتبة')}</section>`;
 const items=p.lessonIds.map(id=>contentById(id)).filter(Boolean);const prog=ctx.user?pathProgress(ctx.user.id,p):null;const enrolled=ctx.user&&enrollmentsOf(ctx.user.id).includes(p.id);
 return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'الرحلات القصصية',href:'#/library'},{label:p.title}])}
+<figure class="detail-hero">${imgTag(pathImg(p),'',{w:1600,h:600})}<figcaption>${imgAlt(pathImg(p))}</figcaption></figure>
 <p class="eyebrow">رحلة قصصية — لمن تناسبها: ${esc(ageName(p.age))} — ${esc(levelName(p.level))}</p><h1>${esc(p.title)}</h1><p class="hero-lead">${esc(p.description)}</p>
 ${prog?`<div class="progress" role="progressbar" aria-valuenow="${prog.pct}"><div class="progress-bar" style="transform:scaleX(${prog.pct/100})"></div></div><p class="meta">قرأت منها: ${prog.completed}/${prog.total} (${prog.pct}%)</p>`:''}
 <p><button class="btn btn-primary" id="enroll-btn">${enrolled?'في مكتبتي — إزالة':'احفظ الرحلة في مكتبتي'}</button></p>
 <ol class="path-list">${items.map((i,x)=>{const done=ctx.user&&progressOf(ctx.user.id)[i.id]?.completedAt;return`<li class="card benefit"><span class="badge">${x+1}</span> ${done?icon('check',18):''} <a href="#/lesson/${i.id}"><strong>${esc(i.title)}</strong></a><p class="text-muted">${esc(i.description)}</p><span class="meta">قراءة ~${readingMinutes(i)} دقيقة — ${esc(catName(i.category))}</span></li>`}).join('')}</ol></section>`}
 PathPage.mount=(ctx)=>{document.getElementById('enroll-btn').onclick=()=>{if(needLogin(ctx,'حفظ الرحلة في مكتبتك'))return;const was=enrollmentsOf(ctx.user.id).includes(ctx.params.id);enroll(ctx.user,ctx.params.id);toast(was?'أُزيلت من مكتبتك':'حُفظت الرحلة في مكتبتك');ctx.rerender()}};
 export function QuizPage(ctx){const q=quizzes().find(x=>x.id===ctx.params.id);if(!q)return`<section class="section container">${empty('الأسئلة غير موجودة','','#/library','المكتبة')}</section>`;
-return`<section class="section container narrow">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'المكتبة',href:'#/library'},{label:q.title}])}<h1>${esc(q.title)}</h1><p class="text-muted">${esc(q.description)} — شرح فوري بعد كل سؤال، بلا درجات ولا حساب.</p>
+return`<section class="section container narrow">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'المكتبة',href:'#/library'},{label:q.title}])}
+<figure class="detail-hero">${imgTag(quizImg(q),'',{w:1600,h:600})}<figcaption>${imgAlt(quizImg(q))}</figcaption></figure><h1>${esc(q.title)}</h1><p class="text-muted">${esc(q.description)} — شرح فوري بعد كل سؤال، بلا درجات ولا حساب.</p>
 <div id="quiz-root"></div></section>`}
 QuizPage.mount=(ctx)=>{const q=quizzes().find(x=>x.id===ctx.params.id);const root=document.getElementById('quiz-root');let idx=0,score=0;const answers=[];
 function renderQ(){if(idx>=q.questions.length){const pct=ctx.user?recordAttempt(ctx.user,q.id,score,q.questions.length):Math.round(score/q.questions.length*100);

@@ -8,13 +8,15 @@ import{SOURCE_TIERS,SOURCE_CATEGORIES,SOURCE_PRIORITIES,EVENT_TYPES,GHAZAWAT_COU
 import{completenessOf}from'../services/coverage.js';
 import{placeMap,placeMapCard,osmUrl,hasCoords}from'../components/map.js';
 import{toggleBookmark,bookmarksOf,award,logActivity,progressOf}from'../services/learning.js';
+import{photoCover,imgTag,companionImg,eventImg,sourceImg,locationImg}from'../components/images.js';
 const catAr=id=>COMPANION_CATEGORIES.find(c=>c.id===id)?.ar||id;
 const periodAr=id=>COMPANION_PERIODS.find(c=>c.id===id)?.ar||id;
 const tierAr=id=>SOURCE_TIERS.find(c=>c.id===id)?.ar||id||'';
 const STATUS_AR={deep:'مقال مفصّل',partial:'مقال جزئي — قيد الاستكمال','pending-research':'بانتظار البحث',published:'منشور',draft:'مسودة',review:'قيد المراجعة',archived:'مؤرشف'};
 const statusBadge=(item,kind)=>{const c=completenessOf(item,kind);
  return`<span class="badge ${c.complete?'badge-gold':''}">${STATUS_AR[c.computed]||c.computed}</span>`};
-const nameCover=c=>`<div class="cover cover-${c.coverPattern||1} name-cover" role="img" aria-label="غلاف خطي باسم ${esc(c.name)}"><span class="calligraphy">${esc(c.name)}</span></div>`;
+// v20: thematic photo cover + calligraphy name (never a portrait).
+const nameCover=c=>photoCover(companionImg(c),c.name,'name-cover');
 export function companionCard(c){return`<article class="card content-card biography-card">${nameCover(c)}<div class="card-body">
  <div class="meta"><span class="badge">${esc(c.gender==='female'?'صحابية':'صحابي')}</span>${(c.categories||[]).slice(0,2).map(x=>`<span>${esc(catAr(x))}</span>`).join('')}<span>${esc(periodAr(c.period))}</span></div>
  <h3><a href="#/companion/${c.id}">${esc(c.name)} رضي الله ${c.gender==='female'?'عنها':'عنه'}</a></h3>
@@ -30,7 +32,7 @@ export function Companions(ctx){const q=(ctx.query.get('q')||'').trim(),cat=ctx.
  const opt=(list,val)=>list.map(o=>`<option value="${o.id}" ${o.id===val?'selected':''}>${esc(o.ar)}</option>`).join('');
  return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'موسوعة الصحابة والصحابيات'}])}
  <h1>موسوعة الصحابة والصحابيات</h1>
- <p class="hero-lead">${total} سيرة موثقة بالمصادر حتى الآن — الموسوعة تنمو بالمراجعة العلمية، ولا ندّعي اكتمالها. أغلفة خطية بالأسماء، بلا صور مختلقة.</p>
+ <p class="hero-lead">${total} سيرة موثقة بالمصادر حتى الآن — الموسوعة تنمو بالمراجعة العلمية، ولا ندّعي اكتمالها. أغلفة مصورة توضيحية للعمارة والطبيعة مع الاسم بخط عربي، بلا بورتريهات مختلقة.</p>
  <p class="hero-actions"><a class="btn btn-primary" href="#/path/path-companions">${icon('route',18)} رحلة قصصية: في صحبة الصحابة</a>
  <a class="btn btn-outline" href="#/ghazawat">${icon('shield',18)} موسوعة الغزوات</a>
  <a class="btn btn-outline" href="#/sources">${icon('scroll',18)} مكتبة المصادر</a></p>
@@ -93,11 +95,11 @@ export function CompanionPage(ctx){const c=R.companionById(ctx.params.id);
  <p>${events.map(e=>`<a class="chip" href="#/${e.registry==='saraya'?'sariyya':'ghazwa'}/${e.id}">${esc(e.name)} — ${esc(e.dateAH||'')}</a>`).join(' ')}</p></section>`:''}
  ${timeline.length?`<section class="card benefit mt-6"><h2>${icon('route')} محطات مرتبطة في الخط الزمني</h2>
  <p>${timeline.map(t=>`<a class="chip" href="#/timeline?e=${t.id}">${esc(t.title)}</a>`).join(' ')}</p></section>`:''}
- <p class="meta mt-6">حالة التحقق: ${c.verification?.sourcesChecked?'مصادر مدققة':'قيد التدقيق'}${c.verification?.reviewedBy?' — '+esc(c.verification.reviewedBy):''} — أغلفة خطية فقط، بلا صور مختلقة ولا بورتريهات مدّعاة.</p>
+ <p class="meta mt-6">حالة التحقق: ${c.verification?.sourcesChecked?'مصادر مدققة':'قيد التدقيق'}${c.verification?.reviewedBy?' — '+esc(c.verification.reviewedBy):''} — صور توضيحية للعمارة والطبيعة فقط، بلا بورتريهات مدّعاة.</p>
  ${related.length?`<section class="card benefit mt-6"><h2>${icon('users')} شبكة العلاقات</h2>${networkSVG(c,related)}</section>`:''}
  <section class="card benefit mt-6" id="comp-quiz"><h2>${icon('help')} اختبر فهمك — 3 أسئلة</h2><div id="comp-quiz-root"></div></section>
  <section class="card benefit mt-6"><h2>${icon('scroll')} المصادر والمراجع</h2><ul>${(c.references||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
- <p class="meta">حالة التحقق: ${c.verification?.sourcesChecked?'مصادر مدققة':'قيد التدقيق'}${c.verification?.reviewedBy?' — '+esc(c.verification.reviewedBy):''} — أغلفة خطية فقط، بلا صور مختلقة.</p></section>
+ <p class="meta">حالة التحقق: ${c.verification?.sourcesChecked?'مصادر مدققة':'قيد التدقيق'}${c.verification?.reviewedBy?' — '+esc(c.verification.reviewedBy):''} — صور توضيحية للعمارة والطبيعة فقط، بلا بورتريهات مختلقة.</p></section>
  ${recs.length?`<h2 class="mt-8">سير ذات صلة</h2><div class="grid grid-3">${recs.map(companionCard).join('')}</div>`:''}
  </article>`}
 CompanionPage.mount=(ctx)=>{const c=R.companionById(ctx.params.id);if(!c)return;
@@ -134,7 +136,7 @@ const countsTable=()=>`<section class="card benefit mt-6"><h2>اختلاف ال�
  <tbody>${COUNTS_BY_SOURCE.map(r=>`<tr><td><strong>${esc(r.source)}</strong></td><td>${esc(r.ghazawat)}</td><td>${esc(r.saraya)}</td><td>${esc(r.note)}</td><td>${esc(r.ref)}</td></tr>`).join('')}</tbody></table></div></section>`;
 const countBadge=e=>e.countStatus&&e.countStatus!=='agreed'?`<span class="badge tier-badge">${esc(COUNT_STATUS_AR[e.countStatus]||e.countStatus)}</span>`:'';
 const eventCard=(e,kind)=>{const loc=R.locationById(e.locationId);
- return`<article class="card content-card event-card"><div class="cover cover-${(e.id.length%4)+1} name-cover"><span class="calligraphy">${esc(e.name)}</span></div>
+ return`<article class="card content-card event-card">${photoCover(eventImg(e),e.name,'name-cover')}
  <div class="card-body"><div class="meta"><span class="badge">${esc(EVENT_TYPES[e.type]||e.type)}</span>
  <span>${esc(e.dateAH||'')}</span>${loc?`<span>${esc(loc.name)}</span>`:''}${statusBadge(e,kind)}${countBadge(e)}</div>
  <h3><a href="#/${kind==='sariyya'?'sariyya':'ghazwa'}/${e.id}">${esc(e.name)}</a></h3>
@@ -201,7 +203,7 @@ export function EventPage(kind){return function(ctx){const e=R.eventById(ctx.par
  const list=(title,arr)=>arr?.length?`<section class="card benefit mt-6"><h2>${esc(title)}</h2><ul>${arr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:'';
  return`<article class="section container narrow">${breadcrumb([{label:'الرئيسية',href:'#/'},
   {label:kind==='sariyya'?'السرايا والبعوث':'موسوعة الغزوات',href:kind==='sariyya'?'#/saraya':'#/ghazawat'},{label:e.name}])}
- <div class="cover cover-${(e.id.length%4)+1} name-cover"><span class="calligraphy">${esc(e.name)}</span></div>
+ ${photoCover(eventImg(e),e.name,'name-cover')}
  <p class="eyebrow mt-6">${esc(EVENT_TYPES[e.type]||e.type)}${(e.altNames||[]).length?' — تُعرف أيضًا بـ'+esc(e.altNames.join('، ')):''}</p>
  <h1>${esc(e.name)}</h1>
  <div class="meta"><span>${icon('calendar',15)} ${esc(e.dateAH||'')}${e.gregorianApprox?' ('+esc(e.gregorianApprox)+')':''}</span>
@@ -256,7 +258,7 @@ export function Sources(ctx){const sel=R.sourceById(ctx.query.get('s')||'');
  const roleBadge=x=>x.primary?'<span class="badge badge-gold">المصدر الأول</span>'
   :x.backbone?'<span class="badge badge-gold">العمود الفقري للتراجم</span>'
   :x.core?'<span class="badge badge-gold">مصدر معتمد</span>':'<span class="badge">مرجع مساعد</span>';
- const card=x=>`<article class="card benefit source-card">
+ const card=x=>`<article class="card benefit source-card">${imgTag(sourceImg(x),'card-thumb')}
  <div class="meta">${roleBadge(x)}<span class="badge">${esc(prioAr(x.priority))}</span><span class="badge tier-badge">${esc(tierAr(x.tier))}</span></div>
  <h3><a href="#/sources?s=${x.id}">${esc(x.title)}</a></h3>
  <p class="text-muted">${esc(x.author)}${x.deathAH?' (ت '+x.deathAH+'هـ)':''}</p>
@@ -271,7 +273,7 @@ export function Sources(ctx){const sel=R.sourceById(ctx.query.get('s')||'');
  return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'مكتبة المصادر'}])}
  <h1>مكتبة المصادر</h1>
  <p class="hero-lead">المصادر التي تعتمد عليها موسوعات سِراج (${items.length} مصدرًا)، مع تقييم نقدي صريح لكل مصدر ودرجة ثبوته وأولويته. لا مصدر فوق النقد العلمي.</p>
- ${sel?`<article class="card benefit mt-6"><h2>${esc(sel.title)}</h2>
+ ${sel?`<article class="card benefit mt-6">${imgTag(sourceImg(sel),'card-thumb')}<h2>${esc(sel.title)}</h2>
  <p class="meta">${roleBadge(sel)} <span class="badge">${esc(prioAr(sel.priority))}</span> ${esc(sel.author)}${sel.deathAH?' (ت '+sel.deathAH+'هـ)':''} — ${esc(sel.field||'')}
  <span class="badge tier-badge">${esc(tierAr(sel.tier))}</span></p>
  ${sel.importance?`<p><strong>أهميته للمشروع:</strong> ${esc(sel.importance)}</p>`:''}
@@ -311,13 +313,13 @@ export function Locations(ctx){const sel=R.locationById(ctx.query.get('l')||'');
  <section class="card benefit mt-6"><h2>${icon('compass')} خريطة توضيحية لأماكن السيرة</h2>
  ${placeMap(items,{highlightId:sel?.id||null,zoom:!!sel,title:'خريطة توضيحية لأماكن السيرة'})}
  <p class="meta">خريطة توضيحية تقريبية لمواضع الأماكن، ليست مسحًا أثريًا — اضغط أي نقطة لعرض المكان وأحداثه.</p></section>
- ${sel?`<article class="card benefit mt-6"><h2>${esc(sel.name)}</h2><p>${esc(sel.description||'')}</p>
+ ${sel?`<article class="card benefit mt-6">${imgTag(locationImg(sel),'card-thumb')}<h2>${esc(sel.name)}</h2><p>${esc(sel.description||'')}</p>
  ${sel.modernNote?`<p class="text-muted">${esc(sel.modernNote)}</p>`:''}
  ${sel.coordsNote?`<p class="meta">${esc(sel.coordsNote)}</p>`:''}
  ${hasCoords(sel)?`<p><a class="btn btn-outline btn-sm" href="${osmUrl(sel)}" target="_blank" rel="noopener noreferrer">${icon('pin',15)} افتح في خرائط OpenStreetMap</a></p>`:''}
  ${eventsAt(sel.id).length?`<h3>أحداث مرتبطة</h3><p>${eventsAt(sel.id).map(e=>`<a class="chip" href="#/${e.registry==='saraya'?'sariyya':'ghazwa'}/${e.id}">${esc(e.name)}</a>`).join(' ')}</p>`:''}
  </article>`:''}
- <div class="grid grid-3 mt-6">${items.map(l=>`<article class="card benefit"><h3><a href="#/locations?l=${l.id}">${esc(l.name)}</a></h3>
+ <div class="grid grid-3 mt-6">${items.map(l=>`<article class="card benefit location-card">${imgTag(locationImg(l),'card-thumb')}<h3><a href="#/locations?l=${l.id}">${esc(l.name)}</a></h3>
  <p class="text-muted">${esc(String(l.description||'').slice(0,130))}…</p>
  <p class="meta">${eventsAt(l.id).length} حدث مرتبط</p></article>`).join('')}</div>
  </section>`}

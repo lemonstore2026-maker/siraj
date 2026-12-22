@@ -3,6 +3,7 @@
 import{SURAHS,RECITERS,surahByNumber,reciterUrl}from'../data/quran.js';
 import{esc,breadcrumb,sectionHead,toast,fmtTime}from'../components/ui.js';
 import{icon}from'../components/icons.js';
+import{imgTag}from'../components/images.js';
 const K='siraj.quran.';
 const get=(k,d)=>{try{const v=localStorage.getItem(K+k);return v?JSON.parse(v):d}catch{return d}};
 const set=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch{}};
@@ -16,7 +17,7 @@ export function QuranIndex(ctx){
   const pct=Math.round(done.size/114*100);
   const list=SURAHS.filter(s=>!q||stripDiacritics(s.name).includes(stripDiacritics(q))||String(s.n)===q||s.en.toLowerCase().includes(q.toLowerCase()));
   return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'القرآن الكريم'}])}
-  <div class="quran-hero heritage-pattern"><p class="eyebrow">${icon('book-open',16)} المصدر الأول في سِراج</p><h1>القرآن الكريم</h1>
+  <div class="quran-hero heritage-pattern">${imgTag('cat-quran','hero-bg-img',{w:1600,h:700,decorative:true})}<p class="eyebrow">${icon('book-open',16)} المصدر الأول في سِراج</p><h1>القرآن الكريم</h1>
   <p class="hero-lead">اقرأ بالرسم العثماني واستمع لتلاوة ستة من كبار القراء، وتابع ختمتك سورةً سورة.</p>
   <div class="hero-actions">${last?`<a class="btn btn-gold btn-lg" href="#/quran/${last.surah}?ayah=${last.ayah}">${icon('bookmark',18)} أكمل القراءة — ${esc(surahByNumber(last.surah)?.name||'')}، الآية ${last.ayah}</a>`:''}
   <a class="btn btn-ghost btn-lg" href="#/quran/1">${icon('book-open',18)} ابدأ بالفاتحة</a></div></div>
@@ -41,7 +42,7 @@ export function SurahPage(ctx){
   const s=surahByNumber(ctx.params.id);
   if(!s)return`<section class="section container"><div class="error-state"><h1>سورة غير موجودة</h1><a class="btn btn-primary" href="#/quran">فهرس السور</a></div></section>`;
   return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'القرآن الكريم',href:'#/quran'},{label:'سورة '+s.name}])}
-  <div class="quran-hero heritage-pattern"><p class="eyebrow">السورة ${s.n} — ${s.type} — ${s.ayahs} آية</p><h1>سورة ${esc(s.name)}</h1></div>
+  <div class="quran-hero heritage-pattern">${imgTag('cat-quran','hero-bg-img',{w:1600,h:700,decorative:true})}<p class="eyebrow">السورة ${s.n} — ${s.type} — ${s.ayahs} آية</p><h1>سورة ${esc(s.name)}</h1></div>
   <div id="quran-reader" aria-busy="true"><div class="skeleton" style="min-height:320px"></div><p class="meta mt-6">جارٍ تحميل نص السورة…</p></div>
   <nav class="quran-pager mt-8" aria-label="التنقل بين السور">
   ${s.n>1?`<a class="btn btn-outline" href="#/quran/${s.n-1}">السورة السابقة: ${esc(surahByNumber(s.n-1).name)}</a>`:'<span></span>'}
