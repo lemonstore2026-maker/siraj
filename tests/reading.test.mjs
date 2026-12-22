@@ -81,17 +81,17 @@ test('emerald kept, surfaces/cards/footer/map/quran column, error distinct',()=>
  for(const hex of['#1B4D3E','#163A4A','#4EA88B','#63A4C7','#0F1419'])
   assert.ok(!(css+tk).includes(hex),hex)});
 
-test('lazy media, audio preload none, font swap, self-hosted Amiri Quran OFL, cache v19',()=>{
+test('lazy media, audio preload none, font swap, self-hosted Amiri Quran OFL, cache v20',()=>{
  assert.match(read('src/components/audio-player.js'),/preload="none"/);
  assert.match(read('src/pages/kids.js'),/preload="none"/);
  assert.ok(!read('src/pages/learn.js').includes('preload="metadata"'));
  const idx=read('index.html');
  assert.match(idx,/display=swap/);assert.match(idx,/Noto\+Naskh\+Arabic/);
- assert.match(idx,/\?v=19/);
- assert.match(read('sw.js'),/siraj-v19/);
+ assert.match(idx,/\?v=20/);
+ assert.match(read('sw.js'),/siraj-v20/);
  assert.match(read('sw.js'),/amiri-quran-arabic\.woff2/);
  const font=fs.readFileSync(new URL('../assets/fonts/amiri-quran-arabic.woff2',import.meta.url));
  assert.equal(font.subarray(0,4).toString(),'wOF2');
  assert.match(read('assets/fonts/AmiriQuran-OFL.txt'),/SIL Open Font License/);
  assert.match(read('src/design-system/tokens.css'),/@font-face\{font-family:"Amiri Quran"[^}]*font-display:swap/s);
- assert.match(read('src/components/ui.js'),/loading="lazy" decoding="async"/)});
+ const imgs=read('src/components/images.js');assert.match(imgs,/loading="lazy"/);assert.match(imgs,/decoding="async"/)});
