@@ -26,7 +26,8 @@
 .brand{display:flex;align-items:center;gap:10px;font-family:Cairo,sans-serif;font-weight:800;font-size:1.35rem;color:var(--color-brand);text-decoration:none}
 .brand img{width:42px;height:42px}
 .brand small{display:block;font-size:.62rem;letter-spacing:.35em;font-family:Inter,sans-serif}
-.content-card .cover img{width:72px;height:72px;opacity:.92}
+/* legacy symbol sizing only — must never shrink photo covers (v21 fix) */
+.content-card .cover img:not(.cover-photo){width:72px;height:72px;opacity:.92}
 .cover{display:grid;place-items:center;min-height:150px}
 .drawer img{max-width:200px;margin:14px 0}
 .sidebar .card{margin-bottom:16px}
@@ -543,8 +544,9 @@ main .card:hover{transform:translateY(-3px);
 /* Cinematic images on all pages (v20, Mahmoud 2026-12-22): photo covers,
    image header bands, hero backgrounds. Illustrative artwork only;
    emerald overlays keep white titles AA-readable in light and dark. */
-.photo-cover{padding:0;background:#0B2F26}
-.photo-cover .cover-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease-motion)}
+.photo-cover{position:relative;overflow:hidden;padding:0;background:#0B2F26}
+.cover.photo-cover .cover-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;transition:transform .6s var(--ease-motion)}
+.cover.photo-cover .cover-photo[data-fallback]{object-fit:contain;padding:24px}
 .photo-cover::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
  background:linear-gradient(180deg,rgba(11,47,38,.08),rgba(11,47,38,.18) 55%,rgba(11,47,38,.55))}
 .photo-cover .cover-title{position:relative;z-index:2;padding:16px;font-family:var(--font-quote);font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.7;color:#FFFDF8;text-shadow:0 2px 12px rgba(11,47,38,.75)}
