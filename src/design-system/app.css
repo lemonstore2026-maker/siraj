@@ -744,11 +744,13 @@ main .card:hover .photo-cover .cover-photo{transform:scale(1.06)}
  border-block-start:1px solid rgba(198,161,91,.35);
  display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;
  justify-content:space-between;font-size:.88rem;color:#CFE3D8}
-.maz-credit{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#000;
- border-radius:999px;padding:6px 14px;font-family:Inter,sans-serif;font-size:.8rem;
- letter-spacing:.14em;text-decoration:none;direction:ltr}
-.maz-credit b{font-weight:900;letter-spacing:.08em}
-.maz-credit:hover{background:#000;color:#fff;text-decoration:none}
+/* v25: official MAZ logo mark on white chip; explicit colors beat footer link color */
+.footer-bottom a.maz-credit{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#000;
+ border:1px solid #000;border-radius:999px;padding:5px 14px 5px 10px;font-family:Inter,sans-serif;
+ font-size:.82rem;font-weight:700;letter-spacing:.1em;text-decoration:none;direction:ltr;line-height:1}
+.footer-bottom a.maz-credit img{width:26px;height:26px;display:block;flex:none}
+.footer-bottom a.maz-credit b{font-weight:900;letter-spacing:.06em;color:#000}
+.footer-bottom a.maz-credit:hover{background:#f4f4f5;color:#000;text-decoration:none}
 .maz-credit:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(min-width:900px){.footer-grid{grid-template-columns:1.5fr 1.2fr .8fr 1fr}}
 @media(max-width:899px){.footer-grid{grid-template-columns:1fr 1fr}}
