@@ -83,3 +83,5 @@ Lazy below fold, aspect-ratio/width-height anti-CLS, emerald overlays for
 AA title contrast light+dark, reduced-motion safe. Tests 89/89, SW siraj-v20.
 
 - v21 (2026-12-22): fixed tiny card-cover photos — legacy `.content-card .cover img{72px}` outranked photo-cover rule; scoped to `:not(.cover-photo)`, cover-photo rule strengthened, SW siraj-v21.
+
+- v22 (2026-12-22): cinematic intro integrated at Mahmoud's word («ركّبه في الموقع»). His 15s footage with official-logo ending web-optimized to assets/video/intro.mp4 (720p, 1.27MB, yuv420p, faststart, audio kept) + intro-poster.webp (14KB). Homepage first-visit splash (localStorage siraj.introSeen, re-show after 30 days; muted autoplay playsinline, «تخطي» + sound toggle, Escape/ended fade-out + DOM removal, focus on skip, reduced-motion/Save-Data skip entirely marked seen, content renders behind). About page embedded video (controls, preload=none, poster, caption «انترو سِراج — حين يضيء العلم الطريق»). Footer «شاهد الانترو» replay with sound. SW siraj-v22: video runtime-cached in siraj-media-v1 after first play (range-sliced), never precached; poster precached. Tests 95/95.
