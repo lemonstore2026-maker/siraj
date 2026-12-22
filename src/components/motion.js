@@ -3,7 +3,7 @@
 // No libraries; fully disabled under prefers-reduced-motion.
 import { PAGE_IMG, bandImg } from './images.js';
 // v20: every index/legal page gets a cinematic image header band.
-const BAND_ROUTES = new Set(['companions', 'ghazawat', 'saraya', 'sources', 'locations', 'stories', 'library', 'timeline', 'contact', 'privacy', 'terms', 'disclaimer', 'design-system']);
+const BAND_ROUTES = new Set(['companions', 'ghazawat', 'saraya', 'sources', 'references', 'locations', 'stories', 'library', 'timeline', 'contact', 'privacy', 'terms', 'disclaimer', 'design-system']);
 const REVEAL_SELECTOR = [
   '.hero-grid > *', '.section-head', '.grid > .card', '.grid > a.card',
   '.cta-band', '.kids-hero', '.quran-hero', '.empty-state', '.timeline-item',
