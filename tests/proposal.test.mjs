@@ -13,7 +13,7 @@ test('homepage trust/methodology section links sources and about', () => {
   assert.ok(pub.includes('مصادر موثوقة'));
   assert.ok(pub.includes('منهجيتنا في التوثيق'));
   assert.ok(pub.includes('المعرفة أمانة'));
-  assert.ok(pub.includes('href="#/sources"'));
+  assert.ok(pub.includes('href="#/references"'));
   assert.ok(pub.includes('href="#/about"'));
 });
 
@@ -37,7 +37,7 @@ test('article template: correction link prefilled + قد يهمك أيضاً', (
 
 test('search results carry visible type labels incl. locations', () => {
   for (const kind of ["?'قصة':'حكاية'", "'صحابية'", "'صحابي'",
-    "kind:'غزوة'", "kind:'سرية'", "kind:'مكان'", "kind:'سورة'", "kind:'مصدر'"])
+    "kind:'غزوة'", "kind:'سرية'", "kind:'مكان'", "kind:'سورة'", "kind:'مرجع'"])
     assert.ok(main.includes(kind), kind);
   assert.ok(main.includes('class="badge">${esc(i.kind)}'));
   assert.ok(main.includes('#/locations?l='));
@@ -62,9 +62,9 @@ test('footer tagline present; emerald adopted 2026-12-21, burgundy gone', () => 
 });
 
 test('SW cache bumped to v19 everywhere', () => {
-  assert.match(read('sw.js'), /siraj-v22/);
-  assert.match(read('index.html'), /\?v=22/);
-  assert.match(main, /sw\.js\?v=22/);
+  assert.match(read('sw.js'), /siraj-v23/);
+  assert.match(read('index.html'), /\?v=23/);
+  assert.match(main, /sw\.js\?v=23/);
 });
 
 test('visual refs: flat mosque motif in emerald/gold, no figures, no burgundy', () => {
