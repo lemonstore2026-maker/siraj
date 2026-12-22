@@ -61,10 +61,10 @@ test('footer tagline present; emerald adopted 2026-12-21, burgundy gone', () => 
   assert.ok(!/#(701F3D|481329|913B5C)/i.test(tokens));
 });
 
-test('SW cache bumped to v18 everywhere', () => {
-  assert.match(read('sw.js'), /siraj-v18/);
-  assert.match(read('index.html'), /\?v=18/);
-  assert.match(main, /sw\.js\?v=18/);
+test('SW cache bumped to v19 everywhere', () => {
+  assert.match(read('sw.js'), /siraj-v19/);
+  assert.match(read('index.html'), /\?v=19/);
+  assert.match(main, /sw\.js\?v=19/);
 });
 
 test('visual refs: flat mosque motif in emerald/gold, no figures, no burgundy', () => {
