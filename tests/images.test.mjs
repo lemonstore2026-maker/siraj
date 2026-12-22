@@ -17,7 +17,7 @@ test('v19 integration: hero photo, category covers, timeline thumbs, parchment m
  for(const s of['.hero-photo','.cat-cover-wrap','.tl-thumb','map-parchment.webp','.home-action-img',
   'prefers-reduced-motion:reduce'])assert.ok(css.includes(s),s);
  assert.match(read('index.html'),/rel="preload" href="assets\/images\/hero\.webp"/);
- assert.match(read('sw.js'),/siraj-v20/);assert.match(read('sw.js'),/assets\/images\/hero\.webp/);
+ assert.match(read('sw.js'),/siraj-v21/);assert.match(read('sw.js'),/assets\/images\/hero\.webp/);
  assert.ok(read('src/components/images.js').includes("'tl-birth': 'cat-kaaba'"));
  assert.ok(!/اسأل سراج|روبوت/.test(pub),'no AI robot section')});
 const NEW=['story-halima','story-black-stone','story-khadija','story-bilal','story-najashi','story-asma','story-musab','story-salman','story-zayd','cat-cave','comp-courtyard','comp-garden','comp-sea','comp-fortress','event-valley','event-trench','event-oasis','event-pass','prayer-dawn','kids-header'];
@@ -60,6 +60,20 @@ test('v20 integration: bands, covers, hero backgrounds wired in pages',()=>{
  const css=read('src/design-system/app.css');
  for(const s of['.photo-cover','.page-hero-photo','.detail-hero','.hero-bg-img','.card-thumb','.auth-hero-img'])
   assert.ok(css.includes(s),s);
- assert.match(read('sw.js'),/siraj-v20/);
- assert.match(read('src/main.js'),/sw\.js\?v=20/);
- assert.match(read('index.html'),/\?v=20/)});
+ assert.match(read('sw.js'),/siraj-v21/);
+ assert.match(read('src/main.js'),/sw\.js\?v=21/);
+ assert.match(read('index.html'),/\?v=21/)});
+test('v21 regression: card cover photos fill cover, legacy 72px symbol rule scoped out',()=>{
+ const css=read('src/design-system/app.css');
+ // root cause was `.content-card .cover img{width:72px}` (specificity 0,2,1)
+ // beating `.photo-cover .cover-photo` (0,2,0) -> tiny photo in cover corner
+ assert.ok(!/\.content-card \.cover img\{width:72px/.test(css),'unscoped legacy rule gone');
+ assert.match(css,/\.content-card \.cover img:not\(\.cover-photo\)\{width:72px;height:72px/);
+ assert.match(css,/\.cover\.photo-cover \.cover-photo\{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover/);
+ assert.match(css,/\.photo-cover\{position:relative;overflow:hidden/);
+ assert.match(css,/\.cover\.photo-cover \.cover-photo\[data-fallback\]\{object-fit:contain/);
+ // other cover types keep fill rules
+ for(const s of['.cat-cover{width:100%;height:100%;object-fit:cover','.card-thumb{display:block;width:100%',
+  '.tl-thumb{width:74px;height:50px;object-fit:cover','.detail-hero img{display:block;width:100%'])
+  assert.ok(css.includes(s),s);
+ assert.match(read('sw.js'),/siraj-v21/)});
