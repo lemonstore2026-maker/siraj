@@ -20,7 +20,7 @@ test('audit: skip-link, nav active/aria, drawer, geolocation, cache v15',()=>{
  assert.match(main,/SECTION_OF/);assert.match(main,/aria-current="page"/);
  assert.match(main,/aria-expanded/);assert.match(main,/Escape/);
  assert.match(read('vercel.json'),/geolocation=\(self\)/);
- assert.match(read('sw.js'),/siraj-v23/);assert.match(read('index.html'),/\?v=23/);
+ assert.match(read('sw.js'),/siraj-v24/);assert.match(read('index.html'),/\?v=24/);
  assert.match(read('index.html'),/theme-color" content="#124C3D"/);
  const css=read('src/design-system/app.css');
  assert.match(css,/@media\(max-width:640px\)/);assert.match(css,/\.quran-nav-btn.*display:none/s);
