@@ -624,3 +624,13 @@ main .card:hover .photo-cover .cover-photo{transform:scale(1.06)}
 @media(prefers-reduced-motion:reduce){
  .intro-splash{animation:none;transition:none}
  .intro-btn{transition:none}}
+
+/* v23 باب المراجع */
+.ref-cover .card-thumb{aspect-ratio:16/6}
+.ref-card .card-actions,.refs-page .card-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media print{
+ .refs-page .filters,.refs-page .chips,.refs-page .card-actions,.refs-page .breadcrumb{display:none!important}
+ .refs-page .card{break-inside:avoid;box-shadow:none}
+ .ref-card .card-thumb,.ref-cover{display:none!important}
+ .refs-page a{color:inherit;text-decoration:none}
+}
