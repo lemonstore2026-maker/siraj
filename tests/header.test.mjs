@@ -23,7 +23,7 @@ test('v30 header: slim bar (library includes all), no quran button', () => {
   assert.match(css, /\.main-nav \.nav-link\.active\{background:linear-gradient\(135deg,var\(--gold-light\),var\(--gold\)\)/);
   assert.match(css, /\.icon-btn\[data-count\]::after\{inset-block-start:-5px/);
   assert.match(css, /@media\(max-width:560px\)\{[\s\S]*?#theme-btn/);
-  assert.match(read('sw.js'), /siraj-v32/); assert.match(read('index.html'), /\?v=32/);
+  assert.match(read('sw.js'), /siraj-v33/); assert.match(read('index.html'), /\?v=33/);
 });
 
 test('v24 buttons: one pill shape, sm/md/lg scale, emerald/gold tokens', () => {
