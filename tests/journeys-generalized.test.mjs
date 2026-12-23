@@ -75,7 +75,7 @@ test('v29 routes, index, entry buttons, search, version', async () => {
   assert.ok(read('src/pages/encyclopedia.js').includes('ابدأ الرحلة التاريخية'), 'ghazwa entry');
   const pub = read('src/pages/public.js');
   assert.ok(pub.includes('#/journeys') && pub.includes('JOURNEYS['), 'homepage rotates + index');
-  assert.match(read('sw.js'), /siraj-v32/); assert.match(read('index.html'), /\?v=32/);
+  assert.match(read('sw.js'), /siraj-v33/); assert.match(read('index.html'), /\?v=33/);
 
   const { JourneysIndex, JourneyPage } = await import('../src/pages/journey.js');
   const index = JourneysIndex(ctx(null));
