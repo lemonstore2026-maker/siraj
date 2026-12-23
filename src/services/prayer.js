@@ -18,6 +18,29 @@ export const CITIES=[
  ['الفيوم',29.3084,30.8428],['بني سويف',29.0661,31.0994],['المنيا',28.1099,30.7503],
  ['العريش',31.1321,33.7984],['مطروح',31.3543,27.2373]
 ].map(([name,lat,lng])=>({name,lat,lng}));
+// Auto-suggest calculation method by ISO country code (v30 worldwide).
+export function methodForCountry(cc=''){cc=String(cc).toUpperCase();
+ if(cc==='EG')return'egyptian';if(cc==='SA')return'makkah';
+ if(cc==='TR')return'diyanet';if(cc==='US'||cc==='CA')return'isna';
+ return'mwl'}
+export const resolveMethod=(method,countryCode)=>!method||method==='auto'?methodForCountry(countryCode):method;
+// --- Timezone helpers: prayer times must follow the CHOSEN place, not device.
+export function zonedParts(date,timeZone){try{
+ const f=new Intl.DateTimeFormat('en-US',{timeZone,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'});
+ const o={};for(const x of f.formatToParts(date))if(x.type!=='literal')o[x.type]=+x.value;
+ return{y:o.year,m:o.month,d:o.day,hour:o.hour%24,minute:o.minute,second:o.second}}
+ catch{return{y:date.getFullYear(),m:date.getMonth()+1,d:date.getDate(),hour:date.getHours(),minute:date.getMinutes(),second:date.getSeconds()}}}
+export function tzOffsetHours(date,timeZone){if(!timeZone)return-date.getTimezoneOffset()/60;
+ const z=zonedParts(date,timeZone);
+ const asUTC=Date.UTC(z.y,z.m-1,z.d,z.hour,z.minute,z.second);
+ return Math.round((asUTC-date.getTime())/36e5*4)/4}
+// Wall-clock time (decimal hours) on a YMD in timeZone -> real instant.
+export function zonedToInstant(y,m,d,hours,timeZone){
+ const guess=Date.UTC(y,m-1,d,0,0,0)+hours*36e5;
+ if(!timeZone)return new Date(y,m-1,d,0,0,0,hours*36e5);
+ let inst=guess-tzOffsetHours(new Date(guess),timeZone)*36e5;
+ inst=guess-tzOffsetHours(new Date(inst),timeZone)*36e5; // refine across DST edges
+ return new Date(inst)}
 export const PRAYERS=[['fajr','الفجر'],['sunrise','الشروق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
 function julian(y,m,d){if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);
  return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
@@ -29,19 +52,28 @@ function sunPosition(jd){const Dd=jd-2451545.0;
  const eqt=q/15-RA; return{decl,eqt:((eqt+12)%24+24)%24-12}}
 // date: Date (local). opts: {lat,lng,method,asrFactor(1|2),timeZone(hours, default from date)}
 // returns {fajr,sunrise,dhuhr,asr,maghrib,isha} as decimal local hours + Date objects via timesAsDates
-export function prayerTimes(date,{lat,lng,method='egyptian',asrFactor=1,timeZone}={}){
- const m=METHODS[method]||METHODS.egyptian;
- const tz=timeZone??(-date.getTimezoneOffset()/60);
- const jd=julian(date.getFullYear(),date.getMonth()+1,date.getDate())-lng/(15*24);
+export function prayerTimes(date,{lat,lng,method='egyptian',asrFactor=1,timeZone,timezone,countryCode}={}){
+ const m=METHODS[resolveMethod(method,countryCode)]||METHODS.mwl;
+ const zone=timezone||(typeof timeZone==='string'?timeZone:null);
+ const tz=typeof timeZone==='number'?timeZone:tzOffsetHours(date,zone);
+ const ymd=zone?zonedParts(date,zone):{y:date.getFullYear(),m:date.getMonth()+1,d:date.getDate()};
+ const jd=julian(ymd.y,ymd.m,ymd.d)-lng/(15*24);
  const {decl,eqt}=sunPosition(jd);
  const dhuhr=12-eqt;
- const angleTime=(angle,after)=>{const t=acos((-sin(angle)-sin(decl)*sin(lat))/(cos(decl)*cos(lat)))/15;
-   return after?dhuhr+t:dhuhr-t};
+ const hourAngle=angle=>{const c=(-sin(angle)-sin(decl)*sin(lat))/(cos(decl)*cos(lat));
+   return(c<-1||c>1)?NaN:acos(c)/15};
+ const angleTime=(angle,after)=>{const t=hourAngle(angle);return after?dhuhr+t:dhuhr-t};
  const asrAngle=-atan(1/(asrFactor+tan(Math.abs(lat-decl))));
- const maghrib=angleTime(0.833,true);
- const raw={fajr:angleTime(m.fajr,false),sunrise:angleTime(0.833,false),dhuhr,
-   asr:angleTime(asrAngle,true),maghrib,
-   isha:m.ishaMinutes?maghrib+m.ishaMinutes/60:angleTime(m.isha,true)};
+ // High latitudes / polar day-night: portion-of-night estimate, never NaN.
+ let sunrise=angleTime(0.833,false),maghrib=angleTime(0.833,true);
+ if(Number.isNaN(sunrise)||Number.isNaN(maghrib)){sunrise=dhuhr-3;maghrib=dhuhr+3}
+ const night=fixH(sunrise-maghrib);
+ let fajr=angleTime(m.fajr,false);
+ if(Number.isNaN(fajr))fajr=sunrise-(m.fajr/60)*night;
+ let isha=m.ishaMinutes?maghrib+m.ishaMinutes/60:angleTime(m.isha,true);
+ if(Number.isNaN(isha))isha=maghrib+((m.isha||18)/60)*night;
+ let asr=angleTime(asrAngle,true);if(Number.isNaN(asr))asr=dhuhr+(maghrib-dhuhr)/2;
+ const raw={fajr,sunrise,dhuhr,asr,maghrib,isha};
  const adj=tz-lng/15, out={};
  for(const k in raw)out[k]=fixH(raw[k]+adj);
  return out}
@@ -54,10 +86,21 @@ export function fmtTime(h){h=fixH(h);let hh=Math.floor(h),mm=Math.round((h-hh)*6
 export function qiblaBearing(lat,lng){const kaabaLat=21.4225,kaabaLng=39.8262;
  const dLng=kaabaLng-lng;
  return fix(atan2(sin(dLng),cos(lat)*tan(kaabaLat)-sin(lat)*cos(dLng)))}
-export function nextPrayer(now,opts){
- const today=timesAsDates(now,prayerTimes(now,opts));
+export function nextPrayer(now,opts={}){
+ const zone=opts.timezone||(typeof opts.timeZone==='string'?opts.timeZone:null);
+ if(!zone){const today=timesAsDates(now,prayerTimes(now,opts));
+  for(const[key,name]of PRAYERS){if(key==='sunrise')continue;
+   if(today[key]>now)return{key,name,at:today[key],today}}
+  const tomorrow=new Date(now);tomorrow.setDate(tomorrow.getDate()+1);
+  const t=timesAsDates(tomorrow,prayerTimes(tomorrow,opts));
+  return{key:'fajr',name:'الفجر',at:t.fajr,today}}
+ // Chosen-place timezone: YMD + wall times there, instants for countdown.
+ const z=zonedParts(now,zone);
+ const dayInstants=(y,m,d)=>{const times=prayerTimes(zonedToInstant(y,m,d,12,zone),opts);
+  const out={};for(const k in times)out[k]=zonedToInstant(y,m,d,times[k],zone);
+  return{times,dates:out}};
+ const today=dayInstants(z.y,z.m,z.d);
  for(const[key,name]of PRAYERS){if(key==='sunrise')continue;
-  if(today[key]>now)return{key,name,at:today[key],today}}
- const tomorrow=new Date(now);tomorrow.setDate(tomorrow.getDate()+1);
- const t=timesAsDates(tomorrow,prayerTimes(tomorrow,opts));
- return{key:'fajr',name:'الفجر',at:t.fajr,today}}
+  if(today.dates[key]>now)return{key,name,at:today.dates[key],today:today.dates,times:today.times}}
+ const t=dayInstants(z.y,z.m,z.d+1);
+ return{key:'fajr',name:'الفجر',at:t.dates.fajr,today:t.dates,times:today.times}}
