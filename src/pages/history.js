@@ -6,7 +6,7 @@ import { imgTag, photoCover } from '../components/images.js';
 import { placeMap, placeMapCard } from '../components/map.js';
 import { HISTORY_ARCS, HISTORY_EVENTS, arcEvents, historyArcById, historyEventById, khalidEvents, historyCompleteness } from '../data/history.js';
 import { sourcesLib } from '../services/repository-ency.js';
-import { journeyByEvent, JOURNEYS } from '../data/journeys.js';
+import { journeyByEvent, journeyBySlug } from '../data/journeys.js';
 
 const srcName = id => sourcesLib().find(s => s.id === id);
 const levelBadge = e => { const c = historyCompleteness(e); return `<span class="badge ${c.level === 'مفصّل' ? 'badge-gold' : ''}">${c.level} — ${c.words} كلمة</span>`; };
@@ -20,7 +20,7 @@ export function History() {
   <p class="hero-lead">من حروب الردة إلى سقوط إمبراطوريتي فارس والروم وفتح بيت المقدس ومصر: ${HISTORY_EVENTS.length} حدثًا في أربعة أقواس، منها ${detailed} مادة مفصلة والباقي جزئي قيد الاستكمال — لا ندّعي اكتمال التغطية، ولا نختلق أعدادًا للجيوش والقتلى؛ حيث تختلف المصادر نقول: تختلف المصادر.</p>
   <p class="card-actions"><a class="btn btn-gold btn-lg" href="#/history/khalid">${icon('shield', 18)} خالد بن الوليد — سيف الله المسلول</a>
   <a class="btn btn-outline btn-lg" href="#/references">${icon('scroll', 18)} مصادر هذا القسم في باب المراجع</a></p>
-  ${JOURNEYS.map(j => `<article class="card benefit mt-6 journey-featured">${imgTag(j.hero.src, 'card-thumb', { w: 800, h: 533 })}<div><p class="eyebrow">رحلة سينمائية تجريبية — محرك السرد</p><h2>${esc(j.title)}</h2><p class="text-muted">${esc(j.summary)}</p><p class="meta">${esc(j.period)} — ${j.chapters.length} فصول، بمصادرها وخرائطها</p><a class="btn btn-gold btn-lg" href="#/journey/${j.slug}">${icon('route', 18)} ابدأ الرحلة السينمائية</a></div></article>`).join('')}
+  ${(() => { const j = journeyBySlug('yarmouk'); return `<article class="card benefit mt-6 journey-featured">${imgTag(j.hero.src, 'card-thumb', { w: 800, h: 533 })}<div><p class="eyebrow">الرحلات السينمائية — محرك السرد</p><h2>${esc(j.title)}</h2><p class="text-muted">${esc(j.summary)}</p><p class="meta">${esc(j.period)} — ${j.chapters.length} فصول، بمصادرها وخرائطها. ولكل حدث في هذا القسم رحلته السينمائية من مادته الموثقة.</p><p class="card-actions"><a class="btn btn-gold btn-lg" href="#/journey/${j.slug}">${icon('route', 18)} ابدأ الرحلة السينمائية</a><a class="btn btn-outline btn-lg" href="#/journeys">كل الرحلات السينمائية</a></p></div></article>`; })()}
   ${HISTORY_ARCS.map(a => `<section class="mt-8"><div class="arc-head">${imgTag(a.img, 'card-thumb arc-thumb')}<div><h2><a href="#/history/${a.id}">${esc(a.title)}</a></h2><p class="meta">${esc(a.period)} — ${arcEvents(a.id).length} حدثًا في السجل</p><p>${esc(a.desc)}</p></div></div>
   <div class="grid grid-3 mt-6">${arcEvents(a.id).slice(0, 3).map(eventCard).join('')}</div>
   <p class="mt-6"><a class="btn btn-primary" href="#/history/${a.id}">كل أحداث ${esc(a.title)} بالترتيب ${icon('route', 16)}</a></p></section>`).join('')}
