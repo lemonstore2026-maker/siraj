@@ -24,32 +24,54 @@ export function companionCard(c){return`<article class="card content-card biogra
  <p class="text-muted">${esc((c.titles||[]).join('، ')||c.kunya||'')}</p>
  <p>${esc(String(c.biography||'').slice(0,140))}…</p><p class="meta">اكتمال الملف: ${companionCompleteness(c).percent}% من أقسامه المنطبقة</p>
  <a class="btn btn-outline btn-sm" href="#/companion/${c.id}">اقرأ السيرة ${icon('chevron',16)}</a></div></article>`}
+// v30 (Mahmoud): «قسم الصحابة يتم تفصيله وترتيبه صحابة وصحابيات دي الأساس»
+// Two primary doors as the basis; categories under each gender, only
+// categories with real members; counts honest from the registry.
+const MOTHERS=['khadija','aisha','hafsa','umm-salama'];
 export function Companions(ctx){const q=(ctx.query.get('q')||'').trim(),cat=ctx.query.get('cat')||'',
  period=ctx.query.get('period')||'',gender=ctx.query.get('gender')||'';
- let items=R.publishedCompanions();
- const total=items.length;
- items=items.filter(c=>(!q||(c.name+(c.kunya||'')+(c.titles||[]).join(' ')).includes(q))&&
-  (!cat||(c.categories||[]).includes(cat))&&(!period||c.period===period)&&(!gender||c.gender===gender));
+ const all=R.publishedCompanions();const total=all.length;
+ const men=all.filter(c=>c.gender!=='female'),women=all.filter(c=>c.gender==='female');
+ const inCat=(c,id)=>id==='mothers'?MOTHERS.includes(c.id):(c.categories||[]).includes(id);
+ let items=all.filter(c=>(!q||(c.name+(c.kunya||'')+(c.titles||[]).join(' ')).includes(q))&&
+  (!cat||inCat(c,cat))&&(!period||c.period===period)&&(!gender||c.gender===gender));
  const opt=(list,val)=>list.map(o=>`<option value="${o.id}" ${o.id===val?'selected':''}>${esc(o.ar)}</option>`).join('');
- return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'موسوعة الصحابة والصحابيات'}])}
+ const catsFor=(pool,extra=[])=>[...extra,...COMPANION_CATEGORIES]
+  .map(c=>({...c,n:pool.filter(x=>inCat(x,c.id)).length})).filter(c=>c.n>0);
+ const menCats=catsFor(men),womenCats=catsFor(women,[{id:'mothers',ar:'أمهات المؤمنين'}]);
+ const catChips=(cats,g)=>cats.map(c=>`<a class="chip ${cat===c.id&&gender===g?'active':''}" href="#/companions?gender=${g}&cat=${c.id}">${esc(c.ar)} (${c.n})</a>`).join('');
+ const nameChips=pool=>pool.map(c=>`<a class="chip" href="#/companion/${c.id}">${esc(c.name)}</a>`).join(' ');
+ const umar=all.find(c=>c.id==='umar');
+ const door=(g,title,count,desc,img)=>`<a class="card cat-card comp-door ${gender===g?'active':''}" href="#/companions?gender=${g}" ${gender===g?'aria-current="page"':''}>${imgTag(img,'card-thumb')}${icon('users',30)}<h2>${title}</h2><p class="text-muted">${desc}</p><span class="meta">${count} سيرة موثقة في السجل</span><span class="btn ${gender===g?'btn-gold':'btn-primary'} btn-sm">ادخل قسم ${title}</span></a>`;
+ return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'المكتبة',href:'#/library'},{label:'موسوعة الصحابة والصحابيات'}])}
  <h1>موسوعة الصحابة والصحابيات</h1>
- <p class="hero-lead">${total} سيرة موثقة بالمصادر حتى الآن — الموسوعة تنمو بالمراجعة العلمية، ولا ندّعي اكتمالها. أغلفة مصورة توضيحية للعمارة والطبيعة مع الاسم بخط عربي، بلا بورتريهات مختلقة.</p>
- <p class="hero-actions"><a class="btn btn-primary" href="#/path/path-companions">${icon('route',18)} رحلة قصصية: في صحبة الصحابة</a>
+ <p class="hero-lead">${total} سيرة موثقة بالمصادر حتى الآن — الموسوعة تنمو بالمراجعة العلمية، ولا ندّعي اكتمالها. الأساس بابان: الصحابة، والصحابيات وأمهات المؤمنين، وتحت كل باب تصنيفاته وأسماؤه. أغلفة مصورة توضيحية للعمارة والطبيعة مع الاسم بخط عربي، بلا بورتريهات مختلقة.</p>
+ <div class="grid grid-2 comp-doors">
+ ${door('male','الصحابة',men.length,'الخلفاء الراشدون والعشرة المبشرون والسابقون والمهاجرون والأنصار وأهل بدر والرضوان والرواة وكتّاب الوحي والعلماء والقادة.','comp-courtyard')}
+ ${door('female','الصحابيات وأمهات المؤمنين',women.length,'قسم متكامل لا صفحات مختصرة: أمهات المؤمنين والسابقات والمهاجرات والأنصاريات وراويات الحديث وعالماته، بملفات موثقة من الطبقات الكبرى والإصابة والاستيعاب وأسد الغابة.','comp-garden')}
+ </div>
+ ${gender?`<p class="mt-6"><a class="chip" href="#/companions">الكل (${total})</a> <a class="chip ${gender==='male'?'active':''}" href="#/companions?gender=male">الصحابة (${men.length})</a> <a class="chip ${gender==='female'?'active':''}" href="#/companions?gender=female">الصحابيات وأمهات المؤمنين (${women.length})</a></p>`:''}
+ <section class="card benefit mt-6"><h2>${icon('users')} تصنيفات الصحابة</h2>
+ <nav class="chips" aria-label="تصنيفات الصحابة">${catChips(menCats,'male')}</nav>
+ <h3 class="mt-6">أسماء الصحابة</h3><p>${nameChips(men)}</p></section>
+ <section class="card benefit mt-6"><h2>${icon('heart')} تصنيفات الصحابيات وأمهات المؤمنين</h2>
+ <nav class="chips" aria-label="تصنيفات الصحابيات">${catChips(womenCats,'female')}</nav>
+ <h3 class="mt-6">أسماء الصحابيات</h3><p>${nameChips(women)}</p>
+ <p><a class="btn btn-outline btn-sm" href="#/references?cat=companions-backbone">مراجع تراجم الصحابة والصحابيات</a></p></section>
+ ${umar?`<section class="card benefit mt-6 comp-featured"><p class="eyebrow">${icon('star8',16)} ملف مكتمل نموذجي</p><h2>${esc(umar.name)} رضي الله عنه</h2>
+ <p class="text-muted">${esc(String(umar.biography||'').slice(0,220))}…</p>
+ <p class="meta">اكتمال الملف: ${companionCompleteness(umar).percent}% من أقسامه المنطبقة (${companionCompleteness(umar).filled}/${companionCompleteness(umar).applicable} قسمًا منطبقًا)</p>
+ <a class="btn btn-gold btn-sm" href="#/companion/${umar.id}">اقرأ سيرة عمر بن الخطاب كاملة</a></section>`:''}
+ <p class="hero-actions mt-6"><a class="btn btn-primary" href="#/path/path-companions">${icon('route',18)} رحلة قصصية: في صحبة الصحابة</a>
  <a class="btn btn-outline" href="#/ghazawat">${icon('shield',18)} موسوعة الغزوات</a>
  <a class="btn btn-outline" href="#/references">${icon('scroll',18)} المراجع</a></p>
- <section class="card benefit mt-6"><h2>${icon('heart')} قسم الصحابيات وأمهات المؤمنين</h2>
- <p>قسم متكامل لا صفحات مختصرة: ${R.publishedCompanions().filter(c=>c.gender==='female').length} صحابية حتى الآن، من خديجة وعائشة وحفصة وأم سلمة وفاطمة وأسماء ونسيبة أم عمارة وسمية والشفاء وأم سليم وصفية بنت عبد المطلب، بملفات موثقة من الطبقات الكبرى والإصابة والاستيعاب وأسد الغابة وسير أعلام النبلاء وتاريخ دمشق.</p>
- <p>${R.publishedCompanions().filter(c=>c.gender==='female').map(c=>`<a class="chip" href="#/companion/${c.id}">${esc(c.name)}</a>`).join(' ')}</p>
- <p><a class="btn btn-gold btn-sm" href="#/companions?gender=female">تصفح قسم الصحابيات</a>
- <a class="btn btn-outline btn-sm" href="#/references?cat=companions-backbone">مراجع تراجم الصحابة</a></p></section>
  <form id="comp-form" class="card filters" role="search">
  <div class="field grow"><label class="label" for="cq">بحث بالاسم أو الكنية أو اللقب</label><input type="search" class="input" id="cq" name="q" value="${esc(q)}" placeholder="مثال: أبو بكر، ذات النطاقين…"></div>
- <div class="field"><label class="label">التصنيف</label><select class="select" name="cat"><option value="">الكل</option>${opt(COMPANION_CATEGORIES,cat)}</select></div>
+ <div class="field"><label class="label">التصنيف</label><select class="select" name="cat"><option value="">الكل</option><option value="mothers" ${cat==='mothers'?'selected':''}>أمهات المؤمنين</option>${opt(COMPANION_CATEGORIES,cat)}</select></div>
  <div class="field"><label class="label">الفترة</label><select class="select" name="period"><option value="">الكل</option>${opt(COMPANION_PERIODS,period)}</select></div>
- <div class="field"><label class="label">الجنس</label><select class="select" name="gender"><option value="">الكل</option><option value="male" ${gender==='male'?'selected':''}>الصحابة</option><option value="female" ${gender==='female'?'selected':''}>الصحابيات</option></select></div>
+ <div class="field"><label class="label">الباب</label><select class="select" name="gender"><option value="">الكل</option><option value="male" ${gender==='male'?'selected':''}>الصحابة</option><option value="female" ${gender==='female'?'selected':''}>الصحابيات وأمهات المؤمنين</option></select></div>
  <button class="btn btn-primary" type="submit">${icon('search',18)} تطبيق</button><a class="btn btn-ghost" href="#/companions">إعادة تعيين</a></form>
- <nav class="chips mt-6" aria-label="تصنيفات الصحابة">${COMPANION_CATEGORIES.map(c=>`<a class="chip ${cat===c.id?'active':''}" href="#/companions?cat=${c.id}">${esc(c.ar)} (${R.publishedCompanions().filter(x=>(x.categories||[]).includes(c.id)).length})</a>`).join('')}</nav>
- <h2 class="mt-8">النتائج (${items.length})</h2>
+ <h2 class="mt-8">${gender==='male'?'الصحابة':gender==='female'?'الصحابيات وأمهات المؤمنين':'النتائج'} (${items.length})</h2>
  ${items.length?`<div class="grid grid-3">${items.map(companionCard).join('')}</div>`:empty('لا نتائج مطابقة','جرّب اسمًا آخر أو وسّع عوامل التصفية.','#/companions','عرض الكل')}
  </section>`}
 Companions.mount=()=>{document.getElementById('comp-form').addEventListener('submit',e=>{e.preventDefault();

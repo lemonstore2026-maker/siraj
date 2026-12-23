@@ -7,9 +7,11 @@ import{icon,ICON_NAMES}from'../components/icons.js';
 import{isEmail}from'../services/validation.js';
 import{t}from'../services/i18n.js';
 import{nextPrayer,fmtTime}from'../services/prayer.js';
-import{prayerSettings}from'./prayer.js';
+import{prayerSettings,placeLabel}from'./prayer.js';
 import{imgTag,timelineImg,quizImg,CATEGORY_IMG}from'../components/images.js';
 import{JOURNEYS}from'../data/journeys.js';
+import{HISTORY_EVENTS}from'../data/history.js';
+import{KIDS_STORIES}from'../data/kids.js';
 
 // Flat architectural motif (proposal visual refs, patterns only): mosque dome,
 // minarets, crescent, arches — emerald/ivory/gold, no figures.
@@ -72,7 +74,7 @@ ${(()=>{const j=JOURNEYS[Math.floor(Date.now()/864e5)%JOURNEYS.length];return `<
 <section class="section container flat flat-parchment">${sectionHead('قصص تاريخية','حكايات تُروى وتُستخلص منها العبر')}<div class="grid grid-3">${stories.slice(0,3).map(contentCard).join('')}</div>
 <p class="mt-6"><a class="btn btn-outline" href="#/stories">كل القصص</a> <a class="btn btn-gold" href="#/stories?audio=1">${icon('headphones',16)} القصص الصوتية</a></p></section>
 <section class="section container flat flat-ivory"><div class="kids-hero"><div><p class="eyebrow">ركن الصغار</p><h2>حكايات للأطفال مصوّرة ومسموعة</h2><p class="hero-lead">حكايات من السيرة بلغة بسيطة وصور مبهجة وصوت يُسمع، لأعمار ٤ إلى ١٢ سنة.</p><a class="btn btn-gold btn-lg" href="#/kids">ادخل ركن الأطفال</a></div><div class="kids-hero-art">${imgTag('kids-header','',{w:1200,h:675})}</div></div></section>
-<section class="section container flat flat-ivory"><div class="prayer-home-card"><div><p class="eyebrow">${icon('clock',16)} سِراج لمواقيت الصلاة</p><h2>مواقيت الصلاة والقبلة</h2><p class="hero-lead">الصلاة القادمة في ${esc(prayerSettings().city)}: <strong>${nextPrayer(new Date(),prayerSettings()).name}</strong> ${fmtTime(nextPrayer(new Date(),prayerSettings()).at.getHours()+nextPrayer(new Date(),prayerSettings()).at.getMinutes()/60)} — بعدّ تنازلي حي وجدول شهري واتجاه قبلة.</p><a class="btn btn-gold btn-lg" href="#/prayer">افتح مواقيت الصلاة</a></div><div class="prayer-home-art">${imgTag('prayer-dawn','',{w:1200,h:675})}</div></div></section>
+<section class="section container flat flat-ivory"><div class="prayer-home-card"><div><p class="eyebrow">${icon('clock',16)} سِراج لمواقيت الصلاة</p><h2>مواقيت الصلاة والقبلة</h2><p class="hero-lead">الصلاة القادمة في ${esc(placeLabel(prayerSettings()))}: <strong>${nextPrayer(new Date(),prayerSettings()).name}</strong> ${fmtTime(nextPrayer(new Date(),prayerSettings()).times[nextPrayer(new Date(),prayerSettings()).key])} بتوقيت المكان المختار — بحث عن أي مدينة أو قرية في العالم، وعدّ تنازلي حي وجدول شهري واتجاه قبلة.</p><a class="btn btn-gold btn-lg" href="#/prayer">افتح مواقيت الصلاة</a></div><div class="prayer-home-art">${imgTag('prayer-dawn','',{w:1200,h:675})}</div></div></section>
 <section class="section container flat flat-emerald">${sectionHead('موسوعات سِراج','بحث موثق، وحالة اكتمال صريحة')}
 <div class="grid grid-4">${[['users','الصحابة والصحابيات','سير موثقة وشبكة علاقات وأسئلة معلومات','# /companions','comp-courtyard'],['shield','الغزوات','سجل زمني بمقالات مفصلة للكبرى','# /ghazawat','event-valley'],['route','السرايا والبعوث','مهام دعوية واستطلاعية وعسكرية','# /saraya','cat-history'],['scroll','المراجع','كتب المراجع قراءة وتحميلًا وتقييم نقدي','# /references','cat-sunnah'],['book-open','القرآن الكريم','مصحف بالرسم العثماني وتلاوة ستة قراء وختمة','# /quran','cat-quran']].map(x=>`<a class="card cat-card" href="${x[3].replace(' ','')}">${imgTag(x[4],'card-thumb')}${icon(x[0],30)}<h3>${x[1]}</h3><p class="text-muted">${x[2]}</p></a>`).join('')}</div></section>
 <section class="section container flat flat-sand">${sectionHead('لماذا سِراج؟','حكاية موثّقة، لا مجرد سرد')}
@@ -100,11 +102,36 @@ ${sectionHead('رسالة الثقة','المعرفة أمانة')}
 ${sectionHead('لمن سِراج؟','لكل قارئ ومستمع')}
 <div class="grid grid-3">${[['الأطفال','قصص مبسطة وصوتية ورحلة قصصية خاصة بالصغار.'],['الناشئة والكبار','حكايات ومقالات معمقة وخط زمني وموسوعات.'],['الأسرة','قراءة واستماع مشتركان وحكايات قبل النوم.'],['القارئ العام','شرح السنة والسيرة بأسلوب قصصي بلا مصطلحات معقدة.'],['الباحثون','مصادر مذكورة ودرجات ثبوت وإحالات بين المواد.'],['محبو القرآن','مصحف بالرسم العثماني وتلاوة ستة قراء وختمة.']].map(x=>`<div class="card benefit"><h3>${x[0]}</h3><p class="text-muted">${x[1]}</p></div>`).join('')}</div>
 <div class="cta-band mt-8"><h2>جرّب بنفسك</h2><p>تصفح المكتبة أو ابدأ رحلة قصصية.</p><a class="btn btn-gold" href="#/library">المكتبة</a></div></section>`}
+// v30 (Mahmoud): «المكتبة تشمل الكل» — hub of every content section with
+// counts, search and dark-pill type filters; top bar stays slim.
+const LIB_GROUPS=[['all','الكل'],['ency','موسوعات'],['stories','قصص وحكايات'],['history','تاريخ ورحلات'],['kids','أطفال'],['refs','مراجع وأماكن'],['quiz','اختبارات']];
+function libraryHub(ctx,items,q){const hub=ctx.query.get('hub')||'all';
+ const stories=items.filter(i=>i.type==='story'),lessons=items.filter(i=>i.type!=='story');
+ const cards=[
+  ['ency','users','موسوعة الصحابة والصحابيات','سير موثقة وعلاقات وأحداث مرتبطة',publishedCompanions().length+' في السجل','#/companions','comp-courtyard'],
+  ['ency','shield','موسوعة الغزوات','سجل الغزوات بمقالات مفصلة للكبرى وحالة عدّ صريحة',ghazawat().length+' في السجل','#/ghazawat','event-valley'],
+  ['ency','route','السرايا والبعوث','مهام دعوية واستطلاعية وعسكرية موثقة',saraya().length+' في السجل','#/saraya','cat-history'],
+  ['history','scroll','التاريخ الإسلامي','حروب الردة وفتوح فارس والروم وبيت المقدس ومصر',HISTORY_EVENTS.length+' حدثًا مفصلًا','#/history','cat-history'],
+  ['history','clock','الخط الزمني للسيرة','رحلة مرتبة من عام الفيل إلى حجة الوداع',timeline().length+' محطة','#/timeline','cat-seerah'],
+  ['stories','feather','القصص','قصص موثقة تُروى وتُسمع بصوت',stories.length+' قصة','#/stories','cat-stories'],
+  ['stories','book-open','الحكايات والمقالات','شرح السنة والسيرة بأسلوب قصصي',lessons.length+' مادة','#/library?type=lesson','cat-sunnah'],
+  ['kids','heart','حكايات للأطفال','مصوّرة ومسموعة لأعمار ٤ إلى ١٢ سنة',KIDS_STORIES.length+' حكايات','#/kids','kids-header'],
+  ['history','compass','الرحلات السينمائية','فصول وخرائط وشخصيات ومصادر لكل حدث',JOURNEYS.length+' رحلة','#/journeys','media'],
+  ['refs','scroll','المراجع','كتب المراجع قراءة وتحميلًا ومنهجية الاعتماد',sourcesLib().length+' مرجعًا','#/references','cat-sunnah'],
+  ['refs','target','الأماكن','خريطة توضيحية لأماكن السيرة والفتوح',locations().length+' مكانًا','#/locations','map-parchment'],
+  ['quiz','target','اختبر معلوماتك','أسئلة خفيفة بتفسير وإحالة للمصدر',quizzes().length+' اختبارات','#lib-quizzes','quiz'],
+  ['stories','book-open','القرآن الكريم','مصحف بالرسم العثماني وتلاوة وختمة','114 سورة','#/quran','cat-quran']];
+ const shown=cards.filter(c=>(hub==='all'||c[0]===hub)&&(!q||(c[2]+c[3]).includes(q)));
+ return`<div class="lib-hub">${sectionHead('مكتبة سِراج','كل المحتوى من باب واحد','الصحابة والغزوات والتاريخ والقصص والأطفال والرحلات والمراجع — كل أقسام المنصة هنا، والبار العلوي مختصر.')}
+ <nav class="chips" aria-label="تصفية أقسام المكتبة">${LIB_GROUPS.map(g=>`<a class="chip ${hub===g[0]?'active':''}" href="#/library${g[0]==='all'?'':'?hub='+g[0]}">${g[1]}</a>`).join('')}</nav>
+ ${shown.length?`<div class="grid grid-4 mt-6">${shown.map(c=>`<a class="card cat-card lib-hub-card" href="${c[5]}">${imgTag(c[6],'card-thumb')}${icon(c[1],28)}<h3>${c[2]}</h3><p class="text-muted">${c[3]}</p><span class="meta">${c[4]}</span></a>`).join('')}</div>`
+ :empty('لا قسم مطابق لبحثك','جرّب كلمة أخرى أو اعرض كل الأقسام.','#/library','كل الأقسام')}</div>`}
 export function Library(ctx){const q=(ctx.query.get('q')||'').trim(),cat=ctx.query.get('cat')||'',age=ctx.query.get('age')||'',level=ctx.query.get('level')||'',type=ctx.query.get('type')||'',audio=ctx.query.get('audio')||'';
 let items=published();const featured=items.filter(i=>i.featured).slice(0,3);const recent=[...items].sort((a,b)=>String(b.addedAt).localeCompare(String(a.addedAt))).slice(0,3);
 const filtered=items.filter(i=>(!q||(i.title+i.description+i.subtitle).includes(q))&&(!cat||i.category===cat)&&(!age||i.age===age||i.age==='all')&&(!level||i.level===level)&&(!type||i.type===type)&&(!audio||i.attachments?.audioUrl));
 const opt=(list,val)=>list.map(o=>`<option value="${o.id}" ${o.id===val?'selected':''}>${esc(o.ar)}</option>`).join('');
-return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'المكتبة'}])}<h1>المكتبة</h1><p class="text-muted">ابحث وصفِّ في ${items.length} حكاية ومقالًا وقصة منشورة، كلها مفتوحة دون حساب.</p>
+return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'المكتبة'}])}<h1>المكتبة</h1><p class="text-muted">المكتبة تشمل الكل: كل أقسام سِراج من باب واحد، وابحث وصفِّ في ${items.length} حكاية ومقالًا وقصة منشورة، كلها مفتوحة دون حساب.</p>
+${libraryHub(ctx,items,q)}
 <form id="lib-form" class="card filters" role="search"><div class="field grow"><label class="label" for="q">بحث</label><input type="search" class="input" id="q" name="q" value="${esc(q)}" placeholder="ابحث بعنوان أو موضوع…"></div>
 <div class="field"><label class="label">التصنيف</label><select class="select" name="cat"><option value="">الكل</option>${opt(categories(),cat)}</select></div>
 <div class="field"><label class="label">لمن هذه الحكاية؟</label><select class="select" name="age"><option value="">الكل</option>${opt(AGE_GROUPS,age)}</select></div>
@@ -115,7 +142,7 @@ return`<section class="section container">${breadcrumb([{label:'الرئيسية
 ${!q&&!cat&&!type?`${sectionHead('مميز','مواد مختارة')}<div class="grid grid-3">${featured.map(contentCard).join('')}</div>${sectionHead('جديد','أُضيف مؤخرًا')}<div class="grid grid-3">${recent.map(contentCard).join('')}</div>`:''}
 <h2 class="mt-8">النتائج (${filtered.length})</h2>
 ${filtered.length?`<div class="grid grid-3">${filtered.map(contentCard).join('')}</div>`:empty('لا نتائج مطابقة','جرّب كلمة بحث أخرى أو وسّع عوامل التصفية.','# /library'.replace(' ',''),'عرض الكل')}
-<h2 class="mt-8">اختبر معلوماتك</h2><div class="grid grid-3">${quizzes().map(z=>`<article class="card benefit">${imgTag(quizImg(z),'card-thumb')}${icon('target',28)}<h3>${esc(z.title)}</h3><p class="text-muted">${esc(z.description)}</p><p class="meta">${z.questions.length} أسئلة خفيفة — ${esc(catName(z.category))}</p><a class="btn btn-primary btn-sm" href="#/quiz/${z.id}">اختبر معلوماتك</a></article>`).join('')}</div>
+<h2 class="mt-8" id="lib-quizzes">اختبر معلوماتك</h2><div class="grid grid-3">${quizzes().map(z=>`<article class="card benefit">${imgTag(quizImg(z),'card-thumb')}${icon('target',28)}<h3>${esc(z.title)}</h3><p class="text-muted">${esc(z.description)}</p><p class="meta">${z.questions.length} أسئلة خفيفة — ${esc(catName(z.category))}</p><a class="btn btn-primary btn-sm" href="#/quiz/${z.id}">اختبر معلوماتك</a></article>`).join('')}</div>
 </section>`}
 Library.mount=()=>{document.getElementById('lib-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const p=new URLSearchParams();for(const[k,v]of f)if(v)p.set(k,v);location.hash='#/library'+(p.toString()?'?'+p:'')})};
 const TL_LOC={'tl-birth':'makkah','tl-mother-death':'abwa','tl-marriage':'makkah','tl-black-stone':'makkah','tl-revelation':'makkah','tl-secret':'makkah','tl-abyssinia':'abyssinia','tl-boycott':'makkah','tl-sorrow':'taif','tl-isra':'makkah','tl-aqaba':'makkah','tl-hijra':'madinah','tl-madina':'madinah','tl-badr':'badr','tl-hudaybiyyah':'hudaybiyyah','tl-conquest':'makkah','tl-farewell':'makkah','tl-death':'madinah'};
