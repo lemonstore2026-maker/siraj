@@ -35,7 +35,6 @@
 @media(min-width:901px){.nav-toggle{display:none}}
 
 /* ---------- Qur'an module ---------- */
-.quran-nav-btn{white-space:nowrap}
 .quran-fab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:fixed;inset-inline-end:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:80;width:68px;height:68px;background:linear-gradient(160deg,var(--color-brand),var(--siraj-emerald-800,#0B2F26));color:var(--siraj-ivory,#F7F3E9);border:2px solid var(--color-accent);border-radius:50%;font-weight:800;font-size:.72rem;line-height:1.1;text-decoration:none;box-shadow:0 10px 28px rgba(11,47,38,.35),0 0 0 5px rgba(198,161,91,.18);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .18s ease,box-shadow .18s ease}
 .quran-fab:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 34px rgba(11,47,38,.4),0 0 0 7px rgba(198,161,91,.25)}
 .quran-fab:active{cursor:grabbing}
@@ -300,7 +299,7 @@ main .card:hover{box-shadow:0 14px 30px rgba(11,47,38,.16)}
 @media(max-width:640px){
   .header-inner{gap:8px}
   .header-actions{gap:6px}
-  .header-actions .quran-nav-btn,.header-actions .login-btn{display:none}
+  .header-actions .login-btn{display:none}
   .brand{font-size:1.15rem;gap:7px}
   .brand img{width:36px;height:36px}
   .brand small{display:none}
@@ -898,3 +897,30 @@ main .card:hover .photo-cover .cover-photo{transform:scale(1.06)}
 @media(prefers-reduced-motion:reduce){
  .chip,.tab,.journey-chip,.select,.journey-select{transition:none}
  .chip:hover,.tab:hover,.journey-chip:hover{transform:none}}
+
+/* ===== v30: library hub + worldwide prayer (2026-12-23) ===== */
+.lib-hub{margin-block:8px 28px}
+.lib-hub-card .meta{font-weight:700;color:var(--color-primary,#124C3D)}
+.place-results{display:grid;gap:6px;margin-top:8px}
+.place-result{display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:start;
+ inline-size:100%;padding:.6rem .9rem;border-radius:14px;cursor:pointer;
+ background:linear-gradient(180deg,var(--filter-bg,#124C3D),var(--filter-bg-deep,#0B2F26));
+ border:1px solid var(--filter-border,rgba(198,161,91,.55));color:#F7F3E9;font:inherit}
+.place-result span{opacity:.85;font-size:.85rem}
+.place-result:hover{border-color:var(--gold,#C6A15B)}
+.place-result:focus-visible{outline:3px solid var(--gold,#C6A15B);outline-offset:2px}
+.world-picker-wrap{margin-block:14px}
+.world-picker{inline-size:100%;block-size:auto;display:block;border-radius:16px;cursor:crosshair;
+ border:1px solid var(--filter-border,rgba(198,161,91,.55));background:#0B2F26}
+.world-picker:focus-visible{outline:3px solid var(--gold,#C6A15B);outline-offset:2px}
+.wp-sea{fill:#0E3A2E}.wp-land{fill:#176B50;stroke:#C6A15B;stroke-width:1.2;stroke-linejoin:round}
+.wp-grid{stroke:rgba(247,243,233,.18);stroke-width:1}
+.wp-pin{fill:rgba(198,161,91,.35);stroke:#C6A15B;stroke-width:2}
+.wp-pin-core{fill:#E6D3A8}
+.wp-label{fill:#F7F3E9;font-size:15px;font-weight:700}
+
+.comp-doors{margin-top:18px}
+.comp-door{text-decoration:none}
+.comp-door.active{outline:3px solid var(--gold,#C6A15B);outline-offset:2px}
+.comp-door h2{margin-block:6px}
+.comp-featured{border-inline-start:5px solid var(--gold,#C6A15B)}
