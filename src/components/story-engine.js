@@ -138,7 +138,7 @@ export function renderJourney(story) {
       <button type="button" class="btn btn-ghost btn-sm" data-journey-sources aria-haspopup="true" aria-expanded="false">${icon('scroll', 15)} المصادر</button>
     </div>
     <div class="journey-hero-body">
-      <p class="eyebrow">رحلة سينمائية — بوابة القصة</p>
+      <p class="eyebrow">رحلة تاريخية — بوابة القصة</p>
       <h1>${esc(story.title)}</h1>
       <p class="journey-hero-summary">${esc(story.summary)}</p>
       <p class="meta journey-hero-meta"><span class="badge badge-gold">${esc(story.period)}</span>
