@@ -924,3 +924,40 @@ main .card:hover .photo-cover .cover-photo{transform:scale(1.06)}
 .comp-door.active{outline:3px solid var(--gold,#C6A15B);outline-offset:2px}
 .comp-door h2{margin-block:6px}
 .comp-featured{border-inline-start:5px solid var(--gold,#C6A15B)}
+
+/* v31 Timeline (Mahmoud): timeline column scrolls alone, fixed frame
+   opposite shows the active station. Desktop internal scroll + sticky
+   frame; mobile compact sticky frame on top, timeline below. */
+.tl-stage{display:grid;grid-template-columns:minmax(300px,5fr) 7fr;gap:28px;align-items:start;margin-top:24px}
+.tl-scroll{max-height:calc(100dvh - 190px);min-height:420px;overflow-y:auto;overscroll-behavior:contain;
+ padding:18px 14px 18px 6px;border:1px solid rgba(198,161,91,.4);border-radius:18px;
+ background:linear-gradient(180deg,rgba(244,240,230,.65),rgba(247,243,233,.35));
+ scrollbar-width:thin;scrollbar-color:var(--emerald-primary) transparent}
+.tl-scroll:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tl-scroll::-webkit-scrollbar{width:8px}
+.tl-scroll::-webkit-scrollbar-thumb{background:var(--emerald-primary);border-radius:8px}
+.tl-scroll .timeline{display:grid;gap:10px}
+.tl-scroll .timeline-item{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;
+ border-radius:14px;border:1px solid transparent;transition:background var(--motion-fast) var(--ease-motion),border-color var(--motion-fast) var(--ease-motion)}
+.tl-scroll .timeline-item:hover{background:rgba(18,76,61,.07)}
+.tl-scroll .timeline-item.active{background:rgba(198,161,91,.16);border-color:rgba(198,161,91,.65)}
+.tl-scroll .timeline-item:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tl-frame-wrap{position:sticky;top:96px}
+.tl-frame{padding:24px;max-height:calc(100dvh - 120px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.tl-frame[hidden]{display:none}
+.tl-frame-img{aspect-ratio:16/7}
+.tl-frame-desc{font-size:1.06rem;line-height:1.95}
+.tl-frame-related{grid-template-columns:1fr}
+[data-theme="dark"] .tl-scroll{background:linear-gradient(180deg,rgba(16,54,43,.65),rgba(10,38,32,.4))}
+[data-theme="dark"] .tl-scroll .timeline-item:hover{background:rgba(198,161,91,.1)}
+@media(max-width:900px){
+ .tl-stage{grid-template-columns:1fr;gap:18px}
+ .tl-frame-wrap{order:-1;top:74px;z-index:30}
+ .tl-frame{padding:16px;max-height:none;overflow:visible;box-shadow:0 14px 34px rgba(11,47,38,.2)}
+ .tl-frame-img{aspect-ratio:16/6;max-height:150px}
+ .tl-frame h2{font-size:1.35rem;margin:.2rem 0}
+ .tl-frame-desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .tl-frame-sources,.tl-frame-related{display:none}
+ .tl-scroll{max-height:none;min-height:0;overflow:visible;border:none;background:none;padding:6px 2px}
+}
+@media(prefers-reduced-motion:reduce){.tl-scroll .timeline-item{transition:none}}
