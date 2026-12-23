@@ -13,7 +13,7 @@ test('v23 routes: #/references + detail + #/sources alias, nav/drawer/footer/sea
   assert.ok(main.includes("['references','المراجع']"), 'nav pill (drawer inherits)');
   assert.ok(main.includes('<a href="#/references">المراجع</a>'), 'footer');
   assert.ok(main.includes("kind:'مرجع'") && main.includes("'#/references/'+x.id"), 'global search');
-  assert.match(read('sw.js'), /siraj-v26/); assert.match(read('index.html'), /\?v=26/);
+  assert.match(read('sw.js'), /siraj-v27/); assert.match(read('index.html'), /\?v=27/);
 });
 
 test('v23 index: منهج الاعتماد, shelves with counts, search/filter, bibliography tools', async () => {
@@ -25,13 +25,13 @@ test('v23 index: منهج الاعتماد, shelves with counts, search/filter, 
     'مكتبة الكتب', 'متاح للتحميل', 'قراءة خارجية', 'نسخ قائمة المراجع كاملة',
     'تنزيل القائمة .txt', 'تنزيل القائمة .md', 'طباعة', 'لا ندّعي اكتمال التغطية'])
     assert.ok(h.includes(s), s);
-  assert.ok((h.match(/ref-card/g) || []).length >= 32, 'cards on shelves');
-  assert.ok(h.includes('النتائج (32)'));
+  assert.ok((h.match(/ref-card/g) || []).length  >= 34, 'cards on shelves');
+  assert.ok(h.includes('النتائج (34)'));
   // filters actually filter
   assert.ok(References(ctx('cat=virtues')).includes('النتائج (4)'));
   assert.ok(References(ctx('priority=essential')).includes('النتائج (4)'));
   assert.ok(References(ctx('avail=download')).includes('تحميل من أرشيف الإنترنت'));
-  assert.ok(!References(ctx('avail=download')).includes('النتائج (32)'));
+  assert.ok(!References(ctx('avail=download')).includes('النتائج (34)'));
   // Arabic-tolerant search (ة/ه, diacritics)
   assert.ok(References(ctx('q=' + encodeURIComponent('الاصابه'))).includes('الإصابة في تمييز الصحابة'));
   assert.ok(References(ctx('q=' + encodeURIComponent('ابن هشام'))).includes('السيرة النبوية'));
@@ -57,11 +57,11 @@ test('v23 detail: fields, كيف نستخدمه, related content, citation, hone
   assert.ok(ReferencePage(ctx('', 'nope')).includes('المرجع غير موجود'));
 });
 
-test('v23 book links: all 32 verified, contemporary never downloadable/hosted', async () => {
+test('v23 book links: all 34 verified, contemporary never downloadable/hosted', async () => {
   const { BOOK_LINKS } = await import('../src/data/book-links.js');
   const { SOURCES } = await import('../src/data/encyclopedia.js');
   const { availabilityOf } = await import('../src/pages/references.js');
-  assert.equal(SOURCES.length, 32);
+  assert.equal(SOURCES.length, 34);
   for (const x of SOURCES) {
     const b = BOOK_LINKS[x.id];
     assert.ok(b, x.id + ' has book links');
@@ -77,7 +77,7 @@ test('v23 book links: all 32 verified, contemporary never downloadable/hosted', 
   }
   const dl = SOURCES.filter(x => availabilityOf(x.id) === 'download').length;
   const rd = SOURCES.filter(x => availabilityOf(x.id) === 'read').length;
-  assert.equal(dl + rd, 32); assert.ok(dl >= 20, 'downloadable ' + dl);
+  assert.equal(dl + rd, 34); assert.ok(dl >= 20, 'downloadable ' + dl);
 });
 
 test('v23 hosted book: only documented public-domain copy, ≤15MB, provenance noted', async () => {
