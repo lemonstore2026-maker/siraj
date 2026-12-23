@@ -1002,3 +1002,70 @@ main .card:hover .photo-cover .cover-photo{transform:scale(1.06)}
  border-color:#C6A15B;color:#F7F3E9}
 [data-theme="dark"] .main-nav .nav-link.active{
  background:linear-gradient(135deg,#E6D3A8,#C6A15B);color:#1F1F1C;border-color:#C6A15B}
+
+/* ===== v33: Falcon pill style + animation (2026-12-23) =====
+   Mahmoud: «استخدم نفس الستايل المستخدم في فالكون مع الانيمشن أيضاً»
+   Falcon nav.cats a pattern, SIRAJ gold identity (no Falcon branding):
+   light panel pill, 1px soft warm border, radius 999, padding 8-9px 16px,
+   700 14.5px; transition transform .15s/background .25s/color/border;
+   hover gold-dark text + gold border + translateY(-1px);
+   active gold gradient dark text + shadow 0 4px 14px gold/28;
+   press scale(.96). Contrast AA: charcoal/#FFFDF8 15.31,
+   gold-dark #7A5F2E/#FFFDF8 5.90, charcoal/gold #C6A15B 6.41,
+   ivory/dark #10362B 11.96, gold-light/dark 8.99. */
+:root{--filter-bg:#FFFDF8;--filter-bg-deep:#FFFDF8;
+ --filter-border:rgba(198,161,91,.38);--filter-text:#202522;
+ --filter-shadow:none;--filter-gold-text:#7A5F2E}
+.chip,.tab,.journey-chip,.main-nav .nav-link{
+ padding:9px 16px;border-radius:999px;background:var(--filter-bg);
+ border:1px solid var(--filter-border);color:var(--filter-text);
+ font-size:14.5px;font-weight:700;box-shadow:none;
+ transition:transform .15s ease,background-color .25s,color .25s,border-color .25s,box-shadow .25s}
+.main-nav .nav-link{padding:8px 16px}
+.chip:hover,.tab:hover,.journey-chip:hover,.main-nav .nav-link:hover{
+ background:var(--filter-bg);color:var(--filter-gold-text);
+ border-color:var(--gold,#C6A15B);transform:translateY(-1px);text-decoration:none}
+.chip:active,.tab:active,.journey-chip:active,.main-nav .nav-link:active,
+.select:active,.journey-select:active{transform:scale(.96)}
+.chip.active,.tab.active,.tab[aria-selected="true"],.journey-chip.active,
+.journey-chip[aria-current="true"],.main-nav .nav-link.active{
+ background:linear-gradient(135deg,#D4B76A,#C6A15B);color:#202522;
+ border-color:var(--gold,#C6A15B);box-shadow:0 4px 14px rgba(198,161,91,.28)}
+.chip.active:hover,.tab.active:hover,.journey-chip.active:hover,
+.main-nav .nav-link.active:hover{color:#202522;border-color:var(--gold,#C6A15B)}
+.journey-chip[aria-current="true"] span{background:#202522;color:#E6D3A8}
+.select,.journey-select{padding:9px 16px;padding-inline-end:2.4rem;
+ background-color:var(--filter-bg);border:1px solid var(--filter-border);
+ color:var(--filter-text);font-size:14.5px;font-weight:700;box-shadow:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23202522' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:left 16px center;background-size:14px;
+ transition:transform .15s ease,background-color .25s,color .25s,border-color .25s,box-shadow .25s}
+[dir="ltr"] .select,[dir="ltr"] .journey-select{background-position:right 16px center}
+.select:hover,.journey-select:hover{color:var(--filter-gold-text);
+ border-color:var(--gold,#C6A15B);transform:translateY(-1px)}
+.select option,.journey-select option{background:#FFFDF8;color:#202522}
+.place-result{background:var(--filter-bg);color:var(--filter-text)}
+/* Dark mode: deep surface, ivory text, soft border, gold active */
+[data-theme="dark"]{--filter-bg:#10362B;--filter-bg-deep:#10362B;
+ --filter-border:rgba(198,161,91,.35);--filter-text:#F7F3E9;
+ --filter-shadow:none;--filter-gold-text:#E6D3A8}
+[data-theme="dark"] .chip:hover,[data-theme="dark"] .tab:hover,
+[data-theme="dark"] .journey-chip:hover,[data-theme="dark"] .main-nav .nav-link:hover,
+[data-theme="dark"] .select:hover,[data-theme="dark"] .journey-select:hover{
+ background:#10362B;color:#E6D3A8;border-color:var(--gold,#C6A15B)}
+[data-theme="dark"] .chip.active,[data-theme="dark"] .tab.active,
+[data-theme="dark"] .tab[aria-selected="true"],[data-theme="dark"] .journey-chip.active,
+[data-theme="dark"] .journey-chip[aria-current="true"],
+[data-theme="dark"] .main-nav .nav-link.active{
+ background:linear-gradient(135deg,#D4B76A,#C6A15B);color:#202522;
+ border-color:var(--gold,#C6A15B);box-shadow:0 4px 14px rgba(198,161,91,.28)}
+[data-theme="dark"] .select,[data-theme="dark"] .journey-select{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23F7F3E9' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+[data-theme="dark"] .select option,[data-theme="dark"] .journey-select option{
+ background:#10362B;color:#F7F3E9}
+@media(prefers-reduced-motion:reduce){
+ .chip,.tab,.journey-chip,.main-nav .nav-link,.select,.journey-select{transition:none}
+ .chip:hover,.tab:hover,.journey-chip:hover,.main-nav .nav-link:hover,
+ .select:hover,.journey-select:hover,.chip:active,.tab:active,
+ .journey-chip:active,.main-nav .nav-link:active,
+ .select:active,.journey-select:active{transform:none}}
