@@ -1,4 +1,4 @@
-// التاريخ الإسلامي (v27): الردة، العراق وفارس، الشام والروم، فتح مصر،
+// التاريخ الإسلامي (v27+v31): يبدأ من مولد النبي ﷺ — السيرة، الردة، العراق وفارس، الشام والروم، فتح مصر،
 // وخالد بن الوليد. موسوعة متنامية موثقة — لا ندّعي اكتمالها.
 import { esc, breadcrumb, empty } from '../components/ui.js';
 import { icon } from '../components/icons.js';
@@ -17,7 +17,7 @@ export function History() {
   return `<section class="section container">
   <p class="eyebrow">موسوعة متنامية موثقة بالمصادر المعتمدة</p>
   <h1>التاريخ الإسلامي</h1>
-  <p class="hero-lead">من حروب الردة إلى سقوط إمبراطوريتي فارس والروم وفتح بيت المقدس ومصر: ${HISTORY_EVENTS.length} حدثًا في أربعة أقواس، منها ${detailed} مادة مفصلة والباقي جزئي قيد الاستكمال — لا ندّعي اكتمال التغطية، ولا نختلق أعدادًا للجيوش والقتلى؛ حيث تختلف المصادر نقول: تختلف المصادر.</p>
+  <p class="hero-lead">من مولد النبي ﷺ في عام الفيل وسيرته إلى وفاته، ثم حروب الردة وسقوط إمبراطوريتي فارس والروم وفتح بيت المقدس ومصر: ${HISTORY_EVENTS.length} حدثًا في ${HISTORY_ARCS.length} أقواس، منها ${detailed} مادة مفصلة والباقي جزئي قيد الاستكمال — لا ندّعي اكتمال التغطية، ولا نختلق أعدادًا للجيوش والقتلى؛ حيث تختلف المصادر نقول: تختلف المصادر.</p>
   <p class="card-actions"><a class="btn btn-gold btn-lg" href="#/history/khalid">${icon('shield', 18)} خالد بن الوليد — سيف الله المسلول</a>
   <a class="btn btn-outline btn-lg" href="#/references">${icon('scroll', 18)} مصادر هذا القسم في باب المراجع</a></p>
   ${(() => { const j = journeyBySlug('yarmouk'); return `<article class="card benefit mt-6 journey-featured">${imgTag(j.hero.src, 'card-thumb', { w: 800, h: 533 })}<div><p class="eyebrow">الرحلات السينمائية — محرك السرد</p><h2>${esc(j.title)}</h2><p class="text-muted">${esc(j.summary)}</p><p class="meta">${esc(j.period)} — ${j.chapters.length} فصول، بمصادرها وخرائطها. ولكل حدث في هذا القسم رحلته السينمائية من مادته الموثقة.</p><p class="card-actions"><a class="btn btn-gold btn-lg" href="#/journey/${j.slug}">${icon('route', 18)} ابدأ الرحلة السينمائية</a><a class="btn btn-outline btn-lg" href="#/journeys">كل الرحلات السينمائية</a></p></div></article>`; })()}

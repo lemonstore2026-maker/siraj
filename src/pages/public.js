@@ -52,7 +52,7 @@ return`${s.announcement?`<div class="announcement">${esc(s.announcement)}</div>`
 <section class="section container flat flat-ivory quick-paths-section"><nav class="quick-paths" aria-label="مسارات سريعة">${quickPaths.map(q=>`<a class="quick-path" href="${q[3]}">${icon(q[0],26)}<span class="quick-path-title">${q[1]}</span><span class="quick-path-desc">${q[2]}</span><span class="meta">${q[4]}</span></a>`).join('')}</nav>
 ${resumeItem?`<p class="continue-reading">${icon('book-open',18)} أكمل القراءة: <a href="#/${resumeItem.type==='story'?'story':'lesson'}/${resumeItem.id}"><strong>${esc(resumeItem.title)}</strong></a></p>`:''}</section>
 <section class="section container flat flat-ivory">${sectionHead('استكشف المعرفة','أقسام سِراج الأساسية','صور توضيحية سينمائية للعمارة والطبيعة، والمحتوى موثق بمصادره في كل قسم.')}
-<div class="cat-row">${[['quran','القرآن الكريم','مصحف بالرسم العثماني وتلاوة وختمة','#/quran'],['seerah','السيرة النبوية','رحلة مرتبة من المولد إلى حجة الوداع','#/timeline'],['history','التاريخ الإسلامي','الردة وفتوح فارس والروم وبيت المقدس ومصر','#/history'],['sunnah','شرح السنة','شمائل وأخلاق ومواقف موثقة تُروى وتُسمع','#/library?cat=character'],['stories','قصص وعبر','حكايات قصيرة ودروس مستفادة','#/stories']].map(c=>`<a class="cat-tile" href="${c[3]}">${catCover(c[0])}<span class="cat-tile-title">${c[1]}</span><span class="cat-tile-desc">${c[2]}</span></a>`).join('')}</div></section>
+<div class="cat-row">${[['quran','القرآن الكريم','مصحف بالرسم العثماني وتلاوة وختمة','#/quran'],['seerah','السيرة النبوية','رحلة مرتبة من المولد إلى حجة الوداع','#/timeline'],['history','التاريخ الإسلامي','من مولد النبي ﷺ إلى الردة وفتوح فارس والروم ومصر','#/history'],['sunnah','شرح السنة','شمائل وأخلاق ومواقف موثقة تُروى وتُسمع','#/library?cat=character'],['stories','قصص وعبر','حكايات قصيرة ودروس مستفادة','#/stories']].map(c=>`<a class="cat-tile" href="${c[3]}">${catCover(c[0])}<span class="cat-tile-title">${c[1]}</span><span class="cat-tile-desc">${c[2]}</span></a>`).join('')}</div></section>
 ${(()=>{const j=JOURNEYS[Math.floor(Date.now()/864e5)%JOURNEYS.length];return `<section class="section container flat flat-emerald">${sectionHead('الرحلات السينمائية',j.title,'رحلة اليوم من محرك السرد السينمائي: فصول وخرائط وشخصيات ومصادر، من المادة الموثقة نفسها دون مبالغة في الأعداد.')}
 <article class="card benefit journey-featured">${imgTag(j.hero.src,'card-thumb',{w:800,h:533})}<div><p class="eyebrow">بوابة القصة — ${esc(j.period)}</p><h3>${esc(j.title)}</h3><p class="text-muted">${esc(j.summary)}</p><p class="meta">${j.chapters.length} فصول مرتبة بمصادرها وخرائطها — و${JOURNEYS.length} رحلة في الفهرس</p><p class="card-actions"><a class="btn btn-gold btn-lg" href="#/journey/${j.slug}">ابدأ الرحلة السينمائية</a><a class="btn btn-outline btn-lg" href="#/journeys">كل الرحلات السينمائية</a></p></div></article></section>`})()}
 <section class="section container flat flat-parchment">${sectionHead('أحداث بارزة في السيرة النبوية','من الخط الزمني الموثق')}
@@ -111,7 +111,7 @@ function libraryHub(ctx,items,q){const hub=ctx.query.get('hub')||'all';
   ['ency','users','موسوعة الصحابة والصحابيات','سير موثقة وعلاقات وأحداث مرتبطة',publishedCompanions().length+' في السجل','#/companions','comp-courtyard'],
   ['ency','shield','موسوعة الغزوات','سجل الغزوات بمقالات مفصلة للكبرى وحالة عدّ صريحة',ghazawat().length+' في السجل','#/ghazawat','event-valley'],
   ['ency','route','السرايا والبعوث','مهام دعوية واستطلاعية وعسكرية موثقة',saraya().length+' في السجل','#/saraya','cat-history'],
-  ['history','scroll','التاريخ الإسلامي','حروب الردة وفتوح فارس والروم وبيت المقدس ومصر',HISTORY_EVENTS.length+' حدثًا مفصلًا','#/history','cat-history'],
+  ['history','scroll','التاريخ الإسلامي','من مولد النبي ﷺ والسيرة إلى الردة وفتوح فارس والروم ومصر',HISTORY_EVENTS.length+' حدثًا مفصلًا','#/history','cat-history'],
   ['history','clock','الخط الزمني للسيرة','رحلة مرتبة من عام الفيل إلى حجة الوداع',timeline().length+' محطة','#/timeline','cat-seerah'],
   ['stories','feather','القصص','قصص موثقة تُروى وتُسمع بصوت',stories.length+' قصة','#/stories','cat-stories'],
   ['stories','book-open','الحكايات والمقالات','شرح السنة والسيرة بأسلوب قصصي',lessons.length+' مادة','#/library?type=lesson','cat-sunnah'],
@@ -145,24 +145,86 @@ ${filtered.length?`<div class="grid grid-3">${filtered.map(contentCard).join('')
 <h2 class="mt-8" id="lib-quizzes">اختبر معلوماتك</h2><div class="grid grid-3">${quizzes().map(z=>`<article class="card benefit">${imgTag(quizImg(z),'card-thumb')}${icon('target',28)}<h3>${esc(z.title)}</h3><p class="text-muted">${esc(z.description)}</p><p class="meta">${z.questions.length} أسئلة خفيفة — ${esc(catName(z.category))}</p><a class="btn btn-primary btn-sm" href="#/quiz/${z.id}">اختبر معلوماتك</a></article>`).join('')}</div>
 </section>`}
 Library.mount=()=>{document.getElementById('lib-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const p=new URLSearchParams();for(const[k,v]of f)if(v)p.set(k,v);location.hash='#/library'+(p.toString()?'?'+p:'')})};
-const TL_LOC={'tl-birth':'makkah','tl-mother-death':'abwa','tl-marriage':'makkah','tl-black-stone':'makkah','tl-revelation':'makkah','tl-secret':'makkah','tl-abyssinia':'abyssinia','tl-boycott':'makkah','tl-sorrow':'taif','tl-isra':'makkah','tl-aqaba':'makkah','tl-hijra':'madinah','tl-madina':'madinah','tl-badr':'badr','tl-hudaybiyyah':'hudaybiyyah','tl-conquest':'makkah','tl-farewell':'makkah','tl-death':'madinah'};
+// v31 (Mahmoud): «لمن احرك الخط الزمني فقط هو اللي يتحرك ويكون فريم في
+// الجهة المقابلة ثابت يعرض فيه» — the timeline column scrolls on its own,
+// the opposite frame stays fixed (sticky) showing the active station.
+// Scrolling the timeline updates the frame (IntersectionObserver), clicking
+// a station updates the frame and scrolls only the timeline column — the
+// page itself never jumps. Mobile: compact sticky frame on top, timeline
+// below it. Station -> detailed history event / cinematic journey links.
+const TL_EVENT={'tl-birth':'birth','tl-bani-sad':'childhood','tl-mother-death':'childhood',
+'tl-marriage':'marriage-khadija','tl-black-stone':'kaaba-rebuilding','tl-revelation':'revelation',
+'tl-secret':'secret-call','tl-abyssinia':'abyssinia','tl-boycott':'public-call',
+'tl-sorrow':'sorrow-taif','tl-isra':'isra-miraj','tl-aqaba':'aqaba','tl-hijra':'hijra',
+'tl-madina':'madina-founding','tl-badr':'major-ghazawat','tl-hudaybiyyah':'hudaybiyyah-fath',
+'tl-conquest':'hudaybiyyah-fath','tl-farewell':'farewell','tl-death':'prophet-death'};
+const TL_JOURNEY={'tl-badr':'badr','tl-hudaybiyyah':'hudaybiyyah','tl-conquest':'fath-makkah'};
+const TL_GHAZWA={'tl-badr':'badr','tl-hudaybiyyah':'hudaybiyyah','tl-conquest':'fath-makkah'};
 export function TimelinePage(ctx){const events=timeline();const sel=events.find(e=>e.id===ctx.query.get('e'))||events[0];const items=published();
-const related=(sel.lessons||[]).map(id=>items.find(i=>i.id===id)).filter(Boolean);
-return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'الخط الزمني'}])}<h1>الخط الزمني للسيرة النبوية</h1><p class="hero-actions"><a class="btn btn-outline btn-sm" href="#/ghazawat">موسوعة الغزوات</a> <a class="btn btn-outline btn-sm" href="#/saraya">السرايا والبعوث</a></p><p class="text-muted">رحلة مرتبة زمنيًا من عام الفيل إلى حجة الوداع. اختر أي محطة لعرض تفاصيلها وحكاياتها.</p>
-<div class="grid grid-2 timeline-layout"><div class="timeline" role="list">${events.map(e=>`<a role="listitem" class="timeline-item ${e.id===sel.id?'active':''}" href="#/timeline?e=${e.id}"><span class="timeline-dot"></span>${tlThumb(e)}<span class="badge">${esc(e.yearLabel)}</span><strong>${esc(e.title)}</strong><span class="text-muted">${esc(e.era)}</span></a>`).join('')}</div>
-<article class="card timeline-detail" aria-live="polite">${imgTag(timelineImg(sel),'card-thumb')}<p class="eyebrow">${esc(sel.era)} — ${esc(sel.yearLabel)}</p><h2>${esc(sel.title)}</h2><p>${esc(sel.description)}</p><h3>المصادر</h3><ul>${(sel.sources||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
-${locationById(TL_LOC[sel.id])?placeMapCard(locationById(TL_LOC[sel.id]),locations()):''}
-${related.length?`<h3>حكايات مرتبطة</h3><div class="grid">${related.map(contentCard).join('')}</div>`:''}</article></div></section>`}
-TimelinePage.mount=()=>{const tl=document.querySelector('.timeline');if(!tl)return;
+const frame=e=>{const related=(e.lessons||[]).map(id=>items.find(i=>i.id===id)).filter(Boolean);
+const ev=TL_EVENT[e.id],jr=TL_JOURNEY[e.id]||ev,gz=TL_GHAZWA[e.id];
+return`<article class="card timeline-detail tl-frame" data-frame="${e.id}" ${e.id===sel.id?'':'hidden'} aria-label="${esc(e.title)}">
+${imgTag(timelineImg(e),'card-thumb tl-frame-img')}<p class="eyebrow">${esc(e.era)} — ${esc(e.yearLabel)}</p><h2>${esc(e.title)}</h2><p class="tl-frame-desc">${esc(e.description)}</p>
+<p class="card-actions">${ev?`<a class="btn btn-gold btn-sm" href="#/history/event/${ev}">المقال المفصل في التاريخ الإسلامي</a>`:''}${jr?`<a class="btn btn-primary btn-sm" href="#/journey/${jr}">ابدأ الرحلة السينمائية</a>`:''}${gz?`<a class="btn btn-outline btn-sm" href="#/ghazwa/${gz}">في موسوعة الغزوات</a>`:''}</p>
+<h3>المصادر</h3><ul class="tl-frame-sources">${(e.sources||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+${related.length?`<h3>حكايات مرتبطة</h3><div class="grid tl-frame-related">${related.map(contentCard).join('')}</div>`:''}</article>`};
+return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'الخط الزمني'}])}<h1>الخط الزمني للسيرة النبوية</h1><p class="hero-actions"><a class="btn btn-outline btn-sm" href="#/history/seerah">قوس السيرة النبوية في التاريخ الإسلامي</a> <a class="btn btn-outline btn-sm" href="#/ghazawat">موسوعة الغزوات</a> <a class="btn btn-outline btn-sm" href="#/saraya">السرايا والبعوث</a></p><p class="text-muted">رحلة مرتبة زمنيًا من مولد النبي ﷺ في عام الفيل إلى وفاته. حرّك الخط الزمني أو اختر أي محطة، وسيعرض الإطار الثابت في الجهة المقابلة تفاصيلها وحكاياتها دون أن تتحرك الصفحة.</p>
+<div class="tl-stage"><div class="tl-scroll" tabindex="0" role="region" aria-label="محطات الخط الزمني — قابلة للتمرير"><div class="timeline" role="list">${events.map(e=>`<a role="listitem" class="timeline-item ${e.id===sel.id?'active':''}" data-station="${e.id}" href="#/timeline?e=${e.id}" ${e.id===sel.id?'aria-current="true"':''}><span class="timeline-dot"></span>${tlThumb(e)}<span class="badge">${esc(e.yearLabel)}</span><strong>${esc(e.title)}</strong><span class="text-muted">${esc(e.era)}</span></a>`).join('')}</div></div>
+<div class="tl-frame-wrap" aria-live="polite">${events.map(frame).join('')}</div></div></section>`}
+TimelinePage.mount=()=>{const col=document.querySelector('.tl-scroll');if(!col)return;
+const stations=[...col.querySelectorAll('[data-station]')];
+const frames=[...document.querySelectorAll('[data-frame]')];
+const tl=col.querySelector('.timeline');
 const line=document.createElement('span');line.className='timeline-progress';line.setAttribute('aria-hidden','true');tl.appendChild(line);
-let raf=0;const update=()=>{raf=0;const r=tl.getBoundingClientRect();const vh=innerHeight;
-const p=Math.min(1,Math.max(0,(vh*.7-r.top)/Math.max(1,r.height)));line.style.transform=`scaleY(${p})`};
-const onScroll=()=>{if(!raf)raf=requestAnimationFrame(update)};
-addEventListener('scroll',onScroll,{passive:true});update();
-window.__sirajCleanup=()=>{removeEventListener('scroll',onScroll);if(raf)cancelAnimationFrame(raf)}};
-export function Stories(ctx){const aud=ctx.query.get('audience')||'';const audioOnly=ctx.query.get('audio')==='1';let items=published().filter(i=>i.type==='story');if(aud)items=items.filter(i=>i.audience===aud||i.audience==='family');if(audioOnly)items=items.filter(i=>i.attachments?.audioUrl);
-return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'القصص'}])}<h1>${audioOnly?'القصص الصوتية':'قصص من السيرة والتاريخ'}</h1><p class="text-muted">قصص موثقة بالمصادر، موسومة بمن تناسبه: أطفالًا وكبارًا وأسرة — وكل قصة متاحة الآن بصوت يُروى ويُستمع إليه.</p>
-<nav class="chips" aria-label="تصفية القصص">${[['','الكل'],['children','قصص أطفال'],['adults','قصص للبالغين'],['family','للأسرة']].map(x=>`<a class="chip ${aud===x[0]?'active':''}" href="#/stories${x[0]?'?audience='+x[0]:''}">${x[1]}</a>`).join('')}<a class="chip ${audioOnly?'active':''}" href="#/stories?audio=1">${icon('headphones',15)} قصص صوتية</a></nav>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let active=stations.find(s=>s.classList.contains('active'))?.dataset.station||stations[0]?.dataset.station;
+let lockUntil=0;
+const show=id=>{if(!id||id===active&&frames.some(f=>f.dataset.frame===id&&!f.hidden))return;active=id;
+stations.forEach(s=>{const on=s.dataset.station===id;s.classList.toggle('active',on);
+if(on)s.setAttribute('aria-current','true');else s.removeAttribute('aria-current')});
+frames.forEach(f=>{f.hidden=f.dataset.frame!==id});
+try{history.replaceState(null,'','#/timeline?e='+id)}catch{}};
+const scrollColTo=el=>{const top=el.offsetTop-col.clientHeight/2+el.clientHeight/2;
+col.scrollTo({top,behavior:reduced?'auto':'smooth'})};
+const onClick=e=>{const a=e.target.closest('[data-station]');if(!a)return;
+e.preventDefault();lockUntil=Date.now()+700;show(a.dataset.station);
+if(innerWidth>900)scrollColTo(a)};
+col.addEventListener('click',onClick);
+const onKey=e=>{const a=e.target.closest?.('[data-station]');if(!a)return;
+const i=stations.indexOf(a);let j=null;
+if(e.key==='ArrowDown')j=Math.min(stations.length-1,i+1);
+else if(e.key==='ArrowUp')j=Math.max(0,i-1);
+else if(e.key==='Home')j=0;else if(e.key==='End')j=stations.length-1;
+if(j===null||j===i)return;e.preventDefault();lockUntil=Date.now()+700;
+show(stations[j].dataset.station);stations[j].focus({preventScroll:true});
+if(innerWidth>900)scrollColTo(stations[j])};
+col.addEventListener('keydown',onKey);
+let io=null;
+const buildIO=()=>{io?.disconnect();
+const desktop=innerWidth>900;
+io=new IntersectionObserver(es=>{if(Date.now()<lockUntil)return;
+const vis=es.filter(x=>x.isIntersecting)
+.sort((a,b)=>Math.abs(a.boundingClientRect.top-(desktop?col.getBoundingClientRect().top+col.clientHeight/2:innerHeight/2))
+-Math.abs(b.boundingClientRect.top-(desktop?col.getBoundingClientRect().top+col.clientHeight/2:innerHeight/2)));
+if(vis[0])show(vis[0].target.dataset.station)},
+{root:desktop?col:null,rootMargin:desktop?'-42% 0px -42% 0px':'-30% 0px -55% 0px',threshold:0});
+stations.forEach(s=>io.observe(s))};
+buildIO();
+let raf=0;const progress=()=>{raf=0;const max=col.scrollHeight-col.clientHeight;
+const p=max>0?Math.min(1,Math.max(0,col.scrollTop/max)):0;
+line.style.transform=`scaleY(${p})`};
+const onScroll=()=>{if(!raf)raf=requestAnimationFrame(progress)};
+col.addEventListener('scroll',onScroll,{passive:true});progress();
+let rz=0;const onResize=()=>{clearTimeout(rz);rz=setTimeout(buildIO,200)};
+addEventListener('resize',onResize);
+const start=stations.find(s=>s.dataset.station===active);
+if(start&&innerWidth>900)requestAnimationFrame(()=>scrollColTo(start));
+window.__sirajCleanup=()=>{io?.disconnect();col.removeEventListener('click',onClick);
+col.removeEventListener('keydown',onKey);col.removeEventListener('scroll',onScroll);
+removeEventListener('resize',onResize);if(raf)cancelAnimationFrame(raf);clearTimeout(rz)}};
+export function Stories(ctx){const aud=ctx.query.get('audience')||'';const audioOnly=ctx.query.get('audio')==='1';let items=published().filter(i=>i.type==='story'&&i.audience!=='children'); // v31 Mahmoud: kids stories live only in #/kidsif(aud)items=items.filter(i=>i.audience===aud||i.audience==='family');if(audioOnly)items=items.filter(i=>i.attachments?.audioUrl);
+return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'القصص'}])}<h1>${audioOnly?'القصص الصوتية':'قصص من السيرة والتاريخ'}</h1><p class="text-muted">قصص موثقة بالمصادر للبالغين والأسرة، وكل قصة متاحة الآن بصوت يُروى ويُستمع إليه. أما حكايات الصغار المصورة والمسموعة فلها قسمها الخاص: <a href="#/kids">حكايات للأطفال</a>.</p>
+<nav class="chips" aria-label="تصفية القصص">${[['','الكل'],['adults','قصص للبالغين'],['family','للأسرة']].map(x=>`<a class="chip ${aud===x[0]?'active':''}" href="#/stories${x[0]?'?audience='+x[0]:''}">${x[1]}</a>`).join('')}<a class="chip ${audioOnly?'active':''}" href="#/stories?audio=1">${icon('headphones',15)} قصص صوتية</a></nav>
 ${items.length?`<div class="grid grid-3 mt-6">${items.map(contentCard).join('')}</div>`:empty('لا قصص في هذا التصنيف بعد','تابعنا، تُضاف قصص جديدة بعد مراجعتها.','#/library','تصفح المكتبة')}</section>`}
 export function Contact(ctx){const s=settings();const preTopic=ctx?.query?.get('topic')||'';const preMsg=ctx?.query?.get('msg')||'';return`<section class="section container">${breadcrumb([{label:'الرئيسية',href:'#/'},{label:'تواصل'}])}<h1>تواصل معنا</h1>
 <div class="grid grid-2"><form id="contact-form" class="card form" novalidate><h2>أرسل رسالة</h2>
