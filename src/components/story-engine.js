@@ -11,6 +11,7 @@ import { imgTag, imgAlt } from './images.js';
 import { placeMap } from './map.js';
 import { companionByIdSeed } from '../data/companions.js';
 import { historyEventById, HISTORY_EVENTS } from '../data/history.js';
+import { GHAZAWAT } from '../data/encyclopedia.js';
 import { sourcesLib } from '../services/repository-ency.js';
 
 export const SECTION_TYPES = ['text', 'image', 'quote', 'entity', 'map', 'timeline', 'lessons', 'sources'];
@@ -52,6 +53,10 @@ export function resolveEntity({ entityType, entityId }) {
     const e = historyEventById(entityId);
     return e ? { kind: 'حدث تاريخي', title: e.title, text: `${e.dateAH} — ${e.place.name}`, href: '#/history/event/' + e.id } : null;
   }
+  if (entityType === 'ghazwa') {
+    const g = GHAZAWAT.find(x => x.id === entityId);
+    return g ? { kind: 'غزوة', title: g.name, text: g.dateAH || '', href: '#/ghazwa/' + g.id } : null;
+  }
   if (entityType === 'reference') {
     const s = sourcesLib().find(x => x.id === entityId);
     return s ? { kind: 'مرجع', title: s.title, text: s.author, href: '#/references/' + s.id } : null;
@@ -92,10 +97,15 @@ function renderSection(s, story) {
         <cite>${esc(s.source)}</cite></blockquote>` : '';
     case 'entity':
       return entityCard(s);
-    case 'map':
-      return `<div class="journey-map journey-reveal">${placeMap(HISTORY_EVENTS.map(e => e.place),
+    case 'map': {
+      // History journeys plot history places; ghazwa journeys pass their own
+      // location registry (s.places) so the highlighted point exists.
+      const pts = s.places?.length ? s.places
+        : [...HISTORY_EVENTS.map(e => e.place),
+           ...(HISTORY_EVENTS.some(e => e.place.id === s.place.id) ? [] : [s.place])];
+      return `<div class="journey-map journey-reveal">${placeMap(pts,
         { highlightId: s.place.id, zoom: true, title: 'خريطة توضيحية — ' + s.place.name })}
-        <p class="meta">${esc(s.caption || 'خريطة توضيحية تقريبية، ليست مسحًا أثريًا.')}</p></div>`;
+        <p class="meta">${esc(s.caption || 'خريطة توضيحية تقريبية، ليست مسحًا أثريًا.')}</p></div>`; }
     case 'timeline':
       return `<ol class="journey-timeline journey-reveal">${s.items.map(i =>
         `<li><span class="badge badge-gold">${esc(i.date)}</span><div><strong>${esc(i.title)}</strong><p>${esc(i.text)}</p></div></li>`).join('')}</ol>`;
