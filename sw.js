@@ -1,5 +1,5 @@
-const CACHE='siraj-v27';const AUDIO_CACHE='siraj-audio-v1';const MEDIA_CACHE='siraj-media-v1';
-const CORE=['./','index.html','manifest.webmanifest','src/main.js?v=27','src/design-system/tokens.css?v=27','src/design-system/styles.css?v=27','src/design-system/app.css?v=27','assets/identity/siraj-symbol.svg','assets/identity/siraj-app-icon.svg','assets/fonts/amiri-quran-arabic.woff2','assets/images/hero.webp','assets/images/intro-poster.webp','assets/brand/maz-studio-logo.svg','assets/images/share-card.jpg'];
+const CACHE='siraj-v28';const AUDIO_CACHE='siraj-audio-v1';const MEDIA_CACHE='siraj-media-v1';
+const CORE=['./','index.html','manifest.webmanifest','src/main.js?v=28','src/design-system/tokens.css?v=28','src/design-system/styles.css?v=28','src/design-system/app.css?v=28','assets/identity/siraj-symbol.svg','assets/identity/siraj-app-icon.svg','assets/fonts/amiri-quran-arabic.woff2','assets/images/hero.webp','assets/images/intro-poster.webp','assets/brand/maz-studio-logo.svg','assets/images/share-card.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x!==AUDIO_CACHE&&x!==MEDIA_CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);
