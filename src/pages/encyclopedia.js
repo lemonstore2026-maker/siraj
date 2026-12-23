@@ -179,7 +179,7 @@ export function Ghazawat(ctx){const q=(ctx.query.get('q')||'').trim(),st=ctx.que
  <a class="btn btn-outline" href="#/companions">${icon('users',18)} الصحابة والصحابيات</a>
  <a class="btn btn-outline" href="#/references">${icon('scroll',18)} المراجع</a>
  <a class="btn btn-outline" href="#/timeline">${icon('calendar',18)} الخط الزمني</a>
- <a class="btn btn-gold" href="#/journeys?group=seerah-ghazawat">${icon('route',18)} الرحلات السينمائية للغزوات الكبرى</a></p>
+ <a class="btn btn-gold" href="#/journeys?group=seerah-ghazawat">${icon('route',18)} الرحلات التاريخية للغزوات الكبرى</a></p>
  <form id="gh-form" class="card filters" role="search"><div class="field grow"><label class="label">بحث</label>
  <input type="search" class="input" name="q" value="${esc(q)}" placeholder="مثال: بدر، الخندق…"></div>
  <div class="field"><label class="label">حالة المقال</label><select class="select" name="status"><option value="">الكل</option>
@@ -238,7 +238,7 @@ export function EventPage(kind){return function(ctx){const e=R.eventById(ctx.par
  ${completenessOf(e,kind).complete?`<a class="btn ${detailed?'btn-outline':'btn-primary'}" href="#/${kind==='sariyya'?'sariyya':'ghazwa'}/${e.id}">نظرة عامة</a>
  <a class="btn ${detailed?'btn-primary':'btn-outline'}" href="#/${kind==='sariyya'?'sariyya':'ghazwa'}/${e.id}?level=detailed">المقال المفصّل للباحثين</a>`
  :`<span class="badge">هذا المقال ${STATUS_AR[completenessOf(e,kind).computed]} — يُستكمل بالبحث والمراجعة</span>`}
- ${kind==='ghazwa'&&journeyByEvent(e.id)?`<a class="btn btn-gold" href="#/journey/${journeyByEvent(e.id).slug}">${icon('route',18)} ابدأ الرحلة السينمائية</a>`:''}
+ ${kind==='ghazwa'&&journeyByEvent(e.id)?`<a class="btn btn-gold" href="#/journey/${journeyByEvent(e.id).slug}">${icon('route',18)} ابدأ الرحلة التاريخية</a>`:''}
  <button class="btn btn-outline" id="ev-bm">${icon('bookmark',18)} ${saved?'محفوظة':'حفظ'}</button>
  ${e.timelineId?`<a class="btn btn-ghost" href="#/timeline?e=${e.timelineId}">في الخط الزمني</a>`:''}</div>
  ${section('نظرة عامة',e.overview)}

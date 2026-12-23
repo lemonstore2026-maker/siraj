@@ -13,11 +13,11 @@ export function JourneyPage(ctx) {
   const story = journeyBySlug(ctx.params.id);
   if (!story) return `<section class="section container">${empty(
     'الرحلة غير موجودة', 'ربما تغير الرابط أو لم تضف هذه القصة بعد إلى محرك السرد.',
-    '#/journeys', 'عودة إلى الرحلات السينمائية')}</section>`;
+    '#/journeys', 'عودة إلى الرحلات التاريخية')}</section>`;
   const errors = validateJourney(story, new Set(sourcesLib().map(s => s.id)));
   if (errors.length) return `<section class="section container">${empty(
     'الرحلة قيد المراجعة التحريرية', 'بيانات هذه القصة لم تجتز فحص المحرك بعد: ' + errors.join('؛ '),
-    '#/journeys', 'عودة إلى الرحلات السينمائية')}</section>`;
+    '#/journeys', 'عودة إلى الرحلات التاريخية')}</section>`;
   return renderJourney(story);
 }
 JourneyPage.mount = ctx => {
@@ -30,10 +30,10 @@ const journeyCard = j => `<article class="card content-card">${photoCover(j.hero
 <span>${j.chapters.length} فصول</span>${j.place ? `<span>${icon('landmark', 14)} ${esc(j.place.name)}</span>` : ''}</div>
 <h3><a href="#/journey/${j.slug}">${esc(j.title)}</a></h3>
 <p class="text-muted">${esc(j.summary)}</p>
-<p class="card-actions"><a class="btn btn-gold btn-sm" href="#/journey/${j.slug}">${icon('route', 15)} ابدأ الرحلة السينمائية</a>
+<p class="card-actions"><a class="btn btn-gold btn-sm" href="#/journey/${j.slug}">${icon('route', 15)} ابدأ الرحلة التاريخية</a>
 <a class="btn btn-outline btn-sm" href="${esc(j.backHref)}">المقال الكامل</a></p></div></article>`;
 
-// Index «الرحلات السينمائية» (v29): grouped by era/arc, white-pill filters
+// Index «الرحلات التاريخية» (v29): grouped by era/arc, white-pill filters
 // (Mahmoud's button style) + search; every card is a real journey.
 export function JourneysIndex(ctx) {
   const group = ctx.query.get('group') || '';
@@ -47,9 +47,9 @@ export function JourneysIndex(ctx) {
   const chip = (id, label) => `<a class="chip ${group === id ? 'active' : ''}"
     ${group === id ? 'aria-current="true"' : ''} href="#/journeys${id ? '?group=' + id : ''}">${icon('route', 15)} ${esc(label)}</a>`;
   return `<section class="section container">${breadcrumb([
-    { label: 'الرئيسية', href: '#/' }, { label: 'الرحلات السينمائية' }])}
-  <p class="eyebrow">محرك السرد السينمائي — فصول وخرائط وشخصيات ومصادر</p>
-  <h1>الرحلات السينمائية</h1>
+    { label: 'الرئيسية', href: '#/' }, { label: 'الرحلات التاريخية' }])}
+  <p class="eyebrow">محرك السرد التاريخي — فصول وخرائط وشخصيات ومصادر</p>
+  <h1>الرحلات التاريخية</h1>
   <p class="hero-lead">${JOURNEYS.length} رحلة من المادة الموثقة نفسها: غزوات السيرة الكبرى، وحروب الردة، وسقوط فارس والروم، وفتح بيت المقدس ومصر. كل رحلة فصول مرتبة بخريطتها وشخصياتها ومراجعها، وكل صورة توضيحية لا أرشيفية، ولا أعداد مختلقة — حيث تختلف المصادر نقول: تختلف المصادر.</p>
   <nav class="chips" aria-label="تصفية الرحلات بحسب العصر">${chip('', 'كل الرحلات')}
   ${JOURNEY_GROUPS.map(g => chip(g.id, g.title)).join('')}</nav>
