@@ -1,4 +1,4 @@
-// v28 محرك السرد السينمائي + Pilot اليرموك.
+// v28 محرك السرد السينمائي + Pilot اليرموك (v29 generalized, see journeys-generalized).
 import test from 'node:test'; import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const root = new URL('../', import.meta.url).pathname;
@@ -8,11 +8,11 @@ const ctx = (id, qs = '') => ({ query: new URLSearchParams(qs), params: id ? { i
 test('v28 route/entry wiring + version', () => {
   const main = read('src/main.js');
   assert.ok(main.includes("journey,'JourneyPage','رحلة سينمائية'"));
-  assert.ok(main.includes("journey:'history'"), 'section mapping');
+  assert.ok(main.includes("journey:'journeys'"), 'section mapping');
   assert.ok(main.includes("kind:'رحلة سينمائية'"), 'global search badge');
   assert.ok(read('src/pages/history.js').includes('ابدأ الرحلة السينمائية'), 'history entry');
-  assert.ok(read('src/pages/public.js').includes('#/journey/yarmouk'), 'homepage featured');
-  assert.match(read('sw.js'), /siraj-v28/); assert.match(read('index.html'), /\?v=28/);
+  assert.ok(read('src/pages/public.js').includes('#/journeys'), 'homepage journeys index (v29 rotate)');
+  assert.match(read('sw.js'), /siraj-v29/); assert.match(read('index.html'), /\?v=29/);
   assert.ok(fs.existsSync(root + 'docs/STORY-ENGINE.md'));
   assert.ok(fs.existsSync(root + 'docs/UI-PROPOSAL-GAP.md'));
 });

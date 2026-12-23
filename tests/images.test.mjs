@@ -17,7 +17,7 @@ test('v19 integration: hero photo, category covers, timeline thumbs, parchment m
  for(const s of['.hero-photo','.cat-cover-wrap','.tl-thumb','map-parchment.webp','.home-action-img',
   'prefers-reduced-motion:reduce'])assert.ok(css.includes(s),s);
  assert.match(read('index.html'),/rel="preload" href="assets\/images\/hero\.webp"/);
- assert.match(read('sw.js'),/siraj-v28/);assert.match(read('sw.js'),/assets\/images\/hero\.webp/);
+ assert.match(read('sw.js'),/siraj-v29/);assert.match(read('sw.js'),/assets\/images\/hero\.webp/);
  assert.ok(read('src/components/images.js').includes("'tl-birth': 'cat-kaaba'"));
  assert.ok(!/اسأل سراج|روبوت/.test(pub),'no AI robot section')});
 const NEW=['story-halima','story-black-stone','story-khadija','story-bilal','story-najashi','story-asma','story-musab','story-salman','story-zayd','cat-cave','comp-courtyard','comp-garden','comp-sea','comp-fortress','event-valley','event-trench','event-oasis','event-pass','prayer-dawn','kids-header'];
@@ -60,9 +60,9 @@ test('v20 integration: bands, covers, hero backgrounds wired in pages',()=>{
  const css=read('src/design-system/app.css');
  for(const s of['.photo-cover','.page-hero-photo','.detail-hero','.hero-bg-img','.card-thumb','.auth-hero-img'])
   assert.ok(css.includes(s),s);
- assert.match(read('sw.js'),/siraj-v28/);
- assert.match(read('src/main.js'),/sw\.js\?v=28/);
- assert.match(read('index.html'),/\?v=28/)});
+ assert.match(read('sw.js'),/siraj-v29/);
+ assert.match(read('src/main.js'),/sw\.js\?v=29/);
+ assert.match(read('index.html'),/\?v=29/)});
 test('v21 regression: card cover photos fill cover, legacy 72px symbol rule scoped out',()=>{
  const css=read('src/design-system/app.css');
  // root cause was `.content-card .cover img{width:72px}` (specificity 0,2,1)
@@ -76,7 +76,7 @@ test('v21 regression: card cover photos fill cover, legacy 72px symbol rule scop
  for(const s of['.cat-cover{width:100%;height:100%;object-fit:cover','.card-thumb{display:block;width:100%',
   '.tl-thumb{width:74px;height:50px;object-fit:cover','.detail-hero img{display:block;width:100%'])
   assert.ok(css.includes(s),s);
- assert.match(read('sw.js'),/siraj-v28/)});
+ assert.match(read('sw.js'),/siraj-v29/)});
 test('v26 share card: OG/Twitter large image absolute jpg 1200x630',()=>{
  const html=read('index.html');
  for(const s of['property="og:image" content="https://lemonstore2026-maker.github.io/siraj/assets/images/share-card.jpg"',
