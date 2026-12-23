@@ -763,7 +763,7 @@ main .card:hover .photo-cover .cover-photo{transform:scale(1.06)}
 .arc-step>div{flex:1}.history-map{margin-top:1.2rem}
 @media(max-width:640px){.arc-head{flex-direction:column;align-items:flex-start}.arc-thumb{width:100%}}
 
-/* v28 محرك السرد السينمائي — emerald/gold/parchment, deep emerald in-journey */
+/* v28 محرك السرد التاريخي — emerald/gold/parchment, deep emerald in-journey */
 .journey{overflow-x:clip}
 .journey-skip{position:absolute;inset-inline-start:16px;top:-60px;z-index:60;background:#C6A15B;color:#0B2F26;padding:10px 18px;border-radius:999px;font-weight:700}
 .journey-skip:focus{top:12px}
@@ -961,3 +961,44 @@ main .card:hover .photo-cover .cover-photo{transform:scale(1.06)}
  .tl-scroll{max-height:none;min-height:0;overflow:visible;border:none;background:none;padding:6px 2px}
 }
 @media(prefers-reduced-motion:reduce){.tl-scroll .timeline-item{transition:none}}
+
+/* ===== v32: gray buttons + الرحلات التاريخية (2026-12-23) =====
+   Mahmoud: «الوان الازرار غيرها من الاخضر الى الرمادي بدرجة اغمق من
+   الصفحة الرئيسية» — nav + filter/choice pills dark charcoal gray
+   (#2B2B28→#1F1F1C, darker than ivory homepage), ivory text, gold
+   selected/active. Contrast AA: ivory/#2B2B28 12.81, ivory/#1F1F1C
+   14.91, ivory/hover #3A3A36 10.31, #1F1F1C/gold #C6A15B 6.81.
+   Hero gold CTA + floating Qur'an emerald unchanged. */
+:root{--filter-bg:#2B2B28;--filter-bg-deep:#1F1F1C;
+ --filter-border:rgba(198,161,91,.55);--filter-text:#F7F3E9;
+ --filter-shadow:0 2px 8px rgba(31,31,28,.28)}
+.chip:hover,.tab:hover,.journey-chip:hover{
+ background:linear-gradient(180deg,#3A3A36,var(--filter-bg));color:#F7F3E9;
+ border-color:var(--gold,#C6A15B)}
+.chip.active,.tab.active,.tab[aria-selected="true"],.journey-chip.active{
+ background:var(--gold,#C6A15B);border-color:var(--gold,#C6A15B);color:#1F1F1C}
+.chip.active:hover,.tab.active:hover,.journey-chip.active:hover{background:#D4B76A;color:#1F1F1C}
+.select option,.journey-select option{background:#1F1F1C;color:#F7F3E9}
+.main-nav .nav-link{background:linear-gradient(180deg,#2B2B28,#1F1F1C);
+ border-color:rgba(198,161,91,.55);color:#F7F3E9;
+ box-shadow:0 2px 8px rgba(31,31,28,.28)}
+.main-nav .nav-link:hover{background:linear-gradient(180deg,#3A3A36,#2B2B28);
+ border-color:#C6A15B;color:#F7F3E9}
+.main-nav .nav-link.active{background:linear-gradient(135deg,#E6D3A8,#C6A15B);
+ color:#1F1F1C;border-color:#C6A15B}
+[data-theme="dark"]{--filter-bg:#2B2B28;--filter-bg-deep:#1F1F1C;
+ --filter-border:rgba(198,161,91,.65);--filter-text:#F7F3E9;
+ --filter-shadow:0 2px 8px rgba(0,0,0,.4)}
+[data-theme="dark"] .chip:hover,[data-theme="dark"] .tab:hover,
+[data-theme="dark"] .journey-chip:hover{
+ background:linear-gradient(180deg,#3A3A36,#2B2B28);color:#F7F3E9;
+ border-color:var(--gold,#C6A15B)}
+[data-theme="dark"] .chip.active,[data-theme="dark"] .tab.active,
+[data-theme="dark"] .tab[aria-selected="true"],[data-theme="dark"] .journey-chip.active{
+ background:var(--gold,#C6A15B);border-color:var(--gold,#C6A15B);color:#1F1F1C}
+[data-theme="dark"] .main-nav .nav-link{background:linear-gradient(180deg,#2B2B28,#1F1F1C);
+ border-color:rgba(198,161,91,.65);color:#F7F3E9}
+[data-theme="dark"] .main-nav .nav-link:hover{background:linear-gradient(180deg,#3A3A36,#2B2B28);
+ border-color:#C6A15B;color:#F7F3E9}
+[data-theme="dark"] .main-nav .nav-link.active{
+ background:linear-gradient(135deg,#E6D3A8,#C6A15B);color:#1F1F1C;border-color:#C6A15B}
