@@ -53,7 +53,7 @@ test('4 perf: route code-splitting, lazy search, meta split, preload', () => {
   assert.match(read('src/components/ui.js'), /data\/meta\.js/);
   assert.match(read('src/data/content.js'), /export\{CATEGORIES,CONTENT_TYPES,AGE_GROUPS,LEVELS\}from'\.\/meta\.js'/);
   const idx = read('index.html');
-  assert.match(idx, /rel="modulepreload" href="src\/main\.js\?v=29"/);
+  assert.match(idx, /rel="modulepreload" href="src\/main\.js\?v=31"/);
   assert.match(idx, /rel="preload" href="assets\/identity\/siraj-symbol\.svg" as="image"/);
   assert.match(allSrc, /loading="lazy"/);
 });
@@ -67,10 +67,10 @@ test('5 reveal 280ms opacity-only, in-viewport immediate', () => {
   assert.match(mo, /classList\.add\('in'\)/);
 });
 
-test('6 no duplicate Quran link in desktop nav; CTA + FAB kept', () => {
+test('6 v30 no header Quran button; FAB + drawer kept', () => {
   const navLine = main.match(/const nav=\[.*?\];/s)[0];
   assert.ok(!navLine.includes("'quran'"), 'desktop nav has no quran entry');
-  assert.match(main, /quran-nav-btn/);
+  assert.ok(!main.includes('quran-nav-btn'), 'header quran button removed (Mahmoud: يكفي الزر العائم)');
   assert.match(main, /quran-fab/);
   assert.match(main, /drawerNav=\[\['',t\('home'\)\],\['quran'/);
 });
@@ -102,7 +102,7 @@ test('9 alt on every img, decorative aria-hidden, type=search', () => {
 });
 
 test('cache v16 everywhere', () => {
-  assert.match(read('sw.js'), /siraj-v29/);
-  assert.match(read('index.html'), /\?v=29/);
-  assert.match(main, /sw\.js\?v=29/);
+  assert.match(read('sw.js'), /siraj-v31/);
+  assert.match(read('index.html'), /\?v=31/);
+  assert.match(main, /sw\.js\?v=31/);
 });

@@ -1,4 +1,4 @@
-// v29 generalization: engine for ALL 38 history events + 10 detailed
+// v29 generalization: engine for ALL 56 history events (incl. Seerah from the birth) + 10 detailed
 // ghazawat, generated from existing articles verbatim (Mahmoud approved pilot).
 import test from 'node:test'; import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -9,18 +9,19 @@ const textParas = j => j.chapters.flatMap(c => c.sections)
   .filter(s => s.type === 'text').flatMap(s => s.paragraphs || []);
 const sceneTypes = j => new Set(j.chapters.flatMap(c => c.sections).map(s => s.type));
 
-test('v29 journey registry: 48 journeys, grouped, unique, all valid', async () => {
+test('v29+v31 journey registry: 66 journeys, grouped, unique, all valid', async () => {
   const { JOURNEYS, JOURNEY_GROUPS, journeysByGroup, journeyBySlug, GHAZWA_JOURNEY_IDS } =
     await import('../src/data/journeys.js');
   const { validateJourney } = await import('../src/components/story-engine.js');
   const { SOURCES } = await import('../src/data/encyclopedia.js');
   const { HISTORY_EVENTS } = await import('../src/data/history.js');
-  assert.equal(HISTORY_EVENTS.length, 38);
+  assert.equal(HISTORY_EVENTS.length, 56);
   assert.equal(GHAZWA_JOURNEY_IDS.length, 10);
-  assert.equal(JOURNEYS.length, 48, '38 history + 10 ghazawat');
-  assert.equal(new Set(JOURNEYS.map(j => j.slug)).size, 48, 'unique slugs');
+  assert.equal(JOURNEYS.length, 66, '56 history + 10 ghazawat');
+  assert.equal(JOURNEYS[0].slug, 'birth', 'journeys begin with the birth');
+  assert.equal(new Set(JOURNEYS.map(j => j.slug)).size, 66, 'unique slugs');
   assert.deepEqual(JOURNEY_GROUPS.map(g => [g.id, journeysByGroup(g.id).length]),
-    [['seerah-ghazawat', 10], ['ridda', 10], ['iraq-persia', 13], ['sham-rome', 9], ['egypt', 6]]);
+    [['seerah', 18], ['seerah-ghazawat', 10], ['ridda', 10], ['iraq-persia', 13], ['sham-rome', 9], ['egypt', 6]]);
   const sourceIds = new Set(SOURCES.map(s => s.id));
   for (const j of JOURNEYS) {
     assert.deepEqual(validateJourney(j, sourceIds), [], j.slug + ' valid');
@@ -74,11 +75,11 @@ test('v29 routes, index, entry buttons, search, version', async () => {
   assert.ok(read('src/pages/encyclopedia.js').includes('ابدأ الرحلة السينمائية'), 'ghazwa entry');
   const pub = read('src/pages/public.js');
   assert.ok(pub.includes('#/journeys') && pub.includes('JOURNEYS['), 'homepage rotates + index');
-  assert.match(read('sw.js'), /siraj-v29/); assert.match(read('index.html'), /\?v=29/);
+  assert.match(read('sw.js'), /siraj-v31/); assert.match(read('index.html'), /\?v=31/);
 
   const { JourneysIndex, JourneyPage } = await import('../src/pages/journey.js');
   const index = JourneysIndex(ctx(null));
-  for (const s of ['الرحلات السينمائية', 'النتائج (48)', 'غزوات السيرة النبوية',
+  for (const s of ['الرحلات السينمائية', 'النتائج (66)', 'غزوات السيرة النبوية',
     'حروب الردة', 'فتح مصر', 'class="chip active"', '#/journey/badr',
     '#/journey/yarmouk', '#/journey/alexandria', 'ابدأ الرحلة السينمائية'])
     assert.ok(index.includes(s), 'index: ' + s);

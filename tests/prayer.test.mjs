@@ -23,13 +23,13 @@ test('next prayer rolls to tomorrow fajr after isha',()=>{
  const late=new Date(2026,11,17,23,0);
  const n=nextPrayer(late,{lat:30.0444,lng:31.2357});
  assert.equal(n.key,'fajr');assert.equal(n.at.getDate(),18)});
-test('prayer section wired: route, nav pill, homepage card, no external API',()=>{
+test('prayer section wired: route, nav, homepage card, worldwide search',()=>{
  const main=read('src/main.js');
  assert.match(main,/'prayer':\[prayer,'Prayer','مواقيت الصلاة'\]/);
  assert.match(main,/\['prayer','مواقيت الصلاة'\]/);
  const pub=read('src/pages/public.js');assert.match(pub,/prayer-home-card/);assert.match(pub,/#\/prayer/);
  const page=read('src/pages/prayer.js');
- for(const x of['countdown','qibla-dial','prayer-table','geolocation','Notification','AudioContext','islamic'])
+ for(const x of['countdown','qibla-dial','prayer-table','geolocation','Notification','AudioContext','islamic','geocoding-api.open-meteo.com','p-search','p-world','world-picker'])
   assert.ok(page.includes(x),x);
  assert.ok(!/fetch\(|https?:\/\//.test(read('src/services/prayer.js')));
- assert.match(read('sw.js'),/siraj-v29/)});
+ assert.match(read('sw.js'),/siraj-v31/)});

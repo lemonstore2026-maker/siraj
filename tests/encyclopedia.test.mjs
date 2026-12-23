@@ -26,7 +26,7 @@ test('audio player hooks + stories audio filter + SW audio cache',()=>{
  assert.match(learn,/mountAudioPlayer/);assert.match(player,/data-audio-play/);
  assert.match(player,/data-audio-seek/);assert.match(player,/data-audio-speed/);
  assert.match(player,/siraj\.audioPos\./);assert.match(pub,/audio=1/);
- assert.match(sw,/siraj-audio/);assert.match(sw,/siraj-v29/)});
+ assert.match(sw,/siraj-audio/);assert.match(sw,/siraj-v31/)});
 test('companions: >=24 profiles, all 13 categories, women present, relations resolve',()=>{
  assert.ok(COMPANIONS.length>=24,COMPANIONS.length);
  assert.equal(COMPANION_CATEGORIES.length,13);
@@ -112,7 +112,7 @@ test('companions sources: 6-book backbone, priorities, categories, grouped page'
  assert.match(SOURCES.find(x=>x.id==='dhahabi-siyar').importance,/نقد الروايات/);
  assert.match(SOURCES.find(x=>x.id==='ibn-asakir-tarikh-dimashq').importance,/نقد الروايات/);
  const enc=readFileSync(root+'src/pages/encyclopedia.js','utf8');
- for(const t of['العمود الفقري لتراجم الصحابة','سير وتراجم موسعة','فضائل الصحابة ومناقبهم','التحقق الحديثي والأنساب','أساسية جدًا','قسم الصحابيات'])
+ for(const t of['العمود الفقري لتراجم الصحابة','سير وتراجم موسعة','فضائل الصحابة ومناقبهم','التحقق الحديثي والأنساب','أساسية جدًا','الصحابيات وأمهات المؤمنين'])
   assert.ok(enc.includes(t),t);
  const policy=readFileSync(root+'docs/SOURCES-POLICY.md','utf8');
  assert.match(policy,/العمود الفقري/);assert.match(policy,/أم عمارة/);assert.match(policy,/20 قسمًا/)});

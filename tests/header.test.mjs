@@ -6,10 +6,15 @@ const read = p => fs.readFileSync(root + p, 'utf8');
 const css = read('src/design-system/app.css');
 const main = read('src/main.js');
 
-test('v24 header: slim rows, all 11 nav items, actions preserved', () => {
-  for (const s of ["['',t",'prayer','library','companions','ghazawat','timeline','stories','kids','references','about','contact'])
-    assert.ok(main.includes(s), s);
-  for (const id of ['drawer-btn','search-btn','theme-btn','drawer-theme-btn','user-btn','quran-nav-btn'])
+test('v30 header: slim bar (library includes all), no quran button', () => {
+  const navLine = main.match(/const nav=\[.*?\];/s)[0];
+  for (const s of ["['',t",'library','journeys','prayer','references','about'])
+    assert.ok(navLine.includes(s), 'top bar: '+s);
+  for (const s of ['companions','ghazawat','history','timeline','stories','kids','contact','quran'])
+    assert.ok(!navLine.includes("'"+s+"'"), 'removed from top bar: '+s);
+  assert.ok(!main.includes('quran-nav-btn'), 'header quran button removed');
+  assert.ok(main.includes('quran-fab'), 'floating quran button kept');
+  for (const id of ['drawer-btn','search-btn','theme-btn','drawer-theme-btn','user-btn'])
     assert.ok(main.includes(id), id);
   assert.match(css, /\.header-inner\{padding-block:5px;row-gap:5px/);
   assert.match(css, /\.brand img\{width:36px;height:36px\}/);
@@ -18,7 +23,7 @@ test('v24 header: slim rows, all 11 nav items, actions preserved', () => {
   assert.match(css, /\.main-nav \.nav-link\.active\{background:linear-gradient\(135deg,var\(--gold-light\),var\(--gold\)\)/);
   assert.match(css, /\.icon-btn\[data-count\]::after\{inset-block-start:-5px/);
   assert.match(css, /@media\(max-width:560px\)\{[\s\S]*?#theme-btn/);
-  assert.match(read('sw.js'), /siraj-v29/); assert.match(read('index.html'), /\?v=29/);
+  assert.match(read('sw.js'), /siraj-v31/); assert.match(read('index.html'), /\?v=31/);
 });
 
 test('v24 buttons: one pill shape, sm/md/lg scale, emerald/gold tokens', () => {

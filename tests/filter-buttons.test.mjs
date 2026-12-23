@@ -24,5 +24,5 @@ test('dropdowns: ivory chevron only on real selects, RTL position', () => {
   assert.match(css, /\.select,\.journey-select\{appearance:none[^}]*stroke='%23F7F3E9'[^}]*background-position:left 16px center,center/);
   assert.match(css, /padding-inline-end:2\.4rem/);
   assert.match(css, /prefers-reduced-motion:reduce\)\{[^}]*\.chip,\.tab,\.journey-chip,\.select/);
-  assert.match(fs.readFileSync(root + 'sw.js', 'utf8'), /siraj-v29/);
+  assert.match(fs.readFileSync(root + 'sw.js', 'utf8'), /siraj-v31/);
 });

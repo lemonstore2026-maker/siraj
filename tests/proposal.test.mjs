@@ -62,9 +62,9 @@ test('footer tagline present; emerald adopted 2026-12-21, burgundy gone', () => 
 });
 
 test('SW cache bumped to v19 everywhere', () => {
-  assert.match(read('sw.js'), /siraj-v29/);
-  assert.match(read('index.html'), /\?v=29/);
-  assert.match(main, /sw\.js\?v=29/);
+  assert.match(read('sw.js'), /siraj-v31/);
+  assert.match(read('index.html'), /\?v=31/);
+  assert.match(main, /sw\.js\?v=31/);
 });
 
 test('visual refs: flat mosque motif in emerald/gold, no figures, no burgundy', () => {
