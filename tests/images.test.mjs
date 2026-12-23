@@ -17,7 +17,7 @@ test('v19 integration: hero photo, category covers, timeline thumbs, parchment m
  for(const s of['.hero-photo','.cat-cover-wrap','.tl-thumb','map-parchment.webp','.home-action-img',
   'prefers-reduced-motion:reduce'])assert.ok(css.includes(s),s);
  assert.match(read('index.html'),/rel="preload" href="assets\/images\/hero\.webp"/);
- assert.match(read('sw.js'),/siraj-v25/);assert.match(read('sw.js'),/assets\/images\/hero\.webp/);
+ assert.match(read('sw.js'),/siraj-v26/);assert.match(read('sw.js'),/assets\/images\/hero\.webp/);
  assert.ok(read('src/components/images.js').includes("'tl-birth': 'cat-kaaba'"));
  assert.ok(!/اسأل سراج|روبوت/.test(pub),'no AI robot section')});
 const NEW=['story-halima','story-black-stone','story-khadija','story-bilal','story-najashi','story-asma','story-musab','story-salman','story-zayd','cat-cave','comp-courtyard','comp-garden','comp-sea','comp-fortress','event-valley','event-trench','event-oasis','event-pass','prayer-dawn','kids-header'];
@@ -60,9 +60,9 @@ test('v20 integration: bands, covers, hero backgrounds wired in pages',()=>{
  const css=read('src/design-system/app.css');
  for(const s of['.photo-cover','.page-hero-photo','.detail-hero','.hero-bg-img','.card-thumb','.auth-hero-img'])
   assert.ok(css.includes(s),s);
- assert.match(read('sw.js'),/siraj-v25/);
- assert.match(read('src/main.js'),/sw\.js\?v=25/);
- assert.match(read('index.html'),/\?v=25/)});
+ assert.match(read('sw.js'),/siraj-v26/);
+ assert.match(read('src/main.js'),/sw\.js\?v=26/);
+ assert.match(read('index.html'),/\?v=26/)});
 test('v21 regression: card cover photos fill cover, legacy 72px symbol rule scoped out',()=>{
  const css=read('src/design-system/app.css');
  // root cause was `.content-card .cover img{width:72px}` (specificity 0,2,1)
@@ -76,4 +76,17 @@ test('v21 regression: card cover photos fill cover, legacy 72px symbol rule scop
  for(const s of['.cat-cover{width:100%;height:100%;object-fit:cover','.card-thumb{display:block;width:100%',
   '.tl-thumb{width:74px;height:50px;object-fit:cover','.detail-hero img{display:block;width:100%'])
   assert.ok(css.includes(s),s);
- assert.match(read('sw.js'),/siraj-v25/)});
+ assert.match(read('sw.js'),/siraj-v26/)});
+test('v26 share card: OG/Twitter large image absolute jpg 1200x630',()=>{
+ const html=read('index.html');
+ for(const s of['property="og:image" content="https://lemonstore2026-maker.github.io/siraj/assets/images/share-card.jpg"',
+  'property="og:image:width" content="1200"','property="og:image:height" content="630"',
+  'property="og:image:type" content="image/jpeg"','property="og:image:alt"',
+  'name="twitter:card" content="summary_large_image"',
+  'name="twitter:image" content="https://lemonstore2026-maker.github.io/siraj/assets/images/share-card.jpg"',
+  'سِراج — رحلة في نور المعرفة الإسلامية'])assert.ok(html.includes(s),s);
+ assert.ok(!html.includes('og:image" content="https://lemonstore2026-maker.github.io/siraj/assets/identity/siraj-app-icon.svg"'));
+ const b=fs.readFileSync(root+'assets/images/share-card.jpg');
+ assert.equal(b[0],0xff);assert.equal(b[1],0xd8);
+ assert.ok(b.length<300*1024,'share card '+b.length);
+ assert.match(read('sw.js'),/assets\/images\/share-card\.jpg/);});
