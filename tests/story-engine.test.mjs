@@ -12,7 +12,7 @@ test('v28 route/entry wiring + version', () => {
   assert.ok(main.includes("kind:'رحلة تاريخية'"), 'global search badge');
   assert.ok(read('src/pages/history.js').includes('ابدأ الرحلة التاريخية'), 'history entry');
   assert.ok(read('src/pages/public.js').includes('#/journeys'), 'homepage journeys index (v29 rotate)');
-  assert.match(read('sw.js'), /siraj-v32/); assert.match(read('index.html'), /\?v=32/);
+  assert.match(read('sw.js'), /siraj-v33/); assert.match(read('index.html'), /\?v=33/);
   assert.ok(fs.existsSync(root + 'docs/STORY-ENGINE.md'));
   assert.ok(fs.existsSync(root + 'docs/UI-PROPOSAL-GAP.md'));
 });

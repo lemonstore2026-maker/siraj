@@ -64,5 +64,5 @@ test('v31 stories: kids category removed, kids section untouched', async () => {
   const { KIDS_STORIES } = await import('../src/data/kids.js');
   assert.ok(KIDS_STORIES.length >= 9, 'kids stories preserved');
   assert.ok(read('src/main.js').includes("'kids'"), 'kids route kept');
-  assert.match(read('sw.js'), /siraj-v32/); assert.match(read('index.html'), /\?v=32/);
+  assert.match(read('sw.js'), /siraj-v33/); assert.match(read('index.html'), /\?v=33/);
 });
