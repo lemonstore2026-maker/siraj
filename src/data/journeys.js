@@ -3,7 +3,7 @@
 // A new cinematic story = one object here (data only, no new page code).
 // Schema documented in docs/STORY-ENGINE.md. Pilot اليرموك stays handcrafted
 // exactly as approved; every other journey is GENERATED below from the
-// existing verified articles (38 history events + 10 detailed ghazawat) —
+// existing verified articles (56 history events incl. Seerah arc from the birth + 10 detailed ghazawat) —
 // paragraphs are referenced verbatim, never rewritten or invented; disputed
 // numbers/dates stay flagged exactly as the articles flag them.
 import { historyEventById, HISTORY_ARCS, HISTORY_EVENTS, arcEvents } from './history.js';
@@ -135,7 +135,12 @@ const LEADER_ALIASES = {
   'طلحة بن عبيد الله': 'talha', 'الزبير بن العوام': 'zubayr',
   'خالد بن الوليد': 'khalid-ibn-al-walid', 'معاذ بن جبل': 'muadh',
   'زيد بن ثابت': 'zayd-ibn-thabit', 'سعد بن أبي وقاص': 'saad-ibn-abi-waqqas',
-  'عمرو بن العاص': 'amr-ibn-al-as'
+  'عمرو بن العاص': 'amr-ibn-al-as', 'خديجة بنت خويلد': 'khadija',
+  'علي بن أبي طالب': 'ali', 'حمزة بن عبد المطلب': 'hamza',
+  'جعفر بن أبي طالب': 'jafar', 'بلال بن رباح': 'bilal',
+  'مصعب بن عمير': 'musab', 'سعد بن معاذ': 'saad-ibn-muadh',
+  'أسيد بن حضير': 'usayd-ibn-hudayr', 'زيد بن حارثة': 'zayd-ibn-haritha',
+  'عثمان بن عفان': 'uthman', 'أسماء بنت أبي بكر': 'asma'
 };
 const leaderEntities = leaders => String(leaders || '').split('،')
   .map(x => LEADER_ALIASES[x.trim()])
@@ -254,15 +259,19 @@ const ghazwaList = GHAZWA_JOURNEY_IDS
   .map(id => GHAZAWAT.find(g => g.id === id)).filter(g => g && g.detailed);
 
 export const JOURNEY_GROUPS = [
+  ...HISTORY_ARCS.slice(0, 1).map(a => ({ id: a.id, title: a.title, period: a.period })),
   { id: 'seerah-ghazawat', title: 'غزوات السيرة النبوية', period: '2–9هـ' },
-  ...HISTORY_ARCS.map(a => ({ id: a.id, title: a.title, period: a.period }))
+  ...HISTORY_ARCS.slice(1).map(a => ({ id: a.id, title: a.title, period: a.period }))
 ];
 
 // Handcrafted Yarmouk keeps its approved form; all other history events are
-// generated. Order: ghazawat era first, then the four history arcs in order.
+// generated. Order (v31): Seerah arc from the Prophet's birth first, then
+// ghazawat, then Ridda/Persia/Rome/Egypt arcs.
+const histJourney = e => (e.id === 'yarmouk' ? YARMOUK : historyJourney(e));
 export const JOURNEYS = [
+  ...HISTORY_EVENTS.filter(e => e.arc === 'seerah').map(histJourney),
   ...ghazwaList.map(g => ghazwaJourney(g, ghazwaList)),
-  ...HISTORY_EVENTS.map(e => (e.id === 'yarmouk' ? YARMOUK : historyJourney(e)))
+  ...HISTORY_EVENTS.filter(e => e.arc !== 'seerah').map(histJourney)
 ];
 
 export const journeyBySlug = slug => JOURNEYS.find(j => j.slug === slug);
