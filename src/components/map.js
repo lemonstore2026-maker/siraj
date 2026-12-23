@@ -16,12 +16,12 @@ export const hasCoords = l => l && Number.isFinite(l.lat) && Number.isFinite(l.l
 export function placeMap(locations, { highlightId = null, zoom = false, title = 'خريطة توضيحية للمكان' } = {}) {
   const pts = (locations || []).filter(hasCoords);
   const hi = pts.find(l => l.id === highlightId) || null;
-  let minLng = 32, maxLng = 52, minLat = 10.5, maxLat = 33.8;
+  let minLng = 29, maxLng = 56, minLat = 10.5, maxLat = 38.5;
   if (zoom && hi) {
     const spanLat = 7, spanLng = 9;
-    minLat = Math.max(10.5, Math.min(hi.lat - spanLat / 2, 33.8 - spanLat));
+    minLat = Math.max(10.5, Math.min(hi.lat - spanLat / 2, 38.5 - spanLat));
     maxLat = minLat + spanLat;
-    minLng = Math.max(32, Math.min(hi.lng - spanLng / 2, 52 - spanLng));
+    minLng = Math.max(29, Math.min(hi.lng - spanLng / 2, 56 - spanLng));
     maxLng = minLng + spanLng;
   }
   const x = lng => ((lng - minLng) / (maxLng - minLng)) * W;

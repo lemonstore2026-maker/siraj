@@ -166,7 +166,7 @@ export const locationImg = l => LOCATION_IMG[l.id] || pick(EVENT_POOL, l.id);
 export const PAGE_IMG = {
   library: 'library', stories: 'cat-stories', timeline: 'hero',
   companions: 'comp-courtyard', ghazawat: 'event-valley', saraya: 'cat-history',
-  sources: 'library', references: 'library', locations: 'map-parchment', contact: 'cat-stories',
+  sources: 'library', references: 'library', history: 'cat-history', locations: 'map-parchment', contact: 'cat-stories',
   privacy: 'cat-stories', terms: 'cat-stories', disclaimer: 'cat-stories',
   'design-system': 'media', about: 'hero'
 };
