@@ -10,12 +10,13 @@ import{CATEGORIES,CONTENT_TYPES,AGE_GROUPS,LEVELS}from'../data/content.js';
 import{validateMediaFile,asciiStoragePath}from'../services/validation.js';
 import{coverageReport,completenessOf}from'../services/coverage.js';
 import{PROFILE_SECTIONS,companionSections,companionCompleteness}from'../data/companions.js';
+import{HISTORY_ARCS,HISTORY_EVENTS,historyCompleteness}from'../data/history.js';
 const ROLE_AR={reader:'قارئ',admin:'مدير المحتوى'};const roleAr=r=>r==='admin'?'مدير المحتوى':'قارئ';
 const STATUS_AR={draft:'مسودة',review:'قيد المراجعة',published:'منشور',archived:'مؤرشف'};
 export function Admin(ctx){const u=ctx.user;if(!u)return`<section class="section container narrow">${empty('يلزم تسجيل الدخول','','#/login','دخول')}</section>`;
 if(u.role!=='admin')return`<section class="section container narrow"><div class="error-state"><h1>غير مصرّح</h1><p>إدارة المحتوى لمدير المحتوى فقط.</p><a class="btn btn-primary" href="#/dashboard">مكتبتي</a></div></section>`;
 const isAdmin=true;const tab=ctx.query.get('tab')||'overview';
-const tabs=[['overview','نظرة عامة','chart'],['content','المحتوى','book'],['review','قائمة المراجعة','eye'],['quizzes','اختبر معلوماتك وبنك الأسئلة','target'],['media','مكتبة الوسائط','image'],['companions','موسوعة الصحابة','users'],['ghazawat','الغزوات','shield'],['saraya','السرايا','route'],['sources','المصادر','scroll'],['locations','الأماكن','landmark']];
+const tabs=[['overview','نظرة عامة','chart'],['content','المحتوى','book'],['review','قائمة المراجعة','eye'],['quizzes','اختبر معلوماتك وبنك الأسئلة','target'],['media','مكتبة الوسائط','image'],['companions','موسوعة الصحابة','users'],['ghazawat','الغزوات','shield'],['saraya','السرايا','route'],['history','التاريخ الإسلامي','landmark'],['sources','المصادر','scroll'],['locations','الأماكن','landmark']];
 if(isAdmin)tabs.push(['users','القرّاء','users'],['categories','التصنيفات','grid'],['paths','الرحلات القصصية','route'],['notify','إشعار بمحتوى جديد','bell'],['messages','رسائل التواصل','mail'],['reports','التقارير والتصدير','download'],['audit','سجل التدقيق','scroll'],['coverage','تتبع التغطية التاريخية','chart'],['settings','إعدادات المنصة','settings']);
 return`<section class="section container"><div class="sidebar-layout"><aside class="sidebar"><div class="card benefit"><h2>إدارة محتوى سِراج</h2><p class="meta">${esc(u.name)} — مدير المحتوى</p><a class="btn btn-primary btn-sm" href="#/admin?tab=content&edit=new">${icon('plus',16)} محتوى جديد</a> <a class="btn btn-outline btn-sm" href="#/dashboard">مكتبتي</a></div>
 <nav>${tabs.map(x=>`<a class="side-link ${tab===x[0]?'active':''}" href="#/admin?tab=${x[0]}">${icon(x[2],18)} ${x[1]}</a>`).join('')}</nav></aside>
@@ -131,6 +132,7 @@ if(['companions','ghazawat','saraya','sources','locations'].includes(tab)){
  <button class="btn btn-ghost btn-sm" data-reg-status="archived" data-tab="${tab}" data-id="${i.id}">أرشفة</button>
  <button class="btn btn-ghost btn-sm" data-reg-del data-tab="${tab}" data-id="${i.id}">حذف</button>`:''}</td></tr>`).join('')||'<tr><td colspan="5">لا عناصر.</td></tr>'}
  </tbody></table></div>`}
+if(tab==='history'){const items=HISTORY_EVENTS.filter(e=>!q||e.title.includes(q));return`<h1>التاريخ الإسلامي (${items.length})</h1><p class="meta">سجل للقراءة والمعاينة — التحرير في ملف البيانات src/data/history.js. الأقواس: ${HISTORY_ARCS.map(a=>esc(a.title)).join('، ')}</p>${searchForm}<div class="table-wrap mt-6"><table><thead><tr><th>الحدث</th><th>القوس</th><th>التاريخ</th><th>الاكتمال</th><th>إجراءات</th></tr></thead><tbody>${items.map(e=>`<tr><td><strong>${esc(e.title)}</strong></td><td>${esc(HISTORY_ARCS.find(a=>a.id===e.arc)?.title||e.arc)}</td><td>${esc(e.dateAH)}</td><td>${historyCompleteness(e).level} — ${historyCompleteness(e).words} كلمة</td><td><a class="btn btn-ghost btn-sm" href="#/history/event/${e.id}">معاينة</a></td></tr>`).join('')}</tbody></table></div>`}
 if(tab==='coverage'){const rep=coverageReport({ghazawat:R.ghazawat(),saraya:R.saraya(),companions:R.companions(),sources:R.sourcesLib(),locations:R.locations()});
  const block=(title,t)=>`<div class="card benefit"><h2>${title}</h2><div class="stat-grid">
  ${statCard('الإجمالي',t.total,'layers')}${statCard('مفصّل مكتمل',t.deep,'check')}${statCard('جزئي',t.partial,'edit')}

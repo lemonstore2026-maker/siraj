@@ -11,6 +11,7 @@ import * as REncy from '../services/repository-ency.js';
 import { download } from '../services/store.js';
 import { SOURCE_TIERS, SOURCE_CATEGORIES, SOURCE_PRIORITIES } from '../data/encyclopedia.js';
 import { BOOK_LINKS, bookLinksOf } from '../data/book-links.js';
+import { HISTORY_EVENTS } from '../data/history.js';
 import { imgTag, sourceImg } from '../components/images.js';
 
 const catAr = id => SOURCE_CATEGORIES.find(x => x.id === id)?.ar || id;
@@ -194,7 +195,7 @@ const ALIASES = {
   'musnad-ahmad': ['مسند أحمد', 'مسند الإمام أحمد'],
   'abu-dawud': ['سنن أبي داود'], tirmidhi: ['جامع الترمذي', 'سنن الترمذي'],
   'nasai-sunan': ['سنن النسائي'], 'ibn-majah': ['سنن ابن ماجه'],
-  'ibn-hazm-jamhara': ['جمهرة أنساب العرب'],
+  'ibn-hazm-jamhara': ['جمهرة أنساب العرب'], 'ibn-athir-kamil': ['الكامل في التاريخ'], 'baladhuri-futuh': ['فتوح البلدان'],
 };
 const cites = (id, text) => (ALIASES[id] || []).some(a => normalizeArabic(text).includes(normalizeArabic(a)));
 export function relatedFor(id) {
@@ -203,7 +204,8 @@ export function relatedFor(id) {
     .filter(c => (c.references || []).some(r => cites(id, r)));
   const content = RContent.published()
     .filter(i => (i.sources || []).some(s => cites(id, s.title || '')));
-  return { events, companions, content };
+  const history = HISTORY_EVENTS.filter(e => (e.sources || []).includes(id));
+  return { events, companions, content, history };
 }
 
 const USAGE_BY_PRIORITY = {
@@ -256,6 +258,8 @@ export function ReferencePage(ctx) {
   ${linkList(rel.events, e => `#/${e.registry === 'saraya' ? 'sariyya' : 'ghazwa'}/${e.id}`, e => e.name)}
   <h3>صحابة وصحابيات (${rel.companions.length})</h3>
   ${linkList(rel.companions, c => `#/companion/${c.id}`, c => c.name)}
+  <h3>أحداث التاريخ الإسلامي (${rel.history.length})</h3>
+  ${linkList(rel.history, e => '#/history/event/' + e.id, e => e.title)}
   <h3>حكايات وقصص (${rel.content.length})</h3>
   ${linkList(rel.content, i => `#/${i.type === 'story' ? 'story' : 'lesson'}/${i.id}`, i => i.title)}
   </section>
