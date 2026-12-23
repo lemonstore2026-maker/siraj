@@ -842,55 +842,59 @@ main .card:hover .photo-cover .cover-photo{transform:scale(1.06)}
  .journey-progress-bar{transition:none}
 }
 
-/* ===== v28: filter/choice pills per Mahmoud reference (2026-12-23) =====
-   «استخدم طريقة الازرار دي بتصميم ده» — clean white pill, thin light-gray
-   border, small line icon before label, chevron only on real dropdowns,
-   generous padding, subtle shadow, dark text. Primary CTAs unchanged. */
-:root{--filter-bg:#fff;--filter-border:#E3E1DC;--filter-text:#202522;
- --filter-shadow:0 1px 2px rgba(32,37,34,.05)}
+/* ===== v28/v29: filter/choice pills (2026-12-23) =====
+   Mahmoud: «الازرار عايز الزر بنفس اللون الغامق» — dark deep-emerald pill,
+   ivory text/icon/chevron, thin gold-emerald border; selected = GOLD fill
+   dark text. Contrast: ivory/#124C3D 8.91, ivory/#0B2F26 13.08,
+   ivory/hover #176B50 5.82, #0B2F26/gold #C6A15B 5.97 (all AA).
+   Primary CTAs unchanged. */
+:root{--filter-bg:#124C3D;--filter-bg-deep:#0B2F26;--filter-border:rgba(198,161,91,.55);
+ --filter-text:#F7F3E9;--filter-shadow:0 2px 8px rgba(11,47,38,.25)}
 .chip,.tab,.journey-chip{display:inline-flex;align-items:center;gap:8px;
  min-block-size:42px;padding:.55rem 1.15rem;border-radius:999px;
- background:var(--filter-bg);border:1px solid var(--filter-border);
+ background:linear-gradient(180deg,var(--filter-bg),var(--filter-bg-deep));
+ border:1px solid var(--filter-border);
  color:var(--filter-text);font-size:.92rem;font-weight:600;line-height:1.35;
  box-shadow:var(--filter-shadow);text-decoration:none;cursor:pointer;
  transition:border-color .18s ease,transform .18s ease,background-color .18s ease,color .18s ease}
-.chip svg,.tab svg,.journey-chip svg{inline-size:16px;block-size:16px;flex:none}
-.chip:hover,.tab:hover,.journey-chip:hover{border-color:var(--emerald,#124C3D);
- background:#fff;color:var(--filter-text);transform:translateY(-1px);text-decoration:none}
+.chip svg,.tab svg,.journey-chip svg{inline-size:16px;block-size:16px;flex:none;color:inherit}
+.chip:hover,.tab:hover,.journey-chip:hover{border-color:var(--gold,#C6A15B);
+ background:linear-gradient(180deg,#176B50,var(--filter-bg));color:#F7F3E9;
+ transform:translateY(-1px);text-decoration:none}
 .chip.active,.tab.active,.tab[aria-selected="true"],.journey-chip.active{
- background:var(--emerald,#124C3D);border-color:var(--emerald,#124C3D);color:#fff;
- box-shadow:0 4px 12px rgba(18,76,61,.22)}
-.chip.active:hover,.tab.active:hover,.journey-chip.active:hover{background:var(--emerald-deep,#0B2F26);color:#fff}
+ background:var(--gold,#C6A15B);border-color:var(--gold,#C6A15B);color:#0B2F26;
+ box-shadow:0 4px 12px rgba(198,161,91,.35)}
+.chip.active:hover,.tab.active:hover,.journey-chip.active:hover{background:#D4B76A;color:#0B2F26}
 .tabs{border-block-end:0;gap:10px}
 .tab{border-block-end:1px solid var(--filter-border)}
-.tab.active,.tab[aria-selected="true"]{border-block-end-color:var(--emerald,#124C3D)}
+.tab.active,.tab[aria-selected="true"]{border-block-end-color:var(--gold,#C6A15B)}
 .chip:focus-visible,.tab:focus-visible,.journey-chip:focus-visible,
 .select:focus-visible,.journey-select:focus-visible{
  outline:3px solid var(--gold,#C6A15B);outline-offset:2px}
-/* Real dropdowns: same white pill + chevron-down at inline-end (left in RTL) */
+/* Real dropdowns: same dark pill + ivory chevron at inline-end (left in RTL) */
 .select,.journey-select{appearance:none;-webkit-appearance:none;
  min-block-size:42px;padding:.55rem 1.15rem;padding-inline-end:2.4rem;
- border-radius:999px;background-color:var(--filter-bg);
+ border-radius:999px;background-color:var(--filter-bg-deep);
  border:1px solid var(--filter-border);color:var(--filter-text);
  font-size:.92rem;font-weight:600;box-shadow:var(--filter-shadow);cursor:pointer;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23202522' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
- background-repeat:no-repeat;background-position:left 16px center;background-size:14px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23F7F3E9' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"),linear-gradient(180deg,var(--filter-bg),var(--filter-bg-deep));
+ background-repeat:no-repeat;background-position:left 16px center,center;background-size:14px,cover;
  transition:border-color .18s ease,transform .18s ease}
-[dir="ltr"] .select,[dir="ltr"] .journey-select{background-position:right 16px center}
-.select:hover,.journey-select:hover{border-color:var(--emerald,#124C3D)}
-.select:focus,.journey-select:focus{border-color:var(--emerald,#124C3D);
+[dir="ltr"] .select,[dir="ltr"] .journey-select{background-position:right 16px center,center}
+.select:hover,.journey-select:hover{border-color:var(--gold,#C6A15B)}
+.select:focus,.journey-select:focus{border-color:var(--gold,#C6A15B);
  box-shadow:0 0 0 3px rgba(198,161,91,.35)}
-/* Dark mode: deep emerald surface, ivory text, light border, gold active */
-[data-theme="dark"]{--filter-bg:#10362B;--filter-border:rgba(247,243,233,.28);
- --filter-text:#F7F3E9;--filter-shadow:0 1px 2px rgba(0,0,0,.25)}
+.select option,.journey-select option{background:#0B2F26;color:#F7F3E9}
+/* Dark mode: same dark pill, gold border, gold active */
+[data-theme="dark"]{--filter-bg:#124C3D;--filter-bg-deep:#0B2F26;
+ --filter-border:rgba(198,161,91,.65);--filter-text:#F7F3E9;
+ --filter-shadow:0 2px 8px rgba(0,0,0,.35)}
 [data-theme="dark"] .chip:hover,[data-theme="dark"] .tab:hover,
-[data-theme="dark"] .journey-chip:hover{background:#124C3D;color:#F7F3E9;
- border-color:var(--gold,#C6A15B)}
+[data-theme="dark"] .journey-chip:hover{background:linear-gradient(180deg,#176B50,#124C3D);
+ color:#F7F3E9;border-color:var(--gold,#C6A15B)}
 [data-theme="dark"] .chip.active,[data-theme="dark"] .tab.active,
 [data-theme="dark"] .tab[aria-selected="true"],[data-theme="dark"] .journey-chip.active{
  background:var(--gold,#C6A15B);border-color:var(--gold,#C6A15B);color:#0B2F26}
-[data-theme="dark"] .select,[data-theme="dark"] .journey-select{
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23F7F3E9' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
 @media(prefers-reduced-motion:reduce){
  .chip,.tab,.journey-chip,.select,.journey-select{transition:none}
  .chip:hover,.tab:hover,.journey-chip:hover{transform:none}}
