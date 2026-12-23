@@ -124,4 +124,4 @@ document.getElementById('intro-replay')?.addEventListener('click',()=>showIntro(
 document.getElementById('logout-btn')?.addEventListener('click',()=>{logout();toast('تم تسجيل الخروج');location.hash='#/';render()})}
 window.addEventListener('hashchange',render);
 render();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')){let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing||sessionStorage.getItem('siraj-sw-v17'))return;refreshing=true;sessionStorage.setItem('siraj-sw-v17','1');location.reload()});navigator.serviceWorker.register('sw.js?v=30',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing||sessionStorage.getItem('siraj-sw-v17'))return;refreshing=true;sessionStorage.setItem('siraj-sw-v17','1');location.reload()});navigator.serviceWorker.register('sw.js?v=31',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
