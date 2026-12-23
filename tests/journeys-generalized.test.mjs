@@ -65,23 +65,23 @@ test('v29 verbatim: every generated paragraph is from its existing article', asy
 
 test('v29 routes, index, entry buttons, search, version', async () => {
   const main = read('src/main.js');
-  assert.ok(main.includes("'journeys':[journey,'JourneysIndex','الرحلات السينمائية']"), 'index route');
+  assert.ok(main.includes("'journeys':[journey,'JourneysIndex','الرحلات التاريخية']"), 'index route');
   assert.ok(main.includes("journey:'journeys'"), 'section mapping');
-  assert.ok(main.includes("['journeys','الرحلات السينمائية']"), 'drawer entry');
-  assert.ok(main.includes('<a href="#/journeys">الرحلات السينمائية</a>'), 'footer entry');
-  assert.ok(main.includes("kind:'رحلة سينمائية'"), 'search badge');
-  assert.ok(read('src/pages/history.js').includes('ابدأ الرحلة السينمائية'), 'history entry');
+  assert.ok(main.includes("['journeys','الرحلات التاريخية']"), 'drawer entry');
+  assert.ok(main.includes('<a href="#/journeys">الرحلات التاريخية</a>'), 'footer entry');
+  assert.ok(main.includes("kind:'رحلة تاريخية'"), 'search badge');
+  assert.ok(read('src/pages/history.js').includes('ابدأ الرحلة التاريخية'), 'history entry');
   assert.ok(read('src/pages/history.js').includes('#/journeys'), 'history index link');
-  assert.ok(read('src/pages/encyclopedia.js').includes('ابدأ الرحلة السينمائية'), 'ghazwa entry');
+  assert.ok(read('src/pages/encyclopedia.js').includes('ابدأ الرحلة التاريخية'), 'ghazwa entry');
   const pub = read('src/pages/public.js');
   assert.ok(pub.includes('#/journeys') && pub.includes('JOURNEYS['), 'homepage rotates + index');
-  assert.match(read('sw.js'), /siraj-v31/); assert.match(read('index.html'), /\?v=31/);
+  assert.match(read('sw.js'), /siraj-v32/); assert.match(read('index.html'), /\?v=32/);
 
   const { JourneysIndex, JourneyPage } = await import('../src/pages/journey.js');
   const index = JourneysIndex(ctx(null));
-  for (const s of ['الرحلات السينمائية', 'النتائج (66)', 'غزوات السيرة النبوية',
+  for (const s of ['الرحلات التاريخية', 'النتائج (66)', 'غزوات السيرة النبوية',
     'حروب الردة', 'فتح مصر', 'class="chip active"', '#/journey/badr',
-    '#/journey/yarmouk', '#/journey/alexandria', 'ابدأ الرحلة السينمائية'])
+    '#/journey/yarmouk', '#/journey/alexandria', 'ابدأ الرحلة التاريخية'])
     assert.ok(index.includes(s), 'index: ' + s);
   const filtered = JourneysIndex(ctx(null, 'group=egypt'));
   assert.ok(filtered.includes('النتائج (6)') && filtered.includes('#/journey/babylon-fortress'));

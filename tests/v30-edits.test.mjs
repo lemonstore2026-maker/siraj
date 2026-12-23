@@ -24,7 +24,7 @@ test('v30 slim top bar; content highlights library; drawer keeps all', () => {
     assert.ok(main.includes(`['${s}'`), 'drawer keeps: ' + s);
   for (const s of ['companion', 'ghazwa', 'history', 'kids', 'timeline', 'stories'])
     assert.ok(main.includes(`${s}:'library'`), s + ' highlights library');
-  assert.match(read('sw.js'), /siraj-v31/); assert.match(read('index.html'), /\?v=31/);
+  assert.match(read('sw.js'), /siraj-v32/); assert.match(read('index.html'), /\?v=32/);
 });
 
 test('v30 library hub includes all sections with counts + pill filters', () => {

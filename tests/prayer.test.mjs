@@ -32,4 +32,4 @@ test('prayer section wired: route, nav, homepage card, worldwide search',()=>{
  for(const x of['countdown','qibla-dial','prayer-table','geolocation','Notification','AudioContext','islamic','geocoding-api.open-meteo.com','p-search','p-world','world-picker'])
   assert.ok(page.includes(x),x);
  assert.ok(!/fetch\(|https?:\/\//.test(read('src/services/prayer.js')));
- assert.match(read('sw.js'),/siraj-v31/)});
+ assert.match(read('sw.js'),/siraj-v32/)});
