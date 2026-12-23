@@ -23,19 +23,20 @@ const ROUTES={'':[pub,'Home','الرئيسية'],'about':[pub,'About','عن سِ
 const PARAM_ROUTES=[[/^lesson\/(.+)$/,learn,'LessonPage','حكاية'],[/^story\/(.+)$/,learn,'LessonPage','قصة'],[/^path\/(.+)$/,learn,'PathPage','رحلة قصصية'],[/^quiz\/(.+)$/,learn,'QuizPage','اختبر معلوماتك'],[/^companion\/(.+)$/,enc,'CompanionPage','سيرة صحابي'],[/^ghazwa\/(.+)$/,enc,'GhazwaPage','غزوة'],[/^sariyya\/(.+)$/,enc,'SariyyaPage','سرية'],[/^quran\/(\d+)$/,quran,'SurahPage','سورة من القرآن الكريم'],[/^kids\/(.+)$/,kids,'KidsReader','حكاية مصوّرة للأطفال'],[/^references\/(.+)$/,refs,'ReferencePage','مرجع'],[/^journey\/(.+)$/,journey,'JourneyPage','رحلة سينمائية'],[/^history\/event\/(.+)$/,hist,'HistoryEvent','حدث تاريخي'],[/^history\/khalid$/,hist,'KhalidPage','خالد بن الوليد'],[/^history\/(.+)$/,hist,'HistoryArc','التاريخ الإسلامي']];
 let theme=localStorage.getItem('siraj.theme')||'light';document.documentElement.dataset.theme=theme;
 function parse(){const h=location.hash.replace(/^#\/?/,'');const[path,qs]=h.split('?');return{path:path||'',query:new URLSearchParams(qs||'')}}
-const SECTION_OF={lesson:'library',story:'stories',path:'library',quiz:'library',companion:'companions',ghazwa:'ghazawat',sariyya:'saraya',quran:'quran',kids:'kids',reference:'references',sources:'references',history:'history',journey:'journeys',journeys:'journeys'};
-// v16: no duplicate «القرآن الكريم» in desktop nav — gold CTA + FAB remain.
-// Drawer (mobile, no CTA) keeps the Quran link.
+// v30 (Mahmoud): slim top bar — «المكتبة تشمل الكل»؛ content sections live
+// inside the library hub, so they highlight المكتبة. Drawer/footer keep all.
+const SECTION_OF={lesson:'library',story:'library',stories:'library',path:'library',quiz:'library',companion:'library',companions:'library',ghazwa:'library',ghazawat:'library',sariyya:'library',saraya:'library',quran:'library',kids:'library',timeline:'library',locations:'library',history:'library',reference:'references',references:'references',sources:'references',journey:'journeys',journeys:'journeys',prayer:'prayer',about:'about'};
+// v30: header «القرآن الكريم» button removed at Mahmoud's word —
+// «يكفي الزر العائم». Floating draggable FAB + drawer/footer links remain.
 function shell(user,path,content){const section=SECTION_OF[path.split('/')[0]]||path;
-const nav=[['',t('home')],['prayer','مواقيت الصلاة'],['library',t('library')],['companions','الصحابة'],['ghazawat','الغزوات'],['history','التاريخ الإسلامي'],['timeline',t('timeline')],['stories',t('stories')],['kids','للأطفال'],['references','المراجع'],['about',t('about')],['contact',t('contact')]];
-const drawerNav=[['',t('home')],['quran','القرآن الكريم'],...nav.slice(1,6),['journeys','الرحلات السينمائية'],...nav.slice(6)];
+const nav=[['',t('home')],['library',t('library')],['journeys','الرحلات السينمائية'],['prayer','مواقيت الصلاة'],['references','المراجع'],['about',t('about')]];
+const drawerNav=[['',t('home')],['quran','القرآن الكريم'],['library',t('library')],['companions','الصحابة'],['ghazawat','الغزوات'],['saraya','السرايا'],['history','التاريخ الإسلامي'],['journeys','الرحلات السينمائية'],['timeline',t('timeline')],['stories',t('stories')],['kids','للأطفال'],['prayer','مواقيت الصلاة'],['references','المراجع'],['locations','الأماكن'],['about',t('about')],['contact',t('contact')]];
 const unread=user?load('notifications',[]).filter(n=>n.userId===user.id&&!n.read).length:0;
 return`<header class="site-header"><div class="container header-inner">
 <button class="icon-btn nav-toggle" id="drawer-btn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="drawer">${icon('menu')}</button>
 <a class="brand" href="#/"><img src="assets/identity/siraj-symbol.svg" alt="" aria-hidden="true"><span>سِراج<small>SIRAJ</small></span></a>
 <nav class="main-nav" aria-label="التنقل الرئيسي">${nav.map(n=>`<a class="nav-link ${section===n[0]?'active':''}" ${section===n[0]?'aria-current="page"':''} href="#/${n[0]}">${n[1]}</a>`).join('')}</nav>
 <div class="header-actions">
-<a class="btn btn-gold btn-sm quran-nav-btn" href="#/quran" aria-label="القرآن الكريم">${icon('book-open',16)} القرآن الكريم</a>
 <button class="icon-btn" id="search-btn" aria-label="${t('search')}">${icon('search')}</button>
 <button class="icon-btn" id="theme-btn" aria-label="الوضع الليلي/النهاري">${icon(theme==='dark'?'sun':'moon')}</button>
 ${user?`<a class="icon-btn" href="#/dashboard?tab=notifications" aria-label="${t('notifications')}" ${unread?`data-count="${unread}"`:''}>${icon('bell')}</a>
@@ -123,4 +124,4 @@ document.getElementById('intro-replay')?.addEventListener('click',()=>showIntro(
 document.getElementById('logout-btn')?.addEventListener('click',()=>{logout();toast('تم تسجيل الخروج');location.hash='#/';render()})}
 window.addEventListener('hashchange',render);
 render();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')){let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing||sessionStorage.getItem('siraj-sw-v17'))return;refreshing=true;sessionStorage.setItem('siraj-sw-v17','1');location.reload()});navigator.serviceWorker.register('sw.js?v=29',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing||sessionStorage.getItem('siraj-sw-v17'))return;refreshing=true;sessionStorage.setItem('siraj-sw-v17','1');location.reload()});navigator.serviceWorker.register('sw.js?v=30',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
