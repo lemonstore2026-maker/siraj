@@ -32,7 +32,7 @@ test('v22 splash wiring: muted autoplay, skip/sound/Escape, focus, fade+remove',
  assert.ok(main.includes('maybeIntro(path)'));
  assert.ok(main.includes('id="intro-replay"'));assert.ok(main.includes('شاهد الانترو'));
  assert.ok(main.includes('showIntro({sound:true})'));
- assert.match(main,/sw\.js\?v=27/)});
+ assert.match(main,/sw\.js\?v=28/)});
 
 test('v22 about embed: controls, preload none, poster, caption',()=>{
  const pub=read('src/pages/public.js');
@@ -47,9 +47,9 @@ test('v22 css + sw: fullscreen cover splash, video runtime-cached not precached'
  for(const s of['.intro-splash{position:fixed;inset:0','.intro-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover',
   '.intro-skip','.intro-embed video','prefers-reduced-motion:reduce'])assert.ok(css.includes(s),s);
  const sw=read('sw.js');
- assert.match(sw,/siraj-v27/);assert.match(sw,/siraj-media-v1/);
+ assert.match(sw,/siraj-v28/);assert.match(sw,/siraj-media-v1/);
  assert.ok(sw.includes("/assets/video/"));assert.ok(sw.includes('Content-Range'));
  const core=sw.split('\n').find(l=>l.startsWith('const CORE'));
  assert.ok(!core.includes('intro.mp4'),'video not precached');
  assert.ok(core.includes('intro-poster.webp'),'poster precached');
- assert.match(read('index.html'),/\?v=27/)});
+ assert.match(read('index.html'),/\?v=28/)});

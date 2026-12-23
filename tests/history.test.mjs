@@ -15,7 +15,7 @@ test('v27 routes/nav/footer/homepage/search/admin wiring', () => {
   assert.ok(main.includes("kind:'حدث تاريخي'"), 'global search badge');
   assert.ok(read('src/pages/public.js').includes("'#/history']"), 'homepage card');
   assert.ok(read('src/pages/admin.js').includes("tab==='history'"), 'admin read-only tab');
-  assert.match(read('sw.js'), /siraj-v27/); assert.match(read('index.html'), /\?v=27/);
+  assert.match(read('sw.js'), /siraj-v28/); assert.match(read('index.html'), /\?v=28/);
 });
 
 test('v27 registry: 4 arcs, 38 events, Khalid battles, sources valid', async () => {

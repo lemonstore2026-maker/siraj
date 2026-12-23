@@ -87,8 +87,8 @@ test('lazy media, audio preload none, font swap, self-hosted Amiri Quran OFL, ca
  assert.ok(!read('src/pages/learn.js').includes('preload="metadata"'));
  const idx=read('index.html');
  assert.match(idx,/display=swap/);assert.match(idx,/Noto\+Naskh\+Arabic/);
- assert.match(idx,/\?v=27/);
- assert.match(read('sw.js'),/siraj-v27/);
+ assert.match(idx,/\?v=28/);
+ assert.match(read('sw.js'),/siraj-v28/);
  assert.match(read('sw.js'),/amiri-quran-arabic\.woff2/);
  const font=fs.readFileSync(new URL('../assets/fonts/amiri-quran-arabic.woff2',import.meta.url));
  assert.equal(font.subarray(0,4).toString(),'wOF2');

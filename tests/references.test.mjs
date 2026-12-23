@@ -13,7 +13,7 @@ test('v23 routes: #/references + detail + #/sources alias, nav/drawer/footer/sea
   assert.ok(main.includes("['references','المراجع']"), 'nav pill (drawer inherits)');
   assert.ok(main.includes('<a href="#/references">المراجع</a>'), 'footer');
   assert.ok(main.includes("kind:'مرجع'") && main.includes("'#/references/'+x.id"), 'global search');
-  assert.match(read('sw.js'), /siraj-v27/); assert.match(read('index.html'), /\?v=27/);
+  assert.match(read('sw.js'), /siraj-v28/); assert.match(read('index.html'), /\?v=28/);
 });
 
 test('v23 index: منهج الاعتماد, shelves with counts, search/filter, bibliography tools', async () => {

@@ -26,7 +26,7 @@ test('audio player hooks + stories audio filter + SW audio cache',()=>{
  assert.match(learn,/mountAudioPlayer/);assert.match(player,/data-audio-play/);
  assert.match(player,/data-audio-seek/);assert.match(player,/data-audio-speed/);
  assert.match(player,/siraj\.audioPos\./);assert.match(pub,/audio=1/);
- assert.match(sw,/siraj-audio/);assert.match(sw,/siraj-v27/)});
+ assert.match(sw,/siraj-audio/);assert.match(sw,/siraj-v28/)});
 test('companions: >=24 profiles, all 13 categories, women present, relations resolve',()=>{
  assert.ok(COMPANIONS.length>=24,COMPANIONS.length);
  assert.equal(COMPANION_CATEGORIES.length,13);
