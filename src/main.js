@@ -37,6 +37,7 @@ return`<header class="site-header"><div class="container header-inner">
 <a class="brand" href="#/"><img src="assets/identity/siraj-symbol.svg" alt="" aria-hidden="true"><span>سِراج<small>SIRAJ</small></span></a>
 <nav class="main-nav" aria-label="التنقل الرئيسي">${nav.map(n=>`<a class="nav-link ${section===n[0]?'active':''}" ${section===n[0]?'aria-current="page"':''} href="#/${n[0]}">${n[1]}</a>`).join('')}</nav>
 <div class="header-actions">
+<a class="btn btn-sm madar-back-btn" href="https://madar101.com" aria-label="الرجوع لمنصة مدار 101"><span class="madar-back-arrow" aria-hidden="true">←</span><span class="madar-back-full">الرجوع لمنصة مدار 101</span><span class="madar-back-compact">مدار 101</span></a>
 <button class="icon-btn" id="search-btn" aria-label="${t('search')}">${icon('search')}</button>
 <button class="icon-btn" id="theme-btn" aria-label="الوضع الليلي/النهاري">${icon(theme==='dark'?'sun':'moon')}</button>
 ${user?`<a class="icon-btn" href="#/dashboard?tab=notifications" aria-label="${t('notifications')}" ${unread?`data-count="${unread}"`:''}>${icon('bell')}</a>
@@ -49,12 +50,13 @@ ${user?`<a class="icon-btn" href="#/dashboard?tab=notifications" aria-label="${t
 <nav>${drawerNav.map(n=>`<a class="side-link ${section===n[0]?'active':''}" ${section===n[0]?'aria-current="page"':''} href="#/${n[0]}">${n[1]}</a>`).join('')}
 ${user?`<a class="side-link" href="#/dashboard">${t('dashboard')}</a>${user.role==='admin'?`<a class="side-link" href="#/admin">${t('admin')}</a>`:''}`:`<a class="side-link" href="#/login">${t('login')}</a><a class="side-link" href="#/register">${t('register')}</a>`}
 <a class="side-link" href="#/design-system">${t('design')}</a>
+<a class="side-link madar-back-drawer" href="https://madar101.com">← الرجوع لمنصة مدار 101</a>
 ${user?`<a class="side-link" href="#/dashboard?tab=notifications">${t('notifications')}${unread?` (${unread})`:''}</a>`:''}
 <button class="side-link drawer-theme" id="drawer-theme-btn" type="button">${theme==='dark'?'الوضع النهاري':'الوضع الليلي'}</button></nav></aside>
 <main id="main" tabindex="-1">${content}</main>
 <a class="quran-fab" id="quran-fab" href="#/quran" aria-label="القرآن الكريم" title="القرآن الكريم — اسحب لتحريك الزر">${icon('book-open',22)}<span>القرآن</span></a>
 <footer class="site-footer"><div class="container footer-grid">
-<div class="footer-brand"><img loading="lazy" decoding="async" src="assets/identity/siraj-horizontal.svg" alt="سِراج SIRAJ" class="footer-logo"><p>منصة معلوماتية عربية تشرح السنة وسيرة النبي محمد ﷺ بأسلوب قصصي مناسب للجميع، بمصادر موثقة.</p><p class="footer-tagline">معرفة موثوقة، وسرد يقرّب المعنى</p></div>
+<div class="footer-brand"><img loading="lazy" decoding="async" src="assets/identity/siraj-horizontal.svg" alt="سِراج SIRAJ" class="footer-logo"><p>منصة معلوماتية عربية تشرح السنة وسيرة النبي محمد ﷺ بأسلوب قصصي مناسب للجميع، بمصادر موثقة.</p><p class="footer-tagline">معرفة موثوقة، وسرد يقرّب المعنى</p><p class="footer-madar"><a href="https://madar101.com">سِراج — من منظومة مدار 101</a></p></div>
 <nav aria-label="أقسام المنصة"><h3>الأقسام</h3><a href="#/quran">القرآن الكريم</a><a href="#/library">المكتبة</a><a href="#/stories">القصص</a><a href="#/companions">موسوعة الصحابة</a><a href="#/ghazawat">الغزوات</a><a href="#/history">التاريخ الإسلامي</a><a href="#/journeys">الرحلات التاريخية</a><a href="#/saraya">السرايا</a><a href="#/timeline">الخط الزمني</a><a href="#/kids">حكايات للأطفال</a><a href="#/prayer">مواقيت الصلاة</a><a href="#/locations">الأماكن</a></nav>
 <nav aria-label="روابط سريعة"><h3>روابط سريعة</h3><a href="#/">الرئيسية</a><a href="#/references">المراجع</a><a href="#/dashboard">مكتبتي</a><a href="#/register">إنشاء حساب</a><button type="button" class="footer-link-btn" id="intro-replay">شاهد الانترو</button><a href="#/design-system">نظام التصميم</a></nav>
 <nav aria-label="المنهجية والتواصل"><h3>المنهجية والتواصل</h3><a href="#/about">عن سِراج ومنهجيتنا</a><a href="#/references">مصادرنا ومراجعنا</a><a href="#/contact">تواصل معنا</a><a href="#/privacy">الخصوصية</a><a href="#/terms">الشروط</a><a href="#/disclaimer">إخلاء المسؤولية</a></nav>
@@ -124,4 +126,4 @@ document.getElementById('intro-replay')?.addEventListener('click',()=>showIntro(
 document.getElementById('logout-btn')?.addEventListener('click',()=>{logout();toast('تم تسجيل الخروج');location.hash='#/';render()})}
 window.addEventListener('hashchange',render);
 render();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')){let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing||sessionStorage.getItem('siraj-sw-v17'))return;refreshing=true;sessionStorage.setItem('siraj-sw-v17','1');location.reload()});navigator.serviceWorker.register('sw.js?v=33',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing||sessionStorage.getItem('siraj-sw-v17'))return;refreshing=true;sessionStorage.setItem('siraj-sw-v17','1');location.reload()});navigator.serviceWorker.register('sw.js?v=34',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
