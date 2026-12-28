@@ -216,6 +216,33 @@ small { font-size: var(--fs-body-sm, 14px); }
 .btn-danger { --btn-bg: #B3372F; --btn-fg: #FFFFFF; }
 .btn-danger:hover { --btn-bg: #962B24; }
 .btn-sm { padding: .38rem .95rem; font-size: .85rem; }
+/* MADAR101 return button (Mahmoud): Falcon-style capsule in SIRAJ gold */
+.madar-back-btn {
+  --btn-bg: var(--siraj-ivory, #F7F3E9); --btn-fg: var(--siraj-emerald-800, #0B2F26);
+  border-color: var(--siraj-gold, #C6A15B); flex: none;
+}
+.madar-back-btn:hover { --btn-bg: var(--siraj-gold-light, #E6D3A8); }
+.madar-back-btn:active { --btn-bg: linear-gradient(135deg, #E6D3A8, var(--siraj-gold, #C6A15B) 55%, #7A5F2E); }
+[data-theme="dark"] .madar-back-btn { --btn-bg: var(--siraj-emerald-800, #0B2F26); --btn-fg: var(--siraj-gold-light, #E6D3A8); }
+[data-theme="dark"] .madar-back-btn:hover { --btn-bg: var(--siraj-emerald-600, #124C3D); }
+.madar-back-compact { display: none; }
+.madar-back-drawer { color: var(--siraj-gold, #C6A15B); font-weight: 800; }
+.footer-madar a { color: var(--siraj-gold-light, #E6D3A8); font-weight: 800; }
+@media (min-width: 900px) and (max-width: 1199px) {
+  .nav-link { padding-inline: var(--space-2, 8px); font-size: .88rem; }
+  .header-inner { gap: var(--space-2, 8px); }
+}
+@media (max-width: 639px) {
+  .header-inner { gap: var(--space-2, 8px); }
+}
+@media (max-width: 899px) {
+  .madar-back-full { display: none; }
+  .madar-back-compact { display: inline; }
+  .header-actions .madar-back-btn { padding: .38rem .7rem; }
+  .header-actions a.madar-back-btn span.madar-back-arrow,
+  .header-actions a.madar-back-btn span.madar-back-compact { display: inline; }
+  .header-actions a.madar-back-btn span.madar-back-full { display: none; }
+}
 .btn-lg { padding: .85rem 2rem; font-size: 1.05rem; }
 .btn:disabled, .btn[disabled], .btn.disabled {
   opacity: .5; pointer-events: none; transform: none; box-shadow: none;
